@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实用工具 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{
+  --bg:#ffffff;--panel:#ffffff;--line:rgba(0,0,0,.10);
+  --green:#7CBD3F;--green2:#3E7B2C;--text:#333333;--dim:#9AA0A0;
+  --orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--teal:#2E9A8B;--red:#E0603A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+
+/* 顶部导航 */
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+
+/* 次级导航 */
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px;position:relative}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap;flex:none}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a.on{color:var(--green2);font-weight:bold}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.sub-nav a.on i{color:var(--green2)}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+/* 页面主体 */
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:24px;color:#2b2b2b;display:flex;align-items:center;gap:10px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:30px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.tool-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:none}
+.tool-icon.c1{background:linear-gradient(135deg,#7CBD3F,#3E7B2C)}
+.tool-icon.c2{background:linear-gradient(135deg,#8A5AC8,#5a3a9a)}
+.tool-icon.c3{background:linear-gradient(135deg,#E8962A,#c06a10)}
+.tool-icon.c4{background:linear-gradient(135deg,#E0603A,#b04020)}
+.tool-icon.c5{background:linear-gradient(135deg,#4C7FE0,#2a5ab0)}
+.tool-icon.c6{background:linear-gradient(135deg,#2E9A8B,#1a6a5e)}
+.tool-icon.c7{background:linear-gradient(135deg,#9AA0A0,#6a7070)}
+.tool-card h3{font-size:16px;color:#333}
+.tool-card p{font-size:13px;color:var(--dim);line-height:1.6;flex:1}
+.tool-card .go{font-size:13px;color:var(--green2);font-weight:bold;display:flex;align-items:center;gap:4px}
+
+/* 页脚 */
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 神秘时代研究助手 ===== */
+.common-frame{background:#fff}
+.common-center{width:1200px;margin:0 auto;padding:5px 0 20px}
+.common-nav{height:32px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;display:flex;align-items:center;padding:0 12px}
+.common-nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;color:#333}
+.common-nav a{color:#666}
+.common-nav a:hover{color:var(--green2)}
+.common-nav .line{color:#AAA}
+.tctool-frame{margin-top:10px}
+.bd-callout{border-left:4px solid #E8E8E8;background:#F8F8F8;padding:10px 14px;border-radius:3px;font-size:14px;line-height:26px;color:#333}
+.tools-info p{margin:0}
+.tools-info span{color:#D9534F;font-weight:bold}
+.tools-setting-select{margin-top:14px}
+.tools-setting{margin-top:12px}
+.tools-setting .row,.tools-setting-select .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tools-setting .lab,.tools-setting-select .lab{font-size:14px;color:#333}
+#tctool-version{height:38px;min-width:180px;padding:0 10px;border:1px solid #CCC;border-radius:3px;font-size:15px;color:#333;background:#fff}
+.qlink{font-size:14px;color:#1A6FD4;text-decoration:none}
+.qlink:hover{text-decoration:underline}
+#tctool-result-spinner{width:180px;height:38px;padding:0 10px;border:1px solid #CCC;border-radius:3px;font-size:15px;color:#333}
+.btn{height:38px;padding:0 16px;border-radius:4px;font-size:14px;color:#fff;border:none;cursor:pointer}
+.btn.g{background:#2E9B4F}.btn.g:hover{background:#268544}
+.btn.y{background:#F0AD4E}.btn.y:hover{background:#E39B36}
+.btn.r{background:#D9534F}.btn.r:hover{background:#C9413D}
+.btn:disabled{background:#D9D9D9;color:#9C9C9C;cursor:default}
+#tctool-addons{margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#333}
+.ck{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.ck input{width:14px;height:14px;cursor:pointer}
+.tctool-aspect-list{text-align:center;font-size:0;padding:6px 14px 0}
+.tctool-aspect-list li.aspect-row{position:relative;width:125px;height:44px;font-size:14px;border:1px solid #CCC;margin:4px;cursor:pointer;display:inline-block;vertical-align:top;background:#fff;box-sizing:border-box}
+.aspect-row img{vertical-align:middle;float:left;margin:5px;width:32px;height:32px}
+.aspect-row>div{overflow:hidden;height:20px;white-space:nowrap;text-overflow:ellipsis;line-height:20px;font-size:14px;text-align:left;padding-right:4px;color:#212529}
+.aspect-row .desc{color:#212529}
+.aspect-row:hover{border-color:#1057a6}
+.aspect-row.unavail{border-color:#CCC;background:#F3F3F3;color:#999}
+.aspect-row.unavail>div{color:#999}
+.aspect-row.unavail img{filter:grayscale(1);opacity:.5}
+.aspect-row.sel{background:#1678DC;border-color:#1057A6;font-weight:bold}
+.aspect-row.sel>div,.aspect-row.sel .desc{color:#fff}
+.result-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;min-width:360px;max-width:760px;max-height:70vh;background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.35);z-index:80;overflow:hidden;display:flex;flex-direction:column}
+.result-dlg[hidden]{display:none}
+.dlg-bar{height:36px;background:#F5F5F5;border-bottom:1px solid #DDD;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;color:#333}
+.dlg-bar button{border:none;background:none;font-size:18px;color:#888;cursor:pointer;line-height:1}
+.dlg-body{padding:16px 12px;overflow:auto;background:#fff}
+.r-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.r-aspect{width:92px;text-align:center;font-size:12px;color:#333}
+.r-aspect img{width:32px;height:32px;display:block;margin:0 auto 4px}
+.r-aspect .c{color:#888}
+.r-arrow{color:#B0B0B0;font-size:12px;padding:0 2px}
+.r-step{width:100%;text-align:center;color:#888;font-size:13px;margin-top:14px}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:20px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px;text-decoration:none}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+.footer .frame{display:block}
+.footer .ft-top{display:flex}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1240px){.common-center{width:auto;padding:5px 16px 20px}.footer .frame{width:auto;padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.tctool-aspect-list li.aspect-row{width:112px}.result-dlg{width:92vw;min-width:0}.ft-top{flex-wrap:wrap}.ft-brand{flex:none;width:100%;padding-right:0}.ft-col{width:calc(50% - 18px)}}
+@media(max-width:900px) and (max-width:900px){
+  .top-nav .inner{padding:0 10px}
+  .logo{margin-right:8px;font-size:15px;letter-spacing:0}
+  .logo svg{width:18px;height:18px}
+  .navs{padding-left:6px;min-width:0}
+  .def-nav,.pulldown-nav{width:66px;font-size:13px}
+  .pulldown-nav{gap:3px}
+  .pulldown-nav::after{width:6px;height:6px}
+}
+@media(max-width:600px){.ft-col{width:100%}}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+</head>
+<body>
+
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+<div class="common-frame">
+  <div class="common-center">
+    <div class="common-nav">
+      <ul>
+        <li><a class="home" href="index.html" title="首页"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></a></li>
+        <li class="line">&gt;</li>
+        <li><a href="tools.html">实用工具</a></li>
+        <li class="line">&gt;</li>
+        <li>神秘时代研究助手</li>
+      </ul>
+    </div>
+
+    <div class="tctool-frame">
+      <div class="bd-callout tools-info">
+        <p>使用说明：</p>
+        <p>1.鼠标<span>左键</span>分别单击两个要素, 可以查询两者之间的最佳连线；</p>
+        <p>2.鼠标<span>右键</span>单击要素可以禁用/启用某些要素, 使其不会出现在路线中；</p>
+        <p>3.如果所选的要素和步数没有合适的路线, 系统会自动匹配另一条最佳线路；</p>
+        <p>4.按<span>ESC</span>可以快速关闭最近的搜索结果。</p>
+      </div>
+
+      <div class="tools-setting-select">
+        <div class="row">
+          <span class="lab">神秘时代版本:</span>
+          <select id="tctool-version"></select>
+          <a class="qlink" href="#" data-toast="要素查询：哪些物品含有这些要素（演示）">神秘时代要素查询: 哪些物品含有这些要素？</a>
+        </div>
+      </div>
+
+      <div class="tools-setting">
+        <div class="row">
+          <span class="lab">最短步数 (支持鼠标滚轮哦):</span>
+          <input id="tctool-result-spinner" type="number" min="1" max="10" value="1">
+          <button id="tctool-result-avail" class="btn g">启用全部扩展Mod</button>
+          <button id="tctool-result-unavail" class="btn y">禁用全部扩展Mod</button>
+          <button id="tctool-result-close" class="btn r" disabled>清空查询结果 (0个)</button>
+        </div>
+      </div>
+
+      <div id="tctool-addons">
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="tc" checked><span>神秘时代</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="fm"><span>禁忌魔法</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="mb"><span>魔法蜜蜂</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="gt"><span>格雷科技</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="tr"><span>神秘启示录</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="et"><span>源质神秘学</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="avaritia"><span>无尽贪婪</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="chc"><span>缤纷纪元</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="td"><span>黑暗神秘学</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="tls"><span>最后的太刀匠人/心血结晶</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="met"><span>中土神秘学</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="mmm"><span>魔法金属</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="fa"><span>考古与化石</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="lc"><span>辣条工艺</span></label>
+      <label class="ck"><input type="checkbox" class="addon-toggle" data-id="rats"><span>老鼠</span></label>
+      </div>
+
+      <div class="tctool-aspect-list" id="aspectList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="resultDlg" class="result-dlg" hidden>
+  <div class="dlg-bar"><span id="dlgTitle">结果</span><button id="dlgClose" type="button" title="关闭">×</button></div>
+  <div class="dlg-body" id="dlgBody"></div>
+</div>
+
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 神秘时代研究助手 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+var MOD_NAME={"tc": "神秘时代", "fm": "禁忌魔法", "mb": "魔法蜜蜂", "gt": "格雷科技", "tr": "神秘启示录", "et": "源质神秘学", "avaritia": "无尽贪婪", "chc": "缤纷纪元", "td": "黑暗神秘学", "tls": "最后的太刀匠人/心血结晶", "met": "中土神秘学", "mmm": "魔法金属", "fa": "考古与化石", "lc": "辣条工艺", "rats": "老鼠"};
+var VERSIONS=["4.1.0g", "4.1.1.9", "4.1.1.12", "4.1.1.14", "4.2.0.1", "4.2.2.0", "5.x.x", "6.x.x"];
+var ASPECTS=[{"m": "tc", "n": "风", "l": "aer", "r": null}, {"m": "tc", "n": "地", "l": "terra", "r": null}, {"m": "tc", "n": "火", "l": "ignis", "r": null}, {"m": "tc", "n": "水", "l": "aqua", "r": null}, {"m": "tc", "n": "秩序", "l": "ordo", "r": null}, {"m": "tc", "n": "混沌", "l": "perditio", "r": null}, {"m": "tc", "n": "异域", "l": "alienis", "r": ["vacuos", "tenebrae"]}, {"m": "tc", "n": "木头", "l": "arbor", "r": ["aer", "herba"]}, {"m": "tc", "n": "灵气", "l": "auram", "r": ["praecantatio", "aer"]}, {"m": "tc", "n": "野兽", "l": "bestia", "r": ["motus", "victus"]}, {"m": "tc", "n": "思维", "l": "cognitio", "r": ["ignis", "spiritus"]}, {"m": "tc", "n": "肉体", "l": "corpus", "r": ["mortuus", "bestia"]}, {"m": "tc", "n": "亡灵", "l": "exanimis", "r": ["motus", "mortuus"]}, {"m": "tc", "n": "合成", "l": "fabrico", "r": ["humanus", "instrumentum"]}, {"m": "tc", "n": "饥饿", "l": "fames", "r": ["victus", "vacuos"]}, {"m": "tc", "n": "寒冰", "l": "gelum", "r": ["ignis", "perditio"]}, {"m": "tc", "n": "植物", "l": "herba", "r": ["victus", "terra"]}, {"m": "tc", "n": "人类", "l": "humanus", "r": ["bestia", "cognitio"]}, {"m": "tc", "n": "工具", "l": "instrumentum", "r": ["humanus", "ordo"]}, {"m": "tc", "n": "旅行", "l": "iter", "r": ["motus", "terra"]}, {"m": "tc", "n": "粘液", "l": "limus", "r": ["victus", "aqua"]}, {"m": "tc", "n": "贪婪", "l": "lucrum", "r": ["humanus", "fames"]}, {"m": "tc", "n": "光明", "l": "lux", "r": ["aer", "ignis"]}, {"m": "tc", "n": "机械", "l": "machina", "r": ["motus", "instrumentum"]}, {"m": "tc", "n": "作物", "l": "messis", "r": ["herba", "humanus"]}, {"m": "tc", "n": "金属", "l": "metallum", "r": ["terra", "vitreus"]}, {"m": "tc", "n": "收获", "l": "meto", "r": ["messis", "instrumentum"]}, {"m": "tc", "n": "死亡", "l": "mortuus", "r": ["victus", "perditio"]}, {"m": "tc", "n": "运动", "l": "motus", "r": ["aer", "ordo"]}, {"m": "tc", "n": "布匹", "l": "pannus", "r": ["instrumentum", "bestia"]}, {"m": "tc", "n": "采掘", "l": "perfodio", "r": ["humanus", "terra"]}, {"m": "tc", "n": "交换", "l": "permutatio", "r": ["perditio", "ordo"]}, {"m": "tc", "n": "能量", "l": "potentia", "r": ["ordo", "ignis"]}, {"m": "tc", "n": "魔法", "l": "praecantatio", "r": ["vacuos", "potentia"]}, {"m": "tc", "n": "治愈", "l": "sano", "r": ["ordo", "victus"]}, {"m": "tc", "n": "感知", "l": "sensus", "r": ["aer", "spiritus"]}, {"m": "tc", "n": "灵魂", "l": "spiritus", "r": ["victus", "mortuus"]}, {"m": "tc", "n": "武器", "l": "telum", "r": ["instrumentum", "ignis"]}, {"m": "tc", "n": "气候", "l": "tempestas", "r": ["aer", "aqua"]}, {"m": "tc", "n": "黑暗", "l": "tenebrae", "r": ["vacuos", "lux"]}, {"m": "tc", "n": "装备", "l": "tutamen", "r": ["instrumentum", "terra"]}, {"m": "tc", "n": "虚空", "l": "vacuos", "r": ["aer", "perditio"]}, {"m": "tc", "n": "剧毒", "l": "venenum", "r": ["aqua", "perditio"]}, {"m": "tc", "n": "生命", "l": "victus", "r": ["aqua", "terra"]}, {"m": "tc", "n": "陷阱", "l": "vinculum", "r": ["motus", "perditio"]}, {"m": "tc", "n": "腐化", "l": "vitium", "r": ["praecantatio", "perditio"]}, {"m": "tc", "n": "水晶", "l": "vitreus", "r": ["terra", "ordo"]}, {"m": "tc", "n": "飞行", "l": "volatus", "r": ["aer", "motus"]}, {"m": "fm", "n": "暴怒", "l": "ira", "r": ["telum", "ignis"]}, {"m": "fm", "n": "下界", "l": "infernus", "r": ["ignis", "praecantatio"]}, {"m": "fm", "n": "饕餮", "l": "gula", "r": ["fames", "vacuos"]}, {"m": "fm", "n": "妒忌", "l": "invidia", "r": ["sensus", "fames"]}, {"m": "fm", "n": "怠倦", "l": "desidia", "r": ["vinculum", "spiritus"]}, {"m": "fm", "n": "傲慢", "l": "superbia", "r": ["volatus", "vacuos"]}, {"m": "fm", "n": "欲望", "l": "luxuria", "r": ["corpus", "fames"]}, {"m": "mb", "n": "MB时间", "l": "tempus", "r": ["vacuos", "ordo"]}, {"m": "gt", "n": "GT电力", "l": "electrum", "r": ["potentia", "machina"]}, {"m": "gt", "n": "磁性", "l": "magneto", "r": ["metallum", "iter"]}, {"m": "gt", "n": "欺诈", "l": "nebrisum", "r": ["perfodio", "lucrum"]}, {"m": "gt", "n": "辐射", "l": "radio", "r": ["lux", "potentia"]}, {"m": "gt", "n": "愚锶", "l": "strontio", "r": ["perditio", "cognitio"]}, {"m": "tr", "n": "守护", "l": "exubitor", "r": ["alienis", "mortuus"]}, {"m": "tr", "n": "柑橘", "l": "citrus", "r": ["herba", "sensus"]}, {"m": "tr", "n": "TR磁力", "l": "magnes", "r": ["metallum", "potentia"]}, {"m": "tr", "n": "波动", "l": "fluctuatio", "r": ["magnes", "machina"]}, {"m": "tr", "n": "启示", "l": "revelatio", "r": ["alienis", "cognitio"]}, {"m": "et", "n": "魔力辐射单元", "l": "MRU", "r": ["praecantatio", "potentia"]}, {"m": "et", "n": "矩阵", "l": "matrix", "r": null}, {"m": "et", "n": "放射", "l": "radiation", "r": null}, {"m": "avaritia", "n": "终结", "l": "terminus", "r": ["lucrum", "alienis"]}, {"m": "chc", "n": "信号", "l": "signum", "r": ["potentia", "auram"]}, {"m": "chc", "n": "谜题", "l": "perplexus", "r": ["cognitio", "vinculum"]}, {"m": "td", "n": "幽暗", "l": "darkness", "r": ["tenebrae", "telum"]}, {"m": "tls", "n": "野太刀", "l": "odachi", "r": ["telum", "vacuos"]}, {"m": "tls", "n": "荣耀", "l": "proud", "r": ["spiritus", "odachi"]}, {"m": "met", "n": "陶瑞斯", "l": "taurethrim", "r": ["abonnen", "arbor"]}, {"m": "met", "n": "墨怀斯", "l": "morwaith", "r": ["abonnen", "venenum"]}, {"m": "met", "n": "黑蛮地", "l": "dunlan", "r": ["abonnen", "perditio"]}, {"m": "met", "n": "魔多", "l": "mordor", "r": ["orchoth", "telum"]}, {"m": "met", "n": "食人妖", "l": "torog", "r": ["orchoth", "tenebrae"]}, {"m": "met", "n": "霍比特", "l": "perian", "r": ["humanus", "sensus"]}, {"m": "met", "n": "长湖", "l": "dale", "r": ["abonnen", "permutatio"]}, {"m": "met", "n": "铁丘陵", "l": "angdol", "r": ["nauglin", "perfodio"]}, {"m": "met", "n": "那兹古尔", "l": "nazgul", "r": ["angmar", "spiritus"]}, {"m": "met", "n": "近哈拉德", "l": "harad", "r": ["abonnen", "ignis"]}, {"m": "met", "n": "迈雅", "l": "ithryn", "r": ["alfirin", "praecantatio"]}, {"m": "met", "n": "蓝色山脉", "l": "eredluin", "r": ["nauglin", "gelum"]}, {"m": "met", "n": "范贡森林", "l": "fangorn", "r": ["onodrim", "arbor"]}, {"m": "met", "n": "艾森加德", "l": "isengard", "r": ["mornogol", "praecantatio"]}, {"m": "met", "n": "罗斯洛瑞恩", "l": "lothlorien", "r": ["edhel", "auram"]}, {"m": "met", "n": "精灵", "l": "edhel", "r": ["humanus", "alfirin"]}, {"m": "met", "n": "矮人", "l": "nauglin", "r": ["humanus", "perfodio"]}, {"m": "met", "n": "炎魔", "l": "valaraukar", "r": ["alfirin", "alienis"]}, {"m": "met", "n": "游民", "l": "dunedain", "r": ["abonnen", "iter"]}, {"m": "met", "n": "洛汗", "l": "rohan", "r": ["abonnen", "bestia"]}, {"m": "met", "n": "森林王国", "l": "druardh", "r": ["edhel", "arbor"]}, {"m": "met", "n": "树人", "l": "onodrim", "r": ["arbor", "motus"]}, {"m": "met", "n": "林顿", "l": "lindon", "r": ["edhel", "aqua"]}, {"m": "met", "n": "暗胡奥恩", "l": "uhorm", "r": ["arbor", "bestia"]}, {"m": "met", "n": "座狼", "l": "draugol", "r": ["bestia", "telum"]}, {"m": "met", "n": "安格玛", "l": "angmar", "r": ["orchoth", "vitium"]}, {"m": "met", "n": "奥克", "l": "orchoth", "r": ["edhel", "exanimis"]}, {"m": "met", "n": "多温尼安", "l": "dorwinion", "r": ["abonnen", "edhel"]}, {"m": "met", "n": "多古尔都", "l": "dolguldur", "r": ["orchoth", "spiritus"]}, {"m": "met", "n": "夏尔", "l": "shire", "r": ["perian", "meto"]}, {"m": "met", "n": "半食人妖", "l": "pertorog", "r": ["abonnen", "torog"]}, {"m": "met", "n": "北方奥克", "l": "gundabad", "r": ["orchoth", "venenum"]}, {"m": "met", "n": "刚铎", "l": "gondor", "r": ["abonnen", "ordo"]}, {"m": "met", "n": "乌鲁克", "l": "mornogol", "r": ["orchoth", "abonnen"]}, {"m": "met", "n": "乌图姆诺", "l": "utumno", "r": ["valaraukar", "alienis"]}, {"m": "met", "n": "中土人类", "l": "abonnen", "r": ["humanus", "lucrum"]}, {"m": "met", "n": "东夷", "l": "rhudel", "r": ["abonnen", "fames"]}, {"m": "met", "n": "不朽", "l": "alfirin", "r": ["praecantatio", "permutatio"]}, {"m": "mmm", "n": "龙", "l": "dragon", "r": ["praecantatio", "bestia"]}, {"m": "mmm", "n": "物质", "l": "substance", "r": ["aqua", "ordo"]}, {"m": "mmm", "n": "空间", "l": "space", "r": ["substance", "vacuos"]}, {"m": "mmm", "n": "宇宙", "l": "universe", "r": ["substance", "ordo"]}, {"m": "mmm", "n": "毁灭", "l": "destroy", "r": ["aqua", "ignis"]}, {"m": "mmm", "n": "M3魔法", "l": "mana", "r": ["auram", "potentia"]}, {"m": "mmm", "n": "梦想", "l": "dream", "r": ["cognitio", "ordo"]}, {"m": "mmm", "n": "文物", "l": "relic", "r": ["cognitio", "herba"]}, {"m": "mmm", "n": "邪恶", "l": "evil", "r": ["vitium", "lucrum"]}, {"m": "mmm", "n": "财富", "l": "treasure", "r": ["lucrum", "telum"]}, {"m": "mmm", "n": "黑魔法", "l": "dackmagic", "r": ["praecantatio", "vitium"]}, {"m": "mmm", "n": "魔法植物", "l": "manaherba", "r": ["praecantatio", "herba"]}, {"m": "mmm", "n": "暗能量", "l": "darkenergy", "r": ["perditio", "potentia"]}, {"m": "mmm", "n": "M3磁力", "l": "magnetic", "r": ["metallum", "potentia"]}, {"m": "mmm", "n": "M3电力", "l": "electricity", "r": ["aqua", "potentia"]}, {"m": "mmm", "n": "洞窟", "l": "cave", "r": ["terra", "vacuos"]}, {"m": "mmm", "n": "反物质", "l": "antimatter", "r": ["perditio", "substance"]}, {"m": "mmm", "n": "附魔", "l": "enchant", "r": ["undefined", "telum"]}, {"m": "mmm", "n": "合金", "l": "alloy", "r": ["ignis", "metallum"]}, {"m": "mmm", "n": "熔岩", "l": "lava", "r": ["terra", "ignis"]}, {"m": "mmm", "n": "M3时间", "l": "time", "r": ["ordo", "vacuos"]}, {"m": "mmm", "n": "岩石", "l": "rock", "r": ["terra", "perditio"]}, {"m": "mmm", "n": "植被", "l": "vegetation", "r": ["aer", "terra"]}, {"m": "mmm", "n": "纸张", "l": "paper", "r": ["herba", "fabrico"]}, {"m": "mmm", "n": "重力", "l": "gravity", "r": ["potentia", "substance"]}, {"m": "fa", "n": "历史", "l": "anteanus", "r": ["humanus", "chronos"]}, {"m": "fa", "n": "FA时间", "l": "chronos", "r": ["permutatio", "motus"]}, {"m": "fa", "n": "遗蜕", "l": "priscus", "r": ["bestia", "chronos"]}, {"m": "lc", "n": "辣条", "l": "luacdiaoz", "r": ["herba", "bestia"]}, {"m": "rats", "n": "老鼠", "l": "rattus", "r": ["perditio", "bestia"]}];
+var RECIPES={"alienis": ["vacuos", "tenebrae"], "arbor": ["aer", "herba"], "auram": ["praecantatio", "aer"], "bestia": ["motus", "victus"], "cognitio": ["ignis", "spiritus"], "corpus": ["mortuus", "bestia"], "exanimis": ["motus", "mortuus"], "fabrico": ["humanus", "instrumentum"], "fames": ["victus", "vacuos"], "gelum": ["ignis", "perditio"], "herba": ["victus", "terra"], "humanus": ["bestia", "cognitio"], "instrumentum": ["humanus", "ordo"], "iter": ["motus", "terra"], "limus": ["victus", "aqua"], "lucrum": ["humanus", "fames"], "lux": ["aer", "ignis"], "machina": ["motus", "instrumentum"], "messis": ["herba", "humanus"], "metallum": ["terra", "vitreus"], "meto": ["messis", "instrumentum"], "mortuus": ["victus", "perditio"], "motus": ["aer", "ordo"], "pannus": ["instrumentum", "bestia"], "perfodio": ["humanus", "terra"], "permutatio": ["perditio", "ordo"], "potentia": ["ordo", "ignis"], "praecantatio": ["vacuos", "potentia"], "sano": ["ordo", "victus"], "sensus": ["aer", "spiritus"], "spiritus": ["victus", "mortuus"], "telum": ["instrumentum", "ignis"], "tempestas": ["aer", "aqua"], "tenebrae": ["vacuos", "lux"], "tutamen": ["instrumentum", "terra"], "vacuos": ["aer", "perditio"], "venenum": ["aqua", "perditio"], "victus": ["aqua", "terra"], "vinculum": ["motus", "perditio"], "vitium": ["praecantatio", "perditio"], "vitreus": ["terra", "ordo"], "volatus": ["aer", "motus"], "ira": ["telum", "ignis"], "infernus": ["ignis", "praecantatio"], "gula": ["fames", "vacuos"], "invidia": ["sensus", "fames"], "desidia": ["vinculum", "spiritus"], "superbia": ["volatus", "vacuos"], "luxuria": ["corpus", "fames"], "tempus": ["vacuos", "ordo"], "electrum": ["potentia", "machina"], "magneto": ["metallum", "iter"], "nebrisum": ["perfodio", "lucrum"], "radio": ["lux", "potentia"], "strontio": ["perditio", "cognitio"], "exubitor": ["alienis", "mortuus"], "citrus": ["herba", "sensus"], "magnes": ["metallum", "potentia"], "fluctuatio": ["magnes", "machina"], "revelatio": ["alienis", "cognitio"], "MRU": ["praecantatio", "potentia"], "terminus": ["lucrum", "alienis"], "signum": ["potentia", "auram"], "perplexus": ["cognitio", "vinculum"], "darkness": ["tenebrae", "telum"], "odachi": ["telum", "vacuos"], "proud": ["spiritus", "odachi"], "taurethrim": ["abonnen", "arbor"], "morwaith": ["abonnen", "venenum"], "dunlan": ["abonnen", "perditio"], "mordor": ["orchoth", "telum"], "torog": ["orchoth", "tenebrae"], "perian": ["humanus", "sensus"], "dale": ["abonnen", "permutatio"], "angdol": ["nauglin", "perfodio"], "nazgul": ["angmar", "spiritus"], "harad": ["abonnen", "ignis"], "ithryn": ["alfirin", "praecantatio"], "eredluin": ["nauglin", "gelum"], "fangorn": ["onodrim", "arbor"], "isengard": ["mornogol", "praecantatio"], "lothlorien": ["edhel", "auram"], "edhel": ["humanus", "alfirin"], "nauglin": ["humanus", "perfodio"], "valaraukar": ["alfirin", "alienis"], "dunedain": ["abonnen", "iter"], "rohan": ["abonnen", "bestia"], "druardh": ["edhel", "arbor"], "onodrim": ["arbor", "motus"], "lindon": ["edhel", "aqua"], "uhorm": ["arbor", "bestia"], "draugol": ["bestia", "telum"], "angmar": ["orchoth", "vitium"], "orchoth": ["edhel", "exanimis"], "dorwinion": ["abonnen", "edhel"], "dolguldur": ["orchoth", "spiritus"], "shire": ["perian", "meto"], "pertorog": ["abonnen", "torog"], "gundabad": ["orchoth", "venenum"], "gondor": ["abonnen", "ordo"], "mornogol": ["orchoth", "abonnen"], "utumno": ["valaraukar", "alienis"], "abonnen": ["humanus", "lucrum"], "rhudel": ["abonnen", "fames"], "alfirin": ["praecantatio", "permutatio"], "dragon": ["praecantatio", "bestia"], "substance": ["aqua", "ordo"], "space": ["substance", "vacuos"], "universe": ["substance", "ordo"], "destroy": ["aqua", "ignis"], "mana": ["auram", "potentia"], "dream": ["cognitio", "ordo"], "relic": ["cognitio", "herba"], "evil": ["vitium", "lucrum"], "treasure": ["lucrum", "telum"], "dackmagic": ["praecantatio", "vitium"], "manaherba": ["praecantatio", "herba"], "darkenergy": ["perditio", "potentia"], "magnetic": ["metallum", "potentia"], "electricity": ["aqua", "potentia"], "cave": ["terra", "vacuos"], "antimatter": ["perditio", "substance"], "enchant": ["undefined", "telum"], "alloy": ["ignis", "metallum"], "lava": ["terra", "ignis"], "time": ["ordo", "vacuos"], "rock": ["terra", "perditio"], "vegetation": ["aer", "terra"], "paper": ["herba", "fabrico"], "gravity": ["potentia", "substance"], "anteanus": ["humanus", "chronos"], "chronos": ["permutatio", "motus"], "priscus": ["bestia", "chronos"], "luacdiaoz": ["herba", "bestia"], "rattus": ["perditio", "bestia"]};
+
+(function(){
+  var version='4.2.2.0';
+  var DISABLED_MAX=['5.x.x','6.x.x'];
+  var selA=null, selB=null, results=0;
+  var listEl=document.getElementById('aspectList');
+  var dlg=document.getElementById('resultDlg'), dlgBody=document.getElementById('dlgBody');
+  var closeBtn=document.getElementById('tctool-result-close');
+  var verSel=document.getElementById('tctool-version');
+
+  VERSIONS.forEach(function(v){
+    var o=document.createElement('option'); o.value=v; o.textContent=v;
+    if(v===version)o.selected=true; verSel.appendChild(o);
+  });
+
+  function imgOf(latin){return 'assets/tctool/aspects/'+latin+'.png';}
+  function zh(latin){var a=ASPECTS.filter(function(x){return x.l===latin;})[0];return a?a.n:latin;}
+
+  // 生成要素网格
+  ASPECTS.forEach(function(a){
+    var disabled = (MOD_NAME[a.m] && a.m!=='tc');
+    var li=document.createElement('li');
+    li.className='aspect-row'+(disabled?' unavail':'');
+    li.setAttribute('data-mod',a.m);
+    li.setAttribute('data-latin',a.l);
+    li.setAttribute('data-name',a.n);
+    li.innerHTML='<img src="'+imgOf(a.l)+'" alt="'+a.n+'"><div>'+a.n+'</div><div class="desc">'+a.l+'</div>';
+    listEl.appendChild(li);
+  });
+
+  // 图（无向：可与合成配方双向连通）
+  var graph={}, allKeys={};
+  Object.keys(RECIPES).forEach(function(c){
+    var r=RECIPES[c];
+    if(!r||!r[0]||!r[1]||r[0]==='undefined'||r[1]==='undefined') return;
+    (graph[r[0]]=graph[r[0]]||[]).push(c);
+    (graph[r[1]]=graph[r[1]]||[]).push(c);
+    (graph[c]=graph[c]||[]).push(r[0]);
+    (graph[c]=graph[c]||[]).push(r[1]);
+    allKeys[c]=1;
+  });
+
+  function isEnabled(latin){
+    var li=listEl.querySelector('.aspect-row[data-latin="'+latin+'"]');
+    return li && !li.classList.contains('unavail');
+  }
+
+  function findPath(a,b,maxSteps){
+    var q=[[a]],seen={};
+    seen[a]=1;
+    while(q.length){
+      var p=q.shift(), last=p[p.length-1];
+      if(last===b) return p;
+      if(p.length-1>=maxSteps) continue;
+      var nxt=graph[last]||[];
+      for(var i=0;i<nxt.length;i++){
+        var c=nxt[i];
+        if(p.indexOf(c)>-1) continue;
+        if(!isEnabled(c)) continue;
+        if(seen[c]) continue;
+        seen[c]=1;
+        q.push(p.concat([c]));
+      }
+    }
+    return null;
+  }
+
+  function clearSel(){
+    listEl.querySelectorAll('.sel').forEach(function(e){e.classList.remove('sel');});
+    selA=selB=null;
+  }
+
+  function stepVal(){var v=parseInt(document.getElementById('tctool-result-spinner').value,10);
+    if(isNaN(v))v=1; if(v<1)v=1; if(v>10)v=10;
+    document.getElementById('tctool-result-spinner').value=v; return v;}
+
+  function render(path,a,b){
+    var parts=[];
+    path.forEach(function(latin){
+      parts.push('<li class="r-aspect"><img src="'+imgOf(latin)+'" alt="'+latin+'"><div>'+zh(latin)+'</div><div class="c">'+latin+'</div></li>');
+    });
+    var body=parts.join('<span class="r-arrow">→</span>');
+    body+='<div class="r-step">共 '+ (path.length-1) +' 步</div>';
+    dlgBody.innerHTML='<ul class="r-list">'+body+'</ul>';
+    document.getElementById('dlgTitle').textContent='查询连线：'+zh(a)+' → '+zh(b);
+    dlg.hidden=false;
+    results++;
+    closeBtn.textContent='清空查询结果 ('+results+'个)';
+    closeBtn.disabled=false;
+  }
+
+  function run(){
+    if(!selA||!selB)return;
+    var a=selA,b=selB,steps=stepVal();
+    var path=findPath(a,b,steps);
+    if(!path){
+      path=findPath(a,b,20);
+      if(path) toast('所选步数不足，已自动匹配另一条线路（'+(path.length-1)+' 步）');
+    }
+    if(!path){
+      toast('没有合适的路线：'+zh(a)+' 无法连到 '+zh(b));
+      clearSel(); return;
+    }
+    render(path,a,b);
+    listEl.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');});
+    selA=selB=null;
+  }
+
+  listEl.addEventListener('click',function(e){
+    var li=e.target.closest('.aspect-row');
+    if(!li||li.classList.contains('unavail'))return;
+    var latin=li.getAttribute('data-latin');
+    if(!selA){ selA=latin; li.classList.add('sel'); return; }
+    if(latin===selA) return;
+    selB=latin; li.classList.add('sel'); run();
+  });
+
+  listEl.addEventListener('contextmenu',function(e){
+    var li=e.target.closest('.aspect-row');
+    if(!li)return;
+    e.preventDefault();
+    var cb=listEl.querySelector('.sel'); // 保持当前选中
+    li.classList.toggle('unavail');
+  });
+
+  document.getElementById('tctool-result-spinner').addEventListener('wheel',function(e){
+    e.preventDefault();
+    var v=stepVal();
+    this.value = (e.deltaY<0) ? Math.min(10,v+1) : Math.max(1,v-1);
+  },{passive:false});
+
+  document.getElementById('tctool-result-avail').addEventListener('click',function(){
+    listEl.querySelectorAll('.aspect-row[data-mod!="tc"]').forEach(function(li){li.classList.remove('unavail');});
+    document.querySelectorAll('.addon-toggle').forEach(function(cb){cb.checked=true;});
+  });
+  document.getElementById('tctool-result-unavail').addEventListener('click',function(){
+    listEl.querySelectorAll('.aspect-row[data-mod!="tc"]').forEach(function(li){li.classList.add('unavail');});
+    document.querySelectorAll('.addon-toggle').forEach(function(cb){if(cb.getAttribute('data-id')!=='tc')cb.checked=false;});
+  });
+  document.getElementById('tctool-result-close').addEventListener('click',function(){
+    dlg.hidden=true; results=0; this.textContent='清空查询结果 (0个)'; this.disabled=true;
+  });
+  document.getElementById('dlgClose').addEventListener('click',function(){dlg.hidden=true;});
+
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') dlg.hidden=true; });
+
+  document.querySelectorAll('.addon-toggle').forEach(function(cb){
+    if(cb.getAttribute('data-id')!=='tc' && !cb.checked){
+      listEl.querySelectorAll('.aspect-row[data-mod="'+cb.getAttribute('data-id')+'"]').forEach(function(li){li.classList.add('unavail');});
+    }
+    cb.addEventListener('change',function(){
+      var id=cb.getAttribute('data-id');
+      listEl.querySelectorAll('.aspect-row[data-mod="'+id+'"]').forEach(function(li){
+        li.classList.toggle('unavail', !cb.checked);
+      });
+    });
+  });
+
+  verSel.addEventListener('change',function(){
+    if(DISABLED_MAX.indexOf(this.value)>-1){
+      toast(this.value+' 要素集未收录，当前演示数据基于 4.2.2.0');
+      this.value='4.2.2.0';
+    }
+  });
+})();
+</script>

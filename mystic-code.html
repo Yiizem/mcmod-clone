@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神秘代码 - MC百科实用工具 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{
+  --bg:#ffffff;--panel:#ffffff;--line:rgba(0,0,0,.10);
+  --green:#7CBD3F;--green2:#3E7B2C;--text:#333333;--dim:#9AA0A0;
+  --orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--teal:#2E9A8B;--red:#E0603A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+
+/* 顶部导航 */
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+
+/* 次级导航 */
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px;position:relative}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap;flex:none}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a.on{color:var(--green2);font-weight:bold}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.sub-nav a.on i{color:var(--green2)}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+/* 页面主体 */
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:24px;color:#2b2b2b;display:flex;align-items:center;gap:10px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:30px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.tool-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:none}
+.tool-icon.c1{background:linear-gradient(135deg,#7CBD3F,#3E7B2C)}
+.tool-icon.c2{background:linear-gradient(135deg,#8A5AC8,#5a3a9a)}
+.tool-icon.c3{background:linear-gradient(135deg,#E8962A,#c06a10)}
+.tool-icon.c4{background:linear-gradient(135deg,#E0603A,#b04020)}
+.tool-icon.c5{background:linear-gradient(135deg,#4C7FE0,#2a5ab0)}
+.tool-icon.c6{background:linear-gradient(135deg,#2E9A8B,#1a6a5e)}
+.tool-icon.c7{background:linear-gradient(135deg,#9AA0A0,#6a7070)}
+.tool-card h3{font-size:16px;color:#333}
+.tool-card p{font-size:13px;color:var(--dim);line-height:1.6;flex:1}
+.tool-card .go{font-size:13px;color:var(--green2);font-weight:bold;display:flex;align-items:center;gap:4px}
+
+/* 页脚 */
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 实用工具页：原站版式 ===== */
+.common-frame{background:#fff}
+.tools-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.tools-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.tools-bc-home:hover{color:var(--green2)}
+.tools-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.tools-bc-item{font-size:12px;color:#555;text-decoration:none}
+.tools-bc-item:hover{color:var(--green2)}
+.tools-bc-item.cur{color:#555;cursor:default}
+.common-center{width:1200px;margin:0 auto;padding:14px 0 20px}
+.common-nav{height:32px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;display:flex;align-items:center;padding:0 12px}
+.common-nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;color:#333}
+.common-nav .home{color:#666;display:flex;align-items:center}
+.common-nav .home:hover{color:var(--green2)}
+.common-nav .line{color:#AAA}
+.tools-frame{margin-top:10px}
+.tools-title{font-size:16px;line-height:40px;color:#434343}
+.tools-list{margin:10px 0 0;padding:0;list-style:none;font-size:0}
+.tools-list li{width:33.33%;display:inline-block;vertical-align:top;margin:0 0 20px;font-size:14px}
+.tools-list li a{display:block;padding-left:58px;position:relative;min-height:58px}
+.tools-list li i{position:absolute;left:0;top:0;width:58px;height:58px;padding:5px;border:1px solid #DDD;border-radius:10px;box-sizing:border-box;display:block}
+.tools-list li i img{width:100%;height:100%;display:block}
+.tools-list li span.block{display:block;max-width:200px}
+.tools-list li .title{font-size:16px;font-weight:bold;color:#434343;line-height:26px;margin:0}
+.tools-list li .content{font-size:14px;color:#888;line-height:22px;margin:2px 0 0}
+.tools-list li a:hover .title{color:#000;text-decoration:underline}
+.tools-list li a:hover .content{color:#555}
+@media(min-width:1920px){.tools-list li{width:25%}}
+@media(max-width:1240px){.common-center{width:auto;padding:14px 16px 20px}.tools-bc{width:auto;margin:20px 16px 0}.footer .frame{width:auto;padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.tools-list li{width:50%}.ft-top{flex-wrap:wrap}.ft-brand{flex:none;width:100%;padding-right:0}.ft-col{width:calc(50% - 18px)}}
+@media(max-width:600px){.tools-list li{width:100%}.ft-col{width:100%}}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:20px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px;text-decoration:none}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+.footer .frame{display:block}
+.footer .ft-top{display:flex}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .top-nav .inner{padding:0 10px}
+  .logo{margin-right:8px;font-size:15px;letter-spacing:0}
+  .logo svg{width:18px;height:18px}
+  .navs{padding-left:6px;min-width:0}
+  .def-nav,.pulldown-nav{width:66px;font-size:13px}
+  .pulldown-nav{gap:3px}
+  .pulldown-nav::after{width:6px;height:6px}
+}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+<style>
+
+/* ===== 神秘代码 ===== */
+.sc-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.sc-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.sc-bc-home:hover{color:var(--green2)}
+.sc-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.sc-bc-item{font-size:12px;color:#555;text-decoration:none}
+.sc-bc-item:hover{color:var(--green2)}
+.sc-bc-item.cur{color:#555;cursor:default}
+.sc-wrap{width:1200px;margin:0 auto}
+.sc-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;padding:14px 0 16px;border-bottom:1px solid #EFEFEF}
+.sc-tags .cap{font-size:14px;color:#666;margin-right:4px}
+.sc-tag{display:inline-flex;align-items:center;height:27px;padding:0 9px;border:1px solid #DCE4EC;border-radius:13px;font-size:13px;color:#0066CC;background:#fff;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.sc-tag:hover{border-color:var(--green);color:var(--green2);background:#F7FBF2}
+.sc-tabbar{display:flex;align-items:stretch;border-bottom:1px solid #E6E6E6;margin-top:18px}
+.sc-tab{position:relative;height:44px;line-height:44px;padding:0 22px;font-size:15px;color:#333;cursor:pointer;background:none;border:0;font-family:inherit}
+.sc-tab:hover{color:var(--green2)}
+.sc-tab.on{color:#E46A1B;font-weight:bold}
+.sc-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#E46A1B}
+.sc-tab-donate{display:inline-flex;align-items:center;gap:6px;color:#333;text-decoration:none}
+.sc-tab-donate:hover{color:var(--green2)}
+.sc-tab-donate svg{color:#E4573D}
+.sc-pane{display:none;padding:22px 0 8px}
+.sc-pane.on{display:block}
+.sc-main{width:50%;margin:0 auto}
+.sc-form{width:100%;border-collapse:collapse}
+.sc-form td{vertical-align:middle;font-size:14px;color:#333}
+.sc-form td.lb{width:100px;text-align:left}
+.sc-form .sc-ctl{padding:8px 0}
+.sc-radio{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:14px;color:#333;cursor:pointer;user-select:none}
+.sc-radio input{width:15px;height:15px;margin:0;accent-color:#666;cursor:pointer}
+.sc-check{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#333;cursor:pointer;user-select:none}
+.sc-check input{width:15px;height:15px;margin:0;accent-color:#337AB7;cursor:pointer}
+.sc-pwcell{position:relative}
+.sc-pw{display:none;width:100px;height:30px;position:absolute;left:96px;top:50%;transform:translateY(-50%);border:1px solid #CCC;border-radius:3px;padding:0 8px;font-size:13px;font-family:inherit;outline:none}
+.sc-pw.show{display:block}
+.sc-input,.sc-textarea{width:100%;border:1px solid #CCC;border-radius:3px;padding:6px 10px;font-size:14px;font-family:inherit;color:#333;outline:none;background:#fff;box-sizing:border-box}
+.sc-input{height:34px}
+.sc-textarea{height:70px;resize:vertical;line-height:1.7}
+.sc-input:focus,.sc-textarea:focus{border-color:#7CBD3F;box-shadow:0 0 0 2px rgba(124,189,63,.15)}
+.sc-input::placeholder,.sc-textarea::placeholder{color:#ADADAD}
+.sc-btn{display:inline-block;min-width:54px;height:34px;padding:0 12px;border:1px solid #4CAE4C;border-radius:4px;background:#5CB85C;color:#fff;font-size:14px;font-family:inherit;cursor:pointer}
+.sc-btn:hover{background:#4CAE4C}
+.sc-callback{line-height:50px;font-size:14px;color:#333}
+.sc-callback p{margin:0;font-size:14px;line-height:1.9}
+.sc-callback code{font-family:Consolas,"Courier New",monospace;font-size:14px;word-break:break-all}
+.sc-help p,.sc-log p{font-size:14px;color:#333;line-height:2;margin:0 0 4px}
+.sc-topic{margin-top:30px;border-top:1px solid #EFEFEF;padding-top:26px}
+.sc-t-title{font-size:16px;color:#333;font-weight:bold;margin-bottom:18px}
+.sc-chan{display:flex;align-items:center;gap:14px;font-size:13px;color:#666;margin-bottom:10px}
+.sc-chan a{color:#666}
+.sc-chan a.on{color:#E46A1B;font-weight:bold}
+.sc-chan a:hover{color:var(--green2)}
+.sc-tipbar{font-size:12px;color:#999;line-height:1.9;margin-bottom:14px}
+.sc-pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 14px;font-size:13px;color:#666}
+.sc-pg{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border:1px solid #DDD;border-radius:3px;color:#555;background:#fff}
+.sc-pg:hover{border-color:var(--green);color:var(--green2)}
+.sc-pg.on{border-color:#337AB7;color:#fff;background:#337AB7}
+.sc-pgstat{margin-left:6px;color:#999}
+.sc-cms{list-style:none;margin:0;padding:0}
+.sc-cm{display:flex;gap:14px;padding:18px 0;border-bottom:1px dashed #ECECEC}
+.sc-av{width:60px;flex:none;text-align:center}
+.sc-av img{width:48px;height:48px;border-radius:4px;object-fit:cover;display:block;margin:0 auto 6px;background:#EFEFEF}
+.sc-av-ph{display:block;width:48px;height:48px;line-height:48px;border-radius:4px;background:#5F7A8C;color:#fff;font-size:17px;margin:0 auto 6px;text-align:center}
+.sc-floor{font-size:12px;color:#999}
+.sc-body{flex:1;min-width:0;overflow:hidden}
+.sc-meta{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sc-name{font-size:13px;color:#337AB7}
+.sc-ctime{font-size:12px;color:#999}
+.sc-say{max-height:180px;overflow:hidden}
+.sc-say p{margin:0 0 2px;font-size:14px;color:#333;line-height:1.9;word-break:break-all;overflow-wrap:anywhere}
+.sc-reply{display:inline-block;margin-top:6px;font-size:12px;color:#999}
+.sc-reply:hover{color:var(--green2)}
+@media (max-width:1240px){.sc-wrap{width:auto;padding:0 15px}.sc-main{width:100%}.sc-bc{width:auto;margin:20px 15px 0}}
+
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<div class="sc-bc">
+  <a class="sc-bc-home" href="index.html" aria-label="回到首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.8 12.3h3.1V21h5.3v-5.6h3.6V21h5.3v-8.7h3.1z"/></svg></a>
+  <span class="sc-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <a class="sc-bc-item" href="tools.html">MC百科实用工具</a>
+  <span class="sc-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="sc-bc-item cur">神秘代码</span>
+</div>
+<div class="sc-wrap">
+  <div class="sc-tags">
+    <span class="cap">深入探索</span>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">预购主机游戏</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">报名数学课程</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">咨询网络安全</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">挑选数码产品</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">选购电动工具</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">查阅在线词典</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习计算机课</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习外语课程</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习编程课程</a>
+    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">比较宽带套餐</a>
+  </div>
+
+  <div class="sc-tabbar">
+    <button class="sc-tab on" type="button" data-tab="1">工具界面</button>
+    <button class="sc-tab" type="button" data-tab="2">使用帮助</button>
+    <button class="sc-tab" type="button" data-tab="3">更新日志</button>
+    <a class="sc-tab sc-tab-donate" href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.4-8.8C1.2 9.1 2.7 5.6 6 4.6c2.1-.6 4.3.3 6 2.3 1.7-2 3.9-2.9 6-2.3 3.3 1 4.8 4.5 3.4 7.6C19.5 16.3 12 21 12 21z"/></svg>奶一口</a>
+  </div>
+
+  <div class="sc-pane on" id="pane1">
+    <div class="sc-main">
+      <table class="sc-form">
+        <tr>
+          <td class="lb" style="height:50px">操作类型：</td>
+          <td class="sc-ctl">
+            <label class="sc-radio"><input name="codetype" id="scDecode" value="decode" checked type="radio"><span>解密</span></label>
+            <label class="sc-radio"><input name="codetype" id="scCode" value="code" type="radio"><span>加密</span></label>
+          </td>
+        </tr>
+        <tr>
+          <td class="lb" style="height:70px">内容提取码：</td>
+          <td class="sc-ctl sc-pwcell">
+            <label class="sc-check"><input name="usePasswords" id="scUsePw" value="1" type="checkbox"><span>使用</span></label>
+            <input class="sc-pw" id="scPw" type="text" maxlength="8" placeholder="1-8 位">
+          </td>
+        </tr>
+        <tr class="sc-row-plain" style="display:none">
+          <td class="lb" style="height:70px">明文:</td>
+          <td class="sc-ctl"><textarea class="sc-textarea" id="scText" rows="3" placeholder="要加密的内容，最多 65535 字节"></textarea></td>
+        </tr>
+        <tr class="sc-row-key">
+          <td class="lb" style="height:70px">秘钥:</td>
+          <td class="sc-ctl"><input class="sc-input" id="scKey" type="text" placeholder="粘贴神秘代码，如 #eIfpzvG"></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="sc-ctl">
+            <input class="sc-btn" id="scSub" value="解密" type="button">
+            <div class="sc-callback" id="scCallback"></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sc-pane sc-help" id="pane2">
+    <p>1.为了安全, 明文中的HTML标签与实体会被转义;</p>
+    <p>2.单次可加密的内容最大为 65535 字节 (约 21845 个汉字);</p>
+    <p>3.请勿用于违反国家法规用途~</p>
+  </div>
+
+  <div class="sc-pane sc-log" id="pane3">
+    <p><strong>2018年5月19日</strong></p>
+    <p>追加自定义内容提取码加密功能~</p>
+    <p><strong>2017年12月9日</strong></p>
+    <p>新鲜出炉..</p>
+  </div>
+
+  <div class="sc-topic">
+    <div class="sc-t-title">工具短评：</div>
+    <div class="sc-chan">
+      <span>选择频道:</span>
+      <a class="sc-chan-a on" href="#" data-chan="1">[ 喷泉广场 ]</a>
+      <a class="sc-chan-a" href="#" data-chan="2">冒险者公会</a>
+      <a class="sc-chan-a" href="#" data-chan="3">丛林神庙</a>
+    </div>
+    <div class="sc-tipbar">小贴士：MC百科官方不会在短评回复中发布MOD下载，非官方MOD下载中可能包含魔改包或木马文件！请支持 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[官方正版下载]</a> 与 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[MC百科正版下载]</a> 。</div>
+      <div class="sc-pager">
+        <a class="sc-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
+        <a class="sc-pg" href="#" data-toast="第 2 页（演示）">2</a>
+        <a class="sc-pg" href="#" data-toast="第 3 页（演示）">3</a>
+        <a class="sc-pg" href="#" data-toast="下一页（演示）">下一页</a>
+        <a class="sc-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <span class="sc-pgstat">当前 1 / 24 页　共有 478 条</span>
+      </div>
+    <ul class="sc-cms">
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/av6.png" alt="焚燒冬天·墨白言靈"><span class="sc-floor">498 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">焚燒冬天·墨白言靈</span><span class="sc-ctime">2年前</span></div>
+            <div class="sc-say"><p>[ 回复 压缩咸鱼 的短评： 唯一就是没法删评（ ]</p><p>怪不得很多本该删掉的短评居然还活着）</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/av6.png" alt="焚燒冬天·墨白言靈"><span class="sc-floor">497 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">焚燒冬天·墨白言靈</span><span class="sc-ctime">2年前</span></div>
+            <div class="sc-say"><p>[ 回复 成分不明者 的短评： nya~ ]</p><p>喵呜（）</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/av5.png" alt="成分不明者"><span class="sc-floor">496 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">成分不明者</span><span class="sc-ctime">3年前</span></div>
+            <div class="sc-say"><p>nya~</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/av2.png" alt="压缩咸鱼"><span class="sc-floor">495 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">压缩咸鱼</span><span class="sc-ctime">3年前</span></div>
+            <div class="sc-say"><p>[ 回复 3.14159265358979 的短评： 测试测试 ]</p><p>唯一就是没法删评（</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/ident1b.jpg" alt="3.14159265358979"><span class="sc-floor">494 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
+            <div class="sc-say"><p>测试测试</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/ident1b.jpg" alt="3.14159265358979"><span class="sc-floor">493 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
+            <div class="sc-say"><p>[ 回复 Shining Cube 的短评： #eIfpzvG无提取码（有好康的） ]</p><p>azzz，回错人了</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/ident1b.jpg" alt="3.14159265358979"><span class="sc-floor">492 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
+            <div class="sc-say"><p>[ 回复 Shining Cube 的短评： #eIfpzvG无提取码（有好康的） ]</p><p>这是什么</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="sc-cm">
+          <div class="sc-av"><img src="assets/sc/avatars/av8.png" alt="Shining Cube"><span class="sc-floor">491 楼</span></div>
+          <div class="sc-body">
+            <div class="sc-meta"><span class="sc-name">Shining Cube</span><span class="sc-ctime">4年前</span></div>
+            <div class="sc-say"><p>#eIfpzvG</p><p>无提取码（有好康的）</p></div>
+            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+    </ul>
+      <div class="sc-pager">
+        <a class="sc-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
+        <a class="sc-pg" href="#" data-toast="第 2 页（演示）">2</a>
+        <a class="sc-pg" href="#" data-toast="第 3 页（演示）">3</a>
+        <a class="sc-pg" href="#" data-toast="下一页（演示）">下一页</a>
+        <a class="sc-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <span class="sc-pgstat">当前 1 / 24 页　共有 478 条</span>
+      </div>
+  </div>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 神秘代码 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+<script>
+
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1700);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-toast]');
+    if(a){e.preventDefault();toast(a.getAttribute('data-toast'));return;}
+    var c=e.target.closest('.sc-chan-a');
+    if(c){e.preventDefault();
+      [].forEach.call(document.querySelectorAll('.sc-chan-a'),function(x){x.classList.remove('on')});
+      c.classList.add('on');
+      toast('已切换到频道：'+c.textContent.replace(/[\[\]]/g,'').trim()+'（演示）');
+    }
+  });
+
+  /* ---- 本地加解密（原站由服务端短码实现，本地用自包含可逆算法） ---- */
+  var MAGIC1=0x4d, MAGIC2=0x43;
+  function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h>>>0;}
+  function stream(seed){var h=seed>>>0;return function(){h=(h*1664525+1013904223)>>>0;return (h>>>16)&0xFF;};}
+  function b64u(arr){var s='';for(var i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);
+    return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  function ub64u(str){
+    var s=str.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='=';
+    var bin=atob(s),a=[];
+    for(var i=0;i<bin.length;i++)a.push(bin.charCodeAt(i));
+    return a;
+  }
+  function pwHash(pw){var h=hashStr('sc#'+pw);return [(h>>>24)&255,(h>>>16)&255,(h>>>8)&255,h&255];}
+  function looksCode(s){
+    var c=(''+s).trim().replace(/^#/,'');
+    if(c.length<8||!/^[A-Za-z0-9\-_]+$/.test(c))return false;
+    try{var raw=ub64u(c);return raw.length>4&&raw[0]===MAGIC1&&raw[1]===MAGIC2;}catch(e){return false;}
+  }
+  function encode(plain,pw){
+    var bytes=new TextEncoder().encode(plain);
+    var sig=pw?pwHash(pw):[0,0,0,0];
+    var st=stream(hashStr('mcmod-'+pw));
+    var out=[MAGIC1,MAGIC2,pw?1:0,sig[0],sig[1],sig[2],sig[3]];
+    for(var i=0;i<bytes.length;i++)out.push(bytes[i]^st());
+    return '#'+b64u(out);
+  }
+  function decode(code,pw){
+    var c=(''+code).trim().replace(/^#/,'').replace(/\s+/g,'');
+    var raw;
+    try{raw=ub64u(c);}catch(e){return {err:'bad'};}
+    if(raw.length<5||raw[0]!==MAGIC1||raw[1]!==MAGIC2)return {err:'bad'};
+    var flag=raw[2];
+    if(flag===1&&!pw)return {err:'pw'};
+    if(flag===1){var s=pwHash(pw);if(s[0]!==raw[3]||s[1]!==raw[4]||s[2]!==raw[5]||s[3]!==raw[6])return {err:'pw'};}
+    var st=stream(hashStr('mcmod-'+(flag===1?pw:'')));
+    var bytes=[];
+    for(var i=7;i<raw.length;i++)bytes.push(raw[i]^st());
+    try{
+      var txt=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(bytes));
+      return {ok:true,text:txt};
+    }catch(e){return {err:'bad'};}
+  }
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  var plainRow=document.querySelector('.sc-row-plain');
+  var keyRow=document.querySelector('.sc-row-key');
+  var pw=document.getElementById('scPw');
+  var usePw=document.getElementById('scUsePw');
+  var cb=document.getElementById('scCallback');
+  var sub=document.getElementById('scSub');
+
+  document.getElementById('scCode').addEventListener('click',function(){
+    plainRow.style.display=''; keyRow.style.display='none'; sub.value='加密'; cb.innerHTML='';
+  });
+  document.getElementById('scDecode').addEventListener('click',function(){
+    plainRow.style.display='none'; keyRow.style.display=''; sub.value='解密'; cb.innerHTML='';
+  });
+  usePw.addEventListener('click',function(){ pw.classList.toggle('show',usePw.checked); });
+
+  sub.addEventListener('click',function(){
+    var isCode=document.getElementById('scCode').checked;
+    var p=usePw.checked? pw.value.trim().replace(/<[^<>]+?>/g,'') : '';
+    if(usePw.checked&&!p.length){usePw.checked=false;pw.classList.remove('show');}
+    if(isCode){
+      var txt=document.getElementById('scText').value.trim();
+      if(!txt){cb.innerHTML='<p>请先输入要加密的明文~</p>';return;}
+      if(new TextEncoder().encode(txt).length>65535){cb.innerHTML='<p>内容超出 65535 字节上限, 请分批加密~</p>';return;}
+      if(looksCode(txt)){cb.innerHTML='<p>神秘代码最多只允许嵌套一次~!! (皮???)</p>';return;}
+      var out=encode(txt,p);
+      cb.innerHTML = p
+        ? '<p>加密成功~ 神秘代码为: <code style="color:#0066CC">'+esc(out)+'</code>, 内容提取码为: <code style="color:#F30">'+esc(p)+'</code></p><p>*此消息仅显示一次, 丢失后无法找回, 务必用可靠方式记录 :)</p>'
+        : '<p>加密成功~ 神秘代码为：<code style="color:#0066CC">'+esc(out)+'</code></p>';
+    } else {
+      var code=document.getElementById('scKey').value.trim();
+      if(!code){cb.innerHTML='<p>请粘贴神秘代码~</p>';return;}
+      var r=decode(code,p);
+      if(r.err==='pw'){cb.innerHTML='<p>内容提取码不匹配.</p>';return;}
+      if(!r.ok){cb.innerHTML='<p>解密失败, 秘钥有误！</p>';return;}
+      cb.innerHTML='<p>解密成功~ 明文为：<code>'+esc(r.text)+'</code></p>';
+    }
+  });
+})();
+
+</script>
+<script>
+
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.sc-tab[data-tab]'));
+  function show(n){
+    tabs.forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===n);});
+    ['1','2','3'].forEach(function(k){
+      var p=document.getElementById('pane'+k); if(p) p.classList.toggle('on', k===n);
+    });
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));});});
+})();
+
+</script>
+</body>
+</html>

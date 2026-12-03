@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOD特性警示 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{--bg:#fff;--panel:#fff;--line:rgba(0,0,0,.10);--green:#7CBD3F;--green2:#3E7B2C;--text:#333;--dim:#9AA0A0;--red:#E0603A;--orange:#E8962A;--blue:#4C7FE0;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+.bug-hero{height:204px;background:linear-gradient(90deg,#3A85D6 0%,#59ADEA 48%,#86D0F7 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.bug-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 0,rgba(255,255,255,.28),rgba(255,255,255,0) 62%)}
+.bug-hero .in{position:relative;z-index:2;text-align:center;color:#fff}
+.bug-hero h1{font-size:36px;font-weight:bold;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.18)}
+.bug-hero p{margin-top:14px;font-size:14px;color:rgba(255,255,255,.94);text-shadow:0 1px 4px rgba(0,0,0,.15)}
+.bug-body{padding:18px 0 10px}
+.tips{display:flex;align-items:flex-start;gap:6px;background:#fff;border:1px solid #E6E8EB;border-left:3px solid #4C9AE8;border-radius:4px;padding:9px 14px;font-size:14px;color:#777;line-height:1.7;margin-bottom:22px}
+.tips a{color:#2C7FD0;margin-left:6px;white-space:nowrap}
+.tips a:hover{text-decoration:underline}
+.bug-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:12px;row-gap:6px;padding-bottom:26px}
+.bug-card{display:flex;gap:10px;min-width:0;height:128px;padding:2px 0 0}
+.bug-card img{width:80px;height:80px;object-fit:contain;flex:none;background:transparent}
+.bug-card.flat .bug-i{padding-left:90px}
+.bug-i{min-width:0;padding-top:1px}
+.bug-card h5{font-size:14px;color:#333;font-weight:normal;line-height:23px;height:23px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bug-card:hover h5{color:var(--green2)}
+.lv{display:inline-block;font-size:12px;line-height:16px;padding:2px 5px;color:#fff;margin-top:3px;cursor:help}
+.lv.lv0{background:transparent;color:#555;padding-left:0;padding-right:0}
+.lv.lv1{background:#AAA}
+.lv.lv2{background:#093}
+.lv.lv3{background:#F80}
+.lv.lv4{background:#F40}
+.lv.lv5{background:#000}
+.bug-meta{font-size:12px;color:#888;line-height:19px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:10px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1279px){
+  .frame{width:100%;padding:0 12px}
+  .bug-hero{height:170px}
+  .bug-hero h1{font-size:28px}
+  .bug-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-top{flex-wrap:wrap;gap:22px}
+  .ft-brand{max-width:100%}
+}
+@media(max-width:700px){
+  .bug-grid{grid-template-columns:1fr}
+  .bug-card{height:auto}
+}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav on" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+
+<div class="bug-hero">
+  <div class="in">
+    <h1>MOD特性警示</h1>
+    <p>提供模组中物品或玩法上的设计缺陷的展示与查询，可供开服人员避开风险。</p>
+  </div>
+</div>
+
+<div class="frame bug-body">
+  <div class="tips">
+    <span>如果你发现了本站未收录的MOD特性，可以通过右侧的联系方式提交反馈，随后会有硬核玩家核实评估后加入此特性列表。</span>
+    <a href="#" data-toast="MOD特性反馈（演示）">MOD特性反馈</a>
+  </div>
+  <div class="bug-grid">
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181387.html" target="_blank"><img src="assets/bug/icons/20181387.png" alt="石制手杖 (Stone Wand)"><div class="bug-i"><h5>建筑手杖刷反应堆方块</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="constructionwand-1.20.1-2.11;Powah-5.0.8">constructionwand-1.20.1-2.11;Powah-5.0.8</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181386.html" target="_blank"><img src="assets/bug/icons/20181386.png" alt="蓝图 (Schematic)"><div class="bug-i"><h5>机械动力蓝图刷物品和执行命令</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.20.1-0.5.1f">1.20.1-0.5.1f</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181385.html" target="_blank"><img src="assets/bug/icons/20181385.png" alt="传送带 (Mechanical Belt)"><div class="bug-i"><h5>传送带 (Mechanical Belt)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="0.5.1f">0.5.1f</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181384.html" target="_blank"><img src="assets/bug/icons/20181384.png" alt="自动合成器 (Auto Crafter)"><div class="bug-i"><h5>自动合成器 (Auto Crafter)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="Minecraft 1.18.2、1.20">Minecraft 1.18.2、1.20</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181383.html" target="_blank"><img src="assets/bug/icons/20181383.png" alt="坩埚 (Crucible)"><div class="bug-i"><h5>1份材料4份产出</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181382.html" target="_blank"><div class="bug-i"><h5>车万女仆可堆叠物品复制</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.16.5 1.0.0-1.0.2">1.16.5 1.0.0-1.0.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181381.html" target="_blank"><div class="bug-i"><h5>狼吞虎咽Mod物品复制</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181380.html" target="_blank"><div class="bug-i"><h5>Dank Storage 刷物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2/1.16.5">1.12.2/1.16.5</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181379.html" target="_blank"><img src="assets/bug/icons/20181379.png" alt="魔力脉冲枪 (Mana Blaster)"><div class="bug-i"><h5>装配透镜后魔力脉冲击中方块崩溃</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="Botania+r1.10-363;extrautils2-1.12-1.9.9">Botania+r1.10-363;extrautils2-1.12-1.9.9</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181378.html" target="_blank"><img src="assets/bug/icons/20181378.png" alt="机械手 (Deployer)"><div class="bug-i"><h5>机械手抽屉复制</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.18.2">1.18.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181377.html" target="_blank"><img src="assets/bug/icons/20181377.png" alt="原子再构机 (Atomic Reconstructor)"><div class="bug-i"><h5>原子再构机刷出任意物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="r151-2">r151-2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181376.html" target="_blank"><img src="assets/bug/icons/20181376.png" alt="红物质拳剑 (Red Katar)"><div class="bug-i"><h5>无限黏液草丛</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.16.5">1.16.5</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181375.html" target="_blank"><img src="assets/bug/icons/20181375.png" alt="Restructurer"><div class="bug-i"><h5>无对应配方导致的崩溃</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.12.2-1.0.5">1.12.2-1.0.5</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181374.html" target="_blank"><img src="assets/bug/icons/20181374.png" alt="凿子 (Chisel)"><div class="bug-i"><h5>匠魂补充凿子刷物品</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="TinkersComplement-1.12.2-0.4.3；Chisel-MC1.12.2-1.0.2.45">TinkersComplement-1.12.2-0.4.3；Chisel-MC1.12.2-1.0.2.45</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181373.html" target="_blank"><div class="bug-i"><h5>更好看的羊驼（Better Than Llamas）彩蛋崩溃</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.18-1.1.1">1.18-1.1.1</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181372.html" target="_blank"><img src="assets/bug/icons/20181372.png" alt="液体漏斗 (Liquid Hopper)"><div class="bug-i"><h5>液体漏斗 (Liquid Hopper)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="0.9.3-324">0.9.3-324</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181371.html" target="_blank"><img src="assets/bug/icons/20181371.png" alt="NTW-20反器材狙击步枪 (NTW-20)"><div class="bug-i"><h5>NTW-20</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="2.0-0.4.6.2">2.0-0.4.6.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181370.html" target="_blank"><div class="bug-i"><h5>沉浸式传送门命令</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.19.2-2.2.5">1.19.2-2.2.5</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181369.html" target="_blank"><img src="assets/bug/icons/20181369.png" alt="引路线卷 (Guiding Thread)"><div class="bug-i"><h5>引路线卷 (Guiding Thread)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181368.html" target="_blank"><img src="assets/bug/icons/20181368.png" alt="灵魂火盆 (Soul Brazier)"><div class="bug-i"><h5>灵魂火盆 (Soul Brazier)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181367.html" target="_blank"><img src="assets/bug/icons/20181367.png" alt="飞轮 (Flywheel)"><div class="bug-i"><h5>虚空飞轮</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="v0.3.2起">v0.3.2起</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181366.html" target="_blank"><img src="assets/bug/icons/20181366.png" alt="任务显示器 (Task Screen)"><div class="bug-i"><h5>任务显示器 (Task Screen)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC版本: 1.12.2">MC版本: 1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181365.html" target="_blank"><div class="bug-i"><h5>Apache Log4j 远程代码执行漏洞</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="Apache Log4j 2.x < 2.15.0">Apache Log4j 2.x < 2.15.0</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181364.html" target="_blank"><img src="assets/bug/icons/20181364.png" alt="旅行手袋 (Mini Handbag)"><div class="bug-i"><h5>旅行手袋 (Mini Handbag)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="r1.1-60">r1.1-60</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181363.html" target="_blank"><img src="assets/bug/icons/20181363.png" alt="空之律者 (Herrscher of the Void)"><div class="bug-i"><h5>盖亚守护者Ⅲ/空之律者</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="r1.1-60">r1.1-60</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181362.html" target="_blank"><img src="assets/bug/icons/20181362.png" alt="Airship Workbench (Airship Workbench)"><div class="bug-i"><h5>Airship Workbench (Airship Workbench)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="5.9.16">5.9.16</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181361.html" target="_blank"><div class="bug-i"><h5>冬冬的随意创作局域网连接和本地联机</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181360.html" target="_blank"><div class="bug-i"><h5>Eternal Tales建筑生成机制</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181359.html" target="_blank"><img src="assets/bug/icons/20181359.png" alt="巴迪卡牌包 (Buddycard Pack)"><div class="bug-i"><h5>巴迪卡牌包 (Buddycard Pack)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.16.5-2.5.0">1.16.5-2.5.0</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181358.html" target="_blank"><img src="assets/bug/icons/20181358.png" alt="空间IO系统 (Spatial IO System)"><div class="bug-i"><h5>空间塔搬混沌晶体</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181357.html" target="_blank"><img src="assets/bug/icons/20181357.png" alt="物质炮 (Matter Cannon)"><div class="bug-i"><h5>物质炮射末影龙崩端</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181356.html" target="_blank"><img src="assets/bug/icons/20181356.png" alt="星能液桶 (Liquid Starlight Bucket)"><div class="bug-i"><h5>[1.16.5] 星能液桶用于合成祭坛时不会消耗桶里的星能液</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.13.12">1.13.12</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181355.html" target="_blank"><div class="bug-i"><h5>反弹火球</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181354.html" target="_blank"><div class="bug-i"><h5>旅行者背包+灵魂绑定附魔（Corail的墓碑）刷物品</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181353.html" target="_blank"><img src="assets/bug/icons/20181353.png" alt="储电箱 (BatBox)"><div class="bug-i"><h5>储电箱免疫绑定诅咒</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181352.html" target="_blank"><img src="assets/bug/icons/20181352.png" alt="氧化 (Combustion)"><div class="bug-i"><h5>氧化 (Combustion)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181351.html" target="_blank"><div class="bug-i"><h5>整理 (Inventory Sorting)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC1.14+">MC1.14+</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181350.html" target="_blank"><img src="assets/bug/icons/20181350.png" alt="信标增强机 (Beacon Enhancer)"><div class="bug-i"><h5>信标增强机 (Beacon Enhancer)</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="1.15.x-1.16.x 1.10-1.11.2">1.15.x-1.16.x 1.10-1.11.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181349.html" target="_blank"><img src="assets/bug/icons/20181349.png" alt="坐标记录仪 (Coordinate Recorder)"><div class="bug-i"><h5>坐标记录仪 (Coordinate Recorder)</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="20w51a  1.12-1230">20w51a  1.12-1230</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181348.html" target="_blank"><img src="assets/bug/icons/20181348.png" alt="秋夕 (Qiuxi)"><div class="bug-i"><h5>秋夕 (Qiuxi)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title=""></p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181347.html" target="_blank"><img src="assets/bug/icons/20181347.png" alt="贝叶棕钓鱼竿 (Corphyry Fishing Rod)"><div class="bug-i"><h5>贝叶棕钓鱼竿 (Corphyry Fishing Rod)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="PrimalCore-1.12.2-0.6.105">PrimalCore-1.12.2-0.6.105</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181346.html" target="_blank"><img src="assets/bug/icons/20181346.png" alt="终极无线终端 (Wireless Ultimate Terminal)"><div class="bug-i"><h5>终极无线终端 (Wireless Ultimate Terminal)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.12.2-1.0.34">1.12.2-1.0.34</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181345.html" target="_blank"><img src="assets/bug/icons/20181345.png" alt="黑洞护符 (Black Hole Talisman)"><div class="bug-i"><h5>黑洞护符 (Black Hole Talisman)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="R1.10-363">R1.10-363</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181344.html" target="_blank"><img src="assets/bug/icons/20181344.png" alt="/dev/null (/dev/null)"><div class="bug-i"><h5>/dev/null (/dev/null)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10-1.4.3">1.7.10-1.4.3</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181343.html" target="_blank"><img src="assets/bug/icons/20181343.png" alt="基础工作台 (Basic Crafting Table)"><div class="bug-i"><h5>基础工作台 (Basic Crafting Table)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="Extended Crafting-1.5.6">Extended Crafting-1.5.6</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181342.html" target="_blank"><img src="assets/bug/icons/20181342.png" alt="工具装配台 (Tool Station)"><div class="bug-i"><h5>匠魂装配台</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181341.html" target="_blank"><img src="assets/bug/icons/20181341.png" alt="世界再见 (Goodbye world)"><div class="bug-i"><h5>世界再见 (Goodbye world)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2">MC-1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181340.html" target="_blank"><div class="bug-i"><h5>Blur导致Storage Tech的GUI部分消失</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="MC-1.12.2">MC-1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181339.html" target="_blank"><img src="assets/bug/icons/20181339.png" alt="鱼缸 (Fish Tank)"><div class="bug-i"><h5>鱼缸 (Fish Tank)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="MC-1.7.10;MOD-Mariculture-Deluxe-1.7.10-1.3.0-6">MC-1.7.10;MOD-Mariculture-Deluxe-1.7.10-1.3.0-6</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181338.html" target="_blank"><img src="assets/bug/icons/20181338.png" alt="黑洞存储控制器(弃用) (Black Hole Controller (DEPRECATED))"><div class="bug-i"><h5>黑洞存储控制器(弃用) (Black Hole Controller (DEPRECATED))</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2；MOD-industrialforegoing-1.12.2-1.12.13-237">MC-1.12.2；MOD-industrialforegoing-1.12.2-1.12.13-237</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181335.html" target="_blank"><div class="bug-i"><h5>ForgeMultipart</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="MC-1.12.2;MOD-ForgeMultipart-1.12.2-2.6.2.83-universal">MC-1.12.2;MOD-ForgeMultipart-1.12.2-2.6.2.83-universal</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181334.html" target="_blank"><img src="assets/bug/icons/20181334.png" alt="手掌花 (Rannuncarpus)"><div class="bug-i"><h5>手掌花 (Rannuncarpus)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-Botania+r1.10-363">MC-1.12.2;MOD-Botania+r1.10-363</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181333.html" target="_blank"><img src="assets/bug/icons/20181333.png" alt="虚空瓶 (Void Bottle)"><div class="bug-i"><h5>虚空瓶 (Void Bottle)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="MC-1.7.10">MC-1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181332.html" target="_blank"><img src="assets/bug/icons/20181332.png" alt="拆解台 (Uncrafting Table)"><div class="bug-i"><h5>拆解台 (Uncrafting Table)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2">MC-1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181331.html" target="_blank"><img src="assets/bug/icons/20181331.png" alt="魔力超立方体 (Mana Tesseract)"><div class="bug-i"><h5>魔力超立方体 (Mana Tesseract)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-BotanicAdditions-1.12.2-3r">MC-1.12.2;MOD-BotanicAdditions-1.12.2-3r</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181330.html" target="_blank"><img src="assets/bug/icons/20181330.png" alt="魔力超立方体 (Mana Tesseract)"><div class="bug-i"><h5>魔力超立方体 (Mana Tesseract)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="MC-1.12.2;MOD-BotanicAdditions-1.12.2-3r">MC-1.12.2;MOD-BotanicAdditions-1.12.2-3r</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181329.html" target="_blank"><div class="bug-i"><h5>旅行者背包 (Traveller's Backpack)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-TravelersBackpack-1.12.2-1.0.33">MC-1.12.2;MOD-TravelersBackpack-1.12.2-1.0.33</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181328.html" target="_blank"><img src="assets/bug/icons/20181328.png" alt="终极维生指环 (Ultimate Life Support Ring)"><div class="bug-i"><h5>终极维生指环 (Ultimate Life Support Ring)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="MC-1.12.2;MOD-MoreElectricTools.v1.64">MC-1.12.2;MOD-MoreElectricTools.v1.64</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181327.html" target="_blank"><img src="assets/bug/icons/20181327.png" alt="帐篷 (Teepee)"><div class="bug-i"><h5>帐篷 (Teepee)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="MC-1.7.10;MOD-Terrafirmacraft+0.85.3">MC-1.7.10;MOD-Terrafirmacraft+0.85.3</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181326.html" target="_blank"><img src="assets/bug/icons/20181326.png" alt="拆解台 (Uncrafting Table)"><div class="bug-i"><h5>拆解台 (Uncrafting Table)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-twilightforest-1.12.2-3.10.1013-universal">MC-1.12.2;MOD-twilightforest-1.12.2-3.10.1013-universal</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181325.html" target="_blank"><img src="assets/bug/icons/20181325.png" alt="物品提取管道 (Item Extraction Cable)"><div class="bug-i"><h5>物品提取管道 (Item Extraction Cable)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-UltimateStack-1.12.2-1.3.1;Cyclic-1.12.2-1.20.4">MC-1.12.2;MOD-UltimateStack-1.12.2-1.3.1;Cyclic-1.12.2-1.20.4</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181324.html" target="_blank"><img src="assets/bug/icons/20181324.png" alt="背包(基础) (Satchel (Basic))"><div class="bug-i"><h5>背包(基础) (Satchel (Basic))</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.4">MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.4</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181323.html" target="_blank"><img src="assets/bug/icons/20181323.png" alt="渡鸦哨 (Raven Whistle)"><div class="bug-i"><h5>渡鸦哨 (Raven Whistle)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="MC-1.12.2;MOD-Fish's+Undead+Rising-1.1.0b">MC-1.12.2;MOD-Fish's+Undead+Rising-1.1.0b</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181322.html" target="_blank"><img src="assets/bug/icons/20181322.png" alt="虚空口袋 (Voidlinked Bag)"><div class="bug-i"><h5>虚空口袋 (Voidlinked Bag)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="MC-1.7.10;MOD-WitchingGadgets-1.7.10-1.2.2">MC-1.7.10;MOD-WitchingGadgets-1.7.10-1.2.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181321.html" target="_blank"><img src="assets/bug/icons/20181321.png" alt="储物箱 (基础) (Cache (Basic))"><div class="bug-i"><h5>储物箱 (基础) (Cache (Basic))</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.7.1-universal;TConstruct-2.13.0.179及以上">MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.7.1-universal;TConstruct-2.13.0.179及以上</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181320.html" target="_blank"><img src="assets/bug/icons/20181320.png" alt="物流整理机 (Logistical Sorter)"><div class="bug-i"><h5>物流整理机 (Logistical Sorter)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.7.10;MOD-Thermal Expansion 4-4.1.5-248;Mekanism-9.1.1.1031">MC-1.7.10;MOD-Thermal Expansion 4-4.1.5-248;Mekanism-9.1.1.1031</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181319.html" target="_blank"><img src="assets/bug/icons/20181319.png" alt="Translocation Matrix"><div class="bug-i"><h5>Translocation Matrix</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="MC-1.12.2;MOD-Lordcraft-2.10.1">MC-1.12.2;MOD-Lordcraft-2.10.1</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181318.html" target="_blank"><img src="assets/bug/icons/20181318.png" alt="储物箱 (基础) (Cache (Basic))"><div class="bug-i"><h5>储物箱 (基础) (Cache (Basic))</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.7.1-universal;industrialcraft-2-2.8.190-ex112">MC-1.12.2;MOD-ThermalExpansion-1.12.2-5.5.7.1-universal;industrialcraft-2-2.8.190-ex112</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181317.html" target="_blank"><img src="assets/bug/icons/20181317.png" alt="红石冷凝模块 (RSH-Condensator)"><div class="bug-i"><h5>红石冷凝模块 (RSH-Condensator)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="MC-1.12.2 MOD-2-2.8.194-ex112及以上">MC-1.12.2 MOD-2-2.8.194-ex112及以上</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181315.html" target="_blank"><img src="assets/bug/icons/20181315.png" alt="活化权杖 (Wand of Animation)"><div class="bug-i"><h5>活化权杖 (Wand of Animation)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="MOD-1.0.30, MC-1.12.2">MOD-1.0.30, MC-1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181314.html" target="_blank"><div class="bug-i"><h5>作弊端发包漏洞</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10(证实) 1.12.2(证实)">1.7.10(证实) 1.12.2(证实)</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181313.html" target="_blank"><img src="assets/bug/icons/20181313.png" alt="合成器 (Mechanical Crafter)"><div class="bug-i"><h5>合成器 (Mechanical Crafter)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="MC版本: 1.12.2, MOD版本: 1.9.9">MC版本: 1.12.2, MOD版本: 1.9.9</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181312.html" target="_blank"><img src="assets/bug/icons/20181312.png" alt="魔力脉冲枪 (Mana Blaster)"><div class="bug-i"><h5>魔力脉冲枪 (Mana Blaster)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181311.html" target="_blank"><img src="assets/bug/icons/20181311.png" alt="灵魂瓶 (Soul Vial)"><div class="bug-i"><h5>灵魂瓶捕捉容器实体在电动刷怪箱刷物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181310.html" target="_blank"><img src="assets/bug/icons/20181310.png" alt="阿尔忒弥斯「耀月」"><div class="bug-i"><h5>阿尔忒弥斯「耀月」</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181309.html" target="_blank"><img src="assets/bug/icons/20181309.png" alt="显示屏 (Display Screen)"><div class="bug-i"><h5>死亡后无法正常与实用物流监控2中的显示器交互</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="可重现的MOD版本: 3.0.8-11">可重现的MOD版本: 3.0.8-11</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181308.html" target="_blank"><img src="assets/bug/icons/20181308.png" alt="水库方块核心 (Reservoir Block Core)"><div class="bug-i"><h5>水力方块刷IC流体单元</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181307.html" target="_blank"><div class="bug-i"><h5>精英怪刷拔刀剑Bug</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10-1.12.2">1.7.10-1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181306.html" target="_blank"><img src="assets/bug/icons/20181306.png" alt="热力锅炉 (Thermoelectric Boiler)"><div class="bug-i"><h5>搬箱MOD搬运MEK多方块结构崩服</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181305.html" target="_blank"><img src="assets/bug/icons/20181305.png" alt="ME驱动器 (ME Drive)"><div class="bug-i"><h5>活塞推动ME驱动器崩溃问题</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181304.html" target="_blank"><img src="assets/bug/icons/20181304.png" alt="镶金手提袋 (Golden Bag of Holding)"><div class="bug-i"><h5>镶金手提袋与节点升级</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181303.html" target="_blank"><img src="assets/bug/icons/20181303.png" alt="木工机 (Carpenter)"><div class="bug-i"><h5>木工机 (Carpenter)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10,1.12.2">1.7.10,1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181302.html" target="_blank"><div class="bug-i"><h5>拔刀剑合成增加物品叠加数</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181301.html" target="_blank"><img src="assets/bug/icons/20181301.png" alt="诸神头盔 (oghelm)"><div class="bug-i"><h5>诸神套崩端</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181297.html" target="_blank"><img src="assets/bug/icons/20181297.png" alt="黑洞 (Blackhole)"><div class="bug-i"><h5>黑洞 (Blackhole)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181296.html" target="_blank"><img src="assets/bug/icons/20181296.png" alt="玻璃物品展示框 (Glass Item Frame)"><div class="bug-i"><h5>玻璃物品展示框 (Glass Item Frame)</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.13 ~ 1.14">1.13 ~ 1.14</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181295.html" target="_blank"><img src="assets/bug/icons/20181295.png" alt="木炭堆 (Charcoal Pit)"><div class="bug-i"><h5>木炭堆 (Charcoal Pit)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181294.html" target="_blank"><img src="assets/bug/icons/20181294.png" alt="数字型采矿机 (Digital Miner)"><div class="bug-i"><h5>数字型采矿机 (Digital Miner)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181293.html" target="_blank"><img src="assets/bug/icons/20181293.png" alt="水绣球 (Hydroangeas)"><div class="bug-i"><h5>水绣球 (Hydroangeas)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181292.html" target="_blank"><div class="bug-i"><h5>螺旋桨工作台 (Propeller Bench)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181291.html" target="_blank"><img src="assets/bug/icons/20181291.png" alt="雷电炸弹 (Lightning Bomb)"><div class="bug-i"><h5>雷电炸弹 (Lightning Bomb)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181290.html" target="_blank"><img src="assets/bug/icons/20181290.png" alt="大型钢流体单元 (Large Steel Fluid Cell)"><div class="bug-i"><h5>大型钢流体单元 (Large Steel Fluid Cell)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181289.html" target="_blank"><img src="assets/bug/icons/20181289.png" alt="龙颈之玉 (Jewel from the Dragon's Neck)"><div class="bug-i"><h5>龙颈之玉 (Jewel from the Dragon's Neck)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181288.html" target="_blank"><img src="assets/bug/icons/20181288.png" alt="工业工作台 (Industrial Workbench)"><div class="bug-i"><h5>工业工作台 (Industrial Workbench)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181287.html" target="_blank"><img src="assets/bug/icons/20181287.png" alt="木桶 (Barrel)"><div class="bug-i"><h5>木桶 (Barrel)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181286.html" target="_blank"><div class="bug-i"><h5>精准采集林业树叶崩端</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181285.html" target="_blank"><img src="assets/bug/icons/20181285.png" alt="装瓶机 (Bottler)"><div class="bug-i"><h5>装瓶机 (Bottler)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181284.html" target="_blank"><img src="assets/bug/icons/20181284.png" alt="拆解台 (Uncrafting Table)"><div class="bug-i"><h5>拆解台</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10~1.12.2">1.7.10~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181283.html" target="_blank"><img src="assets/bug/icons/20181283.png" alt="旅行手袋 (Mini Handbag)"><div class="bug-i"><h5>旅行手袋 (Mini Handbag)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181282.html" target="_blank"><img src="assets/bug/icons/20181282.png" alt="合成站 (Crafting Station)"><div class="bug-i"><h5>合成站 (Crafting Station)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10~1.12.2">1.7.10~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181281.html" target="_blank"><img src="assets/bug/icons/20181281.png" alt="EFLN"><div class="bug-i"><h5>EFLN</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181280.html" target="_blank"><img src="assets/bug/icons/20181280.png" alt="末影之手 (Hand of Ender)"><div class="bug-i"><h5>末影之手 (Hand of Ender)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10~1.12.2">1.7.10~1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181279.html" target="_blank"><div class="bug-i"><h5>致命怪物窃贼刷物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.10.2~1.12.2">1.10.2~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181278.html" target="_blank"><img src="assets/bug/icons/20181278.png" alt="湮灭弹 (Oblivion Deathbomb)"><div class="bug-i"><h5>湮灭弹 (Oblivion Deathbomb)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181277.html" target="_blank"><img src="assets/bug/icons/20181277.png" alt="生物球 (空) (Morb (Empty))"><div class="bug-i"><h5>生物球 (空) (Morb (Empty))</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="1.10.2~1.12.2">1.10.2~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181276.html" target="_blank"><img src="assets/bug/icons/20181276.png" alt="流体球 (空) (Florb (Empty))"><div class="bug-i"><h5>流体球 (空) (Florb (Empty))</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.10.2~1.12.2">1.10.2~1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181275.html" target="_blank"><div class="bug-i"><h5>恐怖生物的背包宠物刷物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10~1.12.2">1.7.10~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181274.html" target="_blank"><img src="assets/bug/icons/20181274.png" alt="感应炉 (Induction Smelter)"><div class="bug-i"><h5>工业时代2锡1:1换铁</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181273.html" target="_blank"><img src="assets/bug/icons/20181273.png" alt="末影采石场 (Ender Quarry)"><div class="bug-i"><h5>末影采石场 (Ender Quarry)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181272.html" target="_blank"><img src="assets/bug/icons/20181272.png" alt="末影岩浆泵 (Ender-Thermic Pump)"><div class="bug-i"><h5>末影岩浆泵 (Ender-Thermic Pump)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181271.html" target="_blank"><img src="assets/bug/icons/20181271.png" alt="采石场 (Quarry)"><div class="bug-i"><h5>采石场 (Quarry)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181270.html" target="_blank"><img src="assets/bug/icons/20181270.png" alt="发射控制器 (Launch Controller)"><div class="bug-i"><h5>发射控制器 (Launch Controller)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181269.html" target="_blank"><img src="assets/bug/icons/20181269.png" alt="机运之壶 (Pot of Chance)"><div class="bug-i"><h5>关于活化权杖与机运之壶刷战利品的BUG</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181268.html" target="_blank"><img src="assets/bug/icons/20181268.png" alt="雪景球 (Snow Globe)"><div class="bug-i"><h5>雪景球 (Snow Globe)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.8.9">1.7.10 ~ 1.8.9</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181267.html" target="_blank"><img src="assets/bug/icons/20181267.png" alt="工业蒸汽涡轮 (Industrial Turbine)"><div class="bug-i"><h5>工业蒸汽涡轮 (Industrial Turbine)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181266.html" target="_blank"><img src="assets/bug/icons/20181266.png" alt="约束之镐 (Bound Pickaxe)"><div class="bug-i"><h5>约束之镐 (Bound Pickaxe)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181265.html" target="_blank"><img src="assets/bug/icons/20181265.png" alt="坐垫 (座布団)"><div class="bug-i"><h5>坐垫 (座布団)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.10.2">1.7.10 ~ 1.10.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181264.html" target="_blank"><img src="assets/bug/icons/20181264.png" alt="私人箱子 (Personal Chest)"><div class="bug-i"><h5>私人箱子 (Personal Chest)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10~1.12.2">1.7.10~1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181263.html" target="_blank"><img src="assets/bug/icons/20181263.png" alt="ME成型面板 (ME Formation Plane)"><div class="bug-i"><h5>成型面板配合末影收集器刷物品</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181262.html" target="_blank"><img src="assets/bug/icons/20181262.png" alt="祛魔台 (Disenchanter)"><div class="bug-i"><h5>无尽贪婪与祛魔台无限复制X级附魔书</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181261.html" target="_blank"><img src="assets/bug/icons/20181261.png" alt="箱子宝宝 (Traveling Trunk)"><div class="bug-i"><h5>箱子宝宝 (Traveling Trunk)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181260.html" target="_blank"><img src="assets/bug/icons/20181260.png" alt="采花袋 (Flower Pouch)"><div class="bug-i"><h5>采花袋 (Flower Pouch)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181259.html" target="_blank"><img src="assets/bug/icons/20181259.png" alt="饰品盒子 (Bauble Case)"><div class="bug-i"><h5>饰品盒子 (Bauble Case)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181258.html" target="_blank"><img src="assets/bug/icons/20181258.png" alt="无底袋 (Bottomless Pouch)"><div class="bug-i"><h5>无底袋 (Bottomless Pouch)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181257.html" target="_blank"><img src="assets/bug/icons/20181257.png" alt="娜迦 (Naga)"><div class="bug-i"><h5>空间塔运送娜迦大面积破坏</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181256.html" target="_blank"><img src="assets/bug/icons/20181256.png" alt="核反应堆 (Nuclear Reactor)"><div class="bug-i"><h5>核反应堆 (Nuclear Reactor)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181255.html" target="_blank"><img src="assets/bug/icons/20181255.png" alt="混沌水晶 (Chaos Crystal)"><div class="bug-i"><h5>混沌水晶 (Chaos Crystal)</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181254.html" target="_blank"><img src="assets/bug/icons/20181254.png" alt="苍穹变换器 (Celestial Manipulator)"><div class="bug-i"><h5>苍穹变换器 (Celestial Manipulator)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.12.2">1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181253.html" target="_blank"><img src="assets/bug/icons/20181253.png" alt="神龙胸甲 (Draconic Chestplate)"><div class="bug-i"><h5>神龙胸甲 (Draconic Chestplate)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181252.html" target="_blank"><div class="bug-i"><h5>神龙反应堆 (Draconic Reactor)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181251.html" target="_blank"><img src="assets/bug/icons/20181251.png" alt="包裹 (ItemSack)"><div class="bug-i"><h5>包裹 (ItemSack)</h5><span class="lv lv0" title="暂无评级，请服主自行判断。">暂无</span><p class="bug-meta" title="1.7.10 ~ 1.10.2">1.7.10 ~ 1.10.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181250.html" target="_blank"><img src="assets/bug/icons/20181250.png" alt="采矿机 (Miner)"><div class="bug-i"><h5>采矿机 (Miner)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181249.html" target="_blank"><img src="assets/bug/icons/20181249.png" alt="高级采矿机 (Advanced Miner)"><div class="bug-i"><h5>高级采矿机 (Advanced Miner)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181248.html" target="_blank"><img src="assets/bug/icons/20181248.png" alt="采矿镭射枪 (Mining Laser)"><div class="bug-i"><h5>采矿镭射枪 (Mining Laser)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181246.html" target="_blank"><img src="assets/bug/icons/20181246.png" alt="物品搬运器 (Item Mover)"><div class="bug-i"><h5>物品搬运器 (Item Mover)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181245.html" target="_blank"><img src="assets/bug/icons/20181245.png" alt="空的搬箱袋 (Empty Sack of Holding)"><div class="bug-i"><h5>空的搬箱袋 (Empty Sack of Holding)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181244.html" target="_blank"><img src="assets/bug/icons/20181244.png" alt="手推车 (Dolly)"><div class="bug-i"><h5>手推车 (Dolly)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181243.html" target="_blank"><img src="assets/bug/icons/20181243.png" alt="晴天娃娃 (Teru Teru Bozu)"><div class="bug-i"><h5>晴天娃娃 (Teru Teru Bozu)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181242.html" target="_blank"><img src="assets/bug/icons/20181242.png" alt="气象调控中心 (Weather Controller)"><div class="bug-i"><h5>气象调控中心 (Weather Controller)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181241.html" target="_blank"><img src="assets/bug/icons/20181241.png" alt="天气方尖碑 (Weather Obelisk)"><div class="bug-i"><h5>天气方尖碑 (Weather Obelisk)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181240.html" target="_blank"><img src="assets/bug/icons/20181240.png" alt="天气控制器 (Weather Controller)"><div class="bug-i"><h5>天气控制器 (Weather Controller)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181239.html" target="_blank"><img src="assets/bug/icons/20181239.png" alt="造雨机 (Rainmaker)"><div class="bug-i"><h5>造雨机 (Rainmaker)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181238.html" target="_blank"><img src="assets/bug/icons/20181238.png" alt="矢量变换接口 (Transvector Interface)"><div class="bug-i"><h5>矢量变换接口 (Transvector Interface)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181237.html" target="_blank"><img src="assets/bug/icons/20181237.png" alt="末影接口 (Enderface)"><div class="bug-i"><h5>末影接口 (Enderface)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181236.html" target="_blank"><img src="assets/bug/icons/20181236.png" alt="传送器 (Teleposer)"><div class="bug-i"><h5>传送器 (Teleposer)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181235.html" target="_blank"><img src="assets/bug/icons/20181235.png" alt="工程师装配台 (Engineer's Workbench)"><div class="bug-i"><h5>工程师装配台 (Engineer's Workbench)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181234.html" target="_blank"><img src="assets/bug/icons/20181234.png" alt="日晷 (Sun Dial)"><div class="bug-i"><h5>日晷 (Sun Dial)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181233.html" target="_blank"><img src="assets/bug/icons/20181233.png" alt="时间洪流怀表 (Watch of Flowing Time)"><div class="bug-i"><h5>时间洪流怀表 (Watch of Flowing Time)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181232.html" target="_blank"><img src="assets/bug/icons/20181232.png" alt="被褥 (Huton)"><div class="bug-i"><h5>被褥 (Huton)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.10.2">1.7.10 ~ 1.10.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181231.html" target="_blank"><img src="assets/bug/icons/20181231.png" alt="初级精华种子袋 (Accio Seed Bag)"><div class="bug-i"><h5>初级精华种子袋 (Accio Seed Bag)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181230.html" target="_blank"><div class="bug-i"><h5>群峦食物腐烂兼容问题</h5><span class="lv lv1" title="含有对玩家自身不利的恶性BUG、渲染错误、对FPS影响较大等操作。">客户端</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181229.html" target="_blank"><img src="assets/bug/icons/20181229.png" alt="核弹 (Nuke)"><div class="bug-i"><h5>核弹 (Nuke)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181228.html" target="_blank"><img src="assets/bug/icons/20181228.png" alt="毁灭新星 (Nova Destruction)"><div class="bug-i"><h5>毁灭新星 (Nova Destruction)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181227.html" target="_blank"><img src="assets/bug/icons/20181227.png" alt="神龙之力权杖 (Draconic Staff of Power)"><div class="bug-i"><h5>神龙之力权杖 (Draconic Staff of Power)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181226.html" target="_blank"><img src="assets/bug/icons/20181226.png" alt="透视火焰 (Distortion Flame)"><div class="bug-i"><h5>透视火焰 (Distortion Flame)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181225.html" target="_blank"><div class="bug-i"><h5>物品放置于地面刷物品问题</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card flat" href="https://bug.mcmod.cn/item/20181224.html" target="_blank"><div class="bug-i"><h5>拔刀剑刷妖魂问题</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181223.html" target="_blank"><img src="assets/bug/icons/20181223.png" alt="洛基之戒 (Ring of Loki)"><div class="bug-i"><h5>洛基之戒 (Ring of Loki)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181222.html" target="_blank"><img src="assets/bug/icons/20181222.png" alt="RF电容 (Flux Capacitor)"><div class="bug-i"><h5>RF电容 (Flux Capacitor)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181221.html" target="_blank"><img src="assets/bug/icons/20181221.png" alt="天使指环 (Angel Ring)"><div class="bug-i"><h5>天使指环 (Angel Ring)</h5><span class="lv lv2" title="含有无条件飞行或透视、改变全服属性、合成创造专属物品等会影响到游戏平衡性的操作。">无害</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181220.html" target="_blank"><img src="assets/bug/icons/20181220.png" alt="菜板 (Chopping Board)"><div class="bug-i"><h5>菜板 (Chopping Board)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181219.html" target="_blank"><img src="assets/bug/icons/20181219.png" alt="伞降箱 (Parachest)"><div class="bug-i"><h5>伞降箱 (Parachest)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181218.html" target="_blank"><img src="assets/bug/icons/20181218.png" alt="法杖核心:闪烁 (Wand Focus: Blink)"><div class="bug-i"><h5>法杖核心:闪烁 (Wand Focus: Blink)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181217.html" target="_blank"><img src="assets/bug/icons/20181217.png" alt="旅行权杖 (Staff of Traveling)"><div class="bug-i"><h5>旅行权杖 (Staff of Traveling)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181216.html" target="_blank"><img src="assets/bug/icons/20181216.png" alt="高大暮色橡树树苗 (Robust Twilight Oak Sapling)"><div class="bug-i"><h5>高大暮色橡树树苗 (Robust Twilight Oak Sapling)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181215.html" target="_blank"><img src="assets/bug/icons/20181215.png" alt="附魔神圣橡胶树树苗 (Sacred Rubber Sapling)"><div class="bug-i"><h5>附魔神圣橡胶树树苗 (Sacred Rubber Sapling)</h5><span class="lv lv5" title="含有使服务器崩溃或回档、地图区块损坏、执行OP命令等致命操作。">致命</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181214.html" target="_blank"><img src="assets/bug/icons/20181214.png" alt="自我注魔：变形之指 (Self: Morphic Fingers)"><div class="bug-i"><h5>自我注魔：变形之指 (Self: Morphic Fingers)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181213.html" target="_blank"><img src="assets/bug/icons/20181213.png" alt="爆竹(大) (Firecracker（L）)"><div class="bug-i"><h5>爆竹(大) (Firecracker（L）)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.10.2">1.7.10 ~ 1.10.2</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181212.html" target="_blank"><img src="assets/bug/icons/20181212.png" alt="拉普达碎片 (Shard of Laputa)"><div class="bug-i"><h5>拉普达碎片 (Shard of Laputa)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181211.html" target="_blank"><img src="assets/bug/icons/20181211.png" alt="建筑之杖 (Builder's Wand)"><div class="bug-i"><h5>建筑之杖 (Builder's Wand)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181210.html" target="_blank"><img src="assets/bug/icons/20181210.png" alt="天使方块 (Angel Block)"><div class="bug-i"><h5>天使方块 (Angel Block)</h5><span class="lv lv3" title="含有单物品复制、无视领地限制进行传送、区块加载、一次性破坏所有可采掘方块达到或超过25格等操作。">轻微</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181209.html" target="_blank"><img src="assets/bug/icons/20181209.png" alt="法杖核心：转移 (Wand Focus: Dislocation)"><div class="bug-i"><h5>法杖核心：转移 (Wand Focus: Dislocation)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181208.html" target="_blank"><img src="assets/bug/icons/20181208.png" alt="温泉器 (SpaUnit)"><div class="bug-i"><h5>温泉器 (SpaUnit)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181207.html" target="_blank"><img src="assets/bug/icons/20181207.png" alt="化学清洗机 (Chemical Washer)"><div class="bug-i"><h5>化学清洗机 (Chemical Washer)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181206.html" target="_blank"><img src="assets/bug/icons/20181206.png" alt="基础液体储罐 (Basic Fluid Tank)"><div class="bug-i"><h5>基础液体储罐 (Basic Fluid Tank)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10">1.7.10</p></div></a>
+<a class="bug-card" href="https://bug.mcmod.cn/item/20181205.html" target="_blank"><img src="assets/bug/icons/20181205.png" alt="信件 (Letter)"><div class="bug-i"><h5>信件 (Letter)</h5><span class="lv lv4" title="含有可在短时间内刷出大量任意物品、无视领地限制进行破坏、对服务器TPS影响较大等操作。">严重</span><p class="bug-meta" title="1.7.10 ~ 1.12.2">1.7.10 ~ 1.12.2</p></div></a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 MOD特性警示 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1600);}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-toast]');if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));}});
+  var tw=document.getElementById('toolWrap');
+  if(tw){document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+  document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});}
+  var sw=document.getElementById('searchWrap'),sd=document.getElementById('searchDrop');
+  if(sd){document.getElementById('topSearchBtn').addEventListener('click',function(e){e.stopPropagation();sd.classList.toggle('open');});
+  document.addEventListener('click',function(e){if(!sw.contains(e.target))sd.classList.remove('open');});}
+})();
+</script>

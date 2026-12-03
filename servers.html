@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的世界服务器列表 - 找服玩|Minecraft服务器列表</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{--bg:#fff;--panel:#fff;--line:rgba(0,0,0,.10);--green:#7CBD3F;--green2:#3E7B2C;--text:#333;--dim:#9AA0A0;--orange:#E8962A;--blue:#4C7FE0;--red:#E0603A;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+.play-hero{--bx:0px;position:relative;height:204px;overflow:hidden;background:#3a4a2c}
+.play-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:translate3d(var(--bx),0,0) scale(1.06);transition:transform .2s ease-out}
+.play-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.26));pointer-events:none}
+.hero-in{position:relative;z-index:2;text-align:center;padding-top:50px}
+.hero-in .slogan{position:absolute;left:150px;top:22px;font-family:"STKaiti","KaiTi","楷体",serif;font-size:24px;font-weight:bold;color:#FFD43B;transform:rotate(-12deg);text-shadow:2px 2px 0 #6E4E00,0 0 8px rgba(0,0,0,.45);letter-spacing:2px;white-space:nowrap}
+.hero-in h1{font-size:36px;color:#fff;font-weight:bold;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.hero-sub{margin-top:14px;font-size:14px;color:#F7F8FF;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.hero-sub a{color:#F7F8FF;margin-left:16px}
+.hero-sub a:hover{color:#FFD43B}
+.play-body{padding:24px 0 8px}
+.top-flex{display:flex;gap:20px;align-items:flex-start}
+.play-main{flex:1;min-width:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.blk{margin-bottom:26px}
+.blk-hd{display:flex;align-items:center;gap:7px;height:40px;margin-bottom:8px}
+.blk-hd h2{font-size:22px;color:#222;font-weight:bold;display:flex;align-items:center;gap:7px;line-height:1}
+.bh-ico{width:21px;height:21px;flex:none}
+.blk-hd .more{margin-left:auto;font-size:12px;color:#9AA0A0}
+.blk-hd .more:hover{color:var(--green2)}
+.srv-list{list-style:none}
+.srv-list li{display:flex;align-items:center;height:25px;font-size:14px;color:#333}
+.srv-list li .row{display:flex;align-items:center;min-width:0;flex:1;color:#333}
+.srv-list li .row:hover .nm{color:var(--green2)}
+.fi{width:20px;height:20px;border-radius:3px;object-fit:cover;flex:none;margin-right:5px;background:#f0f0f0}
+.fi-ph{display:inline-block;background:#f0f0f0}
+.flag{display:inline-block;width:16px;height:11px;flex:none;margin-right:7px;background:url("assets/play/cn.svg") center/cover no-repeat}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:245px;padding-right:6px}
+.num{margin-left:auto;flex:none;font-size:13px;color:#666;padding-left:8px;white-space:nowrap}
+.num-l{order:-1;margin:0 8px 0 0;color:#888}
+.num-l + .row{flex:1}
+.hot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hot-card{display:flex;align-items:center;gap:10px;padding:5px;border-radius:8px;transition:background .15s;min-width:0}
+.hot-card:hover{background:#F4F7EF}
+.hot-card img{width:62px;height:62px;border-radius:8px;object-fit:cover;flex:none;background:#f0f0f0}
+.hc-t{min-width:0}
+.hc-n{font-size:14px;color:#222;font-weight:bold;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:36px}
+.pill{display:inline-block;margin-top:3px;background:#53545A;color:#fff;font-size:12px;line-height:1.5;padding:0 8px;border-radius:10px;white-space:nowrap}
+.free-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.free-card{display:flex;align-items:center;gap:7px;padding:4px;border-radius:8px;min-width:0}
+.free-card:hover{background:#F4F7EF}
+.free-card img{width:46px;height:46px;border-radius:7px;object-fit:cover;flex:none;background:#f0f0f0}
+.free-card .hc-n{font-size:12px;max-height:32px;-webkit-line-clamp:2}
+.free-card .pill{font-size:11px;padding:0 6px}
+.ver-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ver-col{min-width:0}
+.sub{font-size:14px;color:#666;text-align:center;padding:8px 0 6px;border-bottom:1px solid #eee;margin-bottom:8px}
+.ver-list{list-style:none}
+.ver-list{list-style:none}
+.ver-item{display:flex;align-items:center;gap:12px;padding:7px 4px;border-radius:8px;min-width:0}
+.ver-item:hover{background:#F4F7EF}
+.ver-item img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#f0f0f0}
+.vi-t{display:flex;flex-direction:column;gap:5px;min-width:0;padding-bottom:2px}
+.vi-n{font-size:15px;color:#222;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-t .pill{align-self:flex-start;margin-top:0;background:#3E4247;padding:1px 10px;font-size:12px}
+.ver-list .row{display:flex;align-items:center;min-width:0;flex:1}
+.ver-list .row:hover .nm{color:var(--green2)}
+.ver-list .nm{max-width:200px}
+.ver-list .num{font-size:12px}
+.mod-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mod-col{min-width:0}
+.mod-list{list-style:none}
+.mod-item{display:flex;gap:8px;align-items:flex-start;padding:3px 0;border-radius:6px}
+.mod-item:hover{background:#F4F7EF}
+.mod-item img{width:70px;height:46px;border-radius:4px;object-fit:cover;flex:none;background:#f0f0f0}
+.mi-t{display:flex;flex-direction:column;min-width:0;padding-top:1px}
+.mi-n{font-size:12px;color:#222;font-weight:bold;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi-r{font-size:11px;color:#999;margin-top:2px;white-space:nowrap}
+.play-side{width:240px;flex:none}
+.state-box{background:#F5F5F5;border-radius:8px;padding:16px 15px 14px;font-size:13px;color:#333;line-height:2.05}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px;padding:18px 0 6px}
+.tool-grid a{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#555;white-space:nowrap}
+.tool-grid a:hover{color:var(--green2)}
+.tool-grid svg{width:26px;height:26px;color:#3F3F3F}
+.tool-grid a:hover svg{color:var(--green2)}
+.adbox{margin-top:12px;position:relative;display:block;border-radius:6px;overflow:hidden}
+.adbox img{width:100%;display:block}
+.adbox .tag{position:absolute;left:5px;top:5px;background:rgba(255,255,255,.78);color:#222;font-size:11px;line-height:1.5;padding:0 5px;border-radius:2px}
+@media(max-width:1279px){
+  .frame{width:100%;padding:0 12px}
+  .play-hero{height:170px}
+  .hero-in{padding-top:34px}
+  .hero-in h1{font-size:28px}
+  .top-flex{flex-direction:column}
+  .play-side{width:100%}
+  .two-col{grid-template-columns:1fr}
+  .hot-grid{grid-template-columns:repeat(3,1fr)}
+  .free-grid{grid-template-columns:repeat(4,1fr)}
+  .ver-cols{grid-template-columns:1fr}
+  .mod-cols{grid-template-columns:repeat(3,1fr)}
+  .foot-links{flex-wrap:wrap;gap:24px}
+}
+@media(max-width:700px){
+  .hot-grid{grid-template-columns:repeat(2,1fr)}
+  .free-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-cols{grid-template-columns:repeat(2,1fr)}
+  .hero-sub{font-size:12px}
+}
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:18px 0 14px;margin-top:8px}
+.foot-links{display:flex;gap:70px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:12px}
+.foot-links dl{font-size:12px;color:#999}.foot-links dl dt{color:#777;font-weight:bold;margin-bottom:5px}.foot-links dl dd{line-height:1.9}.foot-links a{color:#888}.foot-links a:hover{color:var(--green2)}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}.footer .copy-line{flex:1}.footer a{color:#888}.footer .foot-sub{margin-top:6px;color:#aaa}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 找服玩页：主站 / 实用工具 大下拉 ===== */
+.nav-mp-panel.main{width:930px}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="index.html">主站</a>
+      <div class="nav-mp-panel main">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="index.html"><span class="np-t">最新收录</span><span class="np-s">今日收录模组： 30 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">有新动态</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">审核状态</span><span class="np-s">今日审核量： 170 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">历史编辑</span><span class="np-s">今日编辑量： 254 次</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="index.html">Forge 模组</a><a href="index.html">Fabric 模组</a>
+            <a href="index.html">1.21.1 模组</a><a href="index.html">1.20.1 模组</a>
+            <a href="index.html">1.18.2 模组</a><a href="index.html">1.16.5 模组</a>
+            <a href="index.html">1.12.2 模组</a><a href="index.html">1.7.10 模组</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="index.html">科技模组</a><a href="index.html">魔法模组</a>
+            <a href="index.html">实用模组</a><a href="index.html">冒险模组</a>
+            <a href="index.html">农业模组</a><a href="index.html">装饰模组</a>
+            <a href="index.html">辅助模组</a><a href="index.html">魔改模组</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav on" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+
+<div class="play-hero">
+  <img class="bg" src="assets/play/banner.jpg" alt="Minecraft 服务器横幅">
+  <div class="frame hero-in">
+    <span class="slogan">五星级火柴盒</span>
+    <h1>Minecraft服务器列表</h1>
+    <div class="hero-sub">一个专注于提高玩家体验的服务器列表，你可以在这里找到符合自己口味的我的世界服务器。
+      <a href="#" data-toast="服务器检索（演示）">&gt; 服务器检索</a></div>
+  </div>
+</div>
+
+<div class="frame play-body">
+  <div class="top-flex">
+    <main class="play-main">
+      <div class="two-col">
+        <section class="blk">
+          <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#4C7FE0"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg><h2>实时在线人数较高</h2><a class="more" href="#" data-toast="更多服务器（演示）">更多 &gt;</a></div>
+          <ul class="srv-list"><li><a class="row" href="https://play.mcmod.cn/sv20187107.html" target="_blank"><img class="fi" src="assets/play/icons/20187107.png" alt=""><i class="flag"></i><span class="nm">星期六的夜</span></a><span class="num">51 / 100</span></li><li><a class="row" href="https://play.mcmod.cn/sv20188329.html" target="_blank"><img class="fi" src="assets/play/icons/20188329.png" alt=""><i class="flag"></i><span class="nm">CrazySurvive</span></a><span class="num">16 / 100</span></li><li><a class="row" href="https://play.mcmod.cn/sv20188497.html" target="_blank"><img class="fi" src="assets/play/icons/20188497.png" alt=""><i class="flag"></i><span class="nm">拾玖世界</span></a><span class="num">12 / 100</span></li><li><a class="row" href="https://play.mcmod.cn/sv20188874.html" target="_blank"><img class="fi" src="assets/play/icons/20188874.png" alt=""><i class="flag"></i><span class="nm">幻想世界</span></a><span class="num">19 / 50</span></li><li><a class="row" href="https://play.mcmod.cn/sv20185395.html" target="_blank"><img class="fi" src="assets/play/icons/20185395.png" alt=""><i class="flag"></i><span class="nm">神彗</span></a><span class="num">27 / 99</span></li><li><a class="row" href="https://play.mcmod.cn/sv20187042.html" target="_blank"><img class="fi" src="assets/play/icons/20187042.png" alt=""><i class="flag"></i><span class="nm">盘龙阁-盘灵古域</span></a><span class="num">93 / 500</span></li><li><a class="row" href="https://play.mcmod.cn/sv20182857.html" target="_blank"><img class="fi" src="assets/play/icons/20182857.png" alt=""><i class="flag"></i><span class="nm">倾城</span></a><span class="num">20 / 100</span></li><li><a class="row" href="https://play.mcmod.cn/sv20188502.html" target="_blank"><img class="fi" src="assets/play/icons/20188502.png" alt=""><i class="flag"></i><span class="nm">KowkMc</span></a><span class="num">92 / 92 (!)</span></li><li><a class="row" href="https://play.mcmod.cn/sv20188450.html" target="_blank"><img class="fi" src="assets/play/icons/20188450.png" alt=""><i class="flag"></i><span class="nm">虚妄月华</span></a><span class="num">45 / 46</span></li><li><a class="row" href="https://play.mcmod.cn/sv20187647.html" target="_blank"><img class="fi" src="assets/play/icons/20187647.png" alt=""><i class="flag"></i><span class="nm">邦溪纯净</span></a><span class="num">56 / 2026</span></li></ul>
+        </section>
+        <section class="blk">
+          <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7CBD3F"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><h2>模组数量较多</h2><a class="more" href="#" data-toast="更多服务器（演示）">更多 &gt;</a></div>
+          <ul class="srv-list"><li><span class="num num-l">128个</span><a class="row" href="https://play.mcmod.cn/sv20188222.html" target="_blank"><img class="fi" src="assets/play/icons/20188222.png" alt=""><span class="nm">薄荷岛</span></a></li><li><span class="num num-l">441个</span><a class="row" href="https://play.mcmod.cn/sv20185978.html" target="_blank"><img class="fi" src="assets/play/icons/20185978.png" alt=""><span class="nm">MCBUG</span></a></li><li><span class="num num-l">26个</span><a class="row" href="https://play.mcmod.cn/sv20187138.html" target="_blank"><img class="fi" src="assets/play/icons/20187138.png" alt=""><span class="nm">殁路求生</span></a></li><li><span class="num num-l">176个</span><a class="row" href="https://play.mcmod.cn/sv20186820.html" target="_blank"><img class="fi" src="assets/play/icons/20186820.png" alt=""><span class="nm">清梦曦源</span></a></li><li><span class="num num-l">316个</span><a class="row" href="https://play.mcmod.cn/sv20188632.html" target="_blank"><img class="fi" src="assets/play/icons/20188632.png" alt=""><span class="nm">哥特女皇</span></a></li><li><span class="num num-l">127个</span><a class="row" href="https://play.mcmod.cn/sv20188366.html" target="_blank"><img class="fi" src="assets/play/icons/20188366.png" alt=""><span class="nm">新日暮里</span></a></li><li><span class="num num-l">93个</span><a class="row" href="https://play.mcmod.cn/sv20185371.html" target="_blank"><img class="fi" src="assets/play/icons/20185371.png" alt=""><span class="nm">辛月谜途中洲第一纪元</span></a></li><li><span class="num num-l">376个</span><a class="row" href="https://play.mcmod.cn/sv20188237.html" target="_blank"><img class="fi" src="assets/play/icons/20188237.png" alt=""><span class="nm">OFFSET</span></a></li><li><span class="num num-l">375个</span><a class="row" href="https://play.mcmod.cn/sv20188151.html" target="_blank"><img class="fi" src="assets/play/icons/20188151.png" alt=""><span class="nm">永恒夕阳</span></a></li><li><span class="num num-l">183个</span><a class="row" href="https://play.mcmod.cn/sv20188737.html" target="_blank"><img class="fi" src="assets/play/icons/20188737.png" alt=""><span class="nm">星愿</span></a></li></ul>
+        </section>
+      </div>
+      <section class="blk">
+        <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#E8962A"><path d="M12 22c4 0 7-3 7-6.5 0-4.5-4-6.5-4.5-11C12 7 10 9 10 12c-1-1-1.5-2-1.5-3.5C6 11 5 13.5 5 15.5 5 19 8 22 12 22z"/></svg><h2>服务器热度较高</h2><a class="more" href="#" data-toast="更多服务器（演示）">更多 &gt;</a></div>
+        <div class="hot-grid"><a class="hot-card" href="https://play.mcmod.cn/sv20188686.html" target="_blank"><img src="assets/play/icons/20188686.png" alt=""><div class="hc-t"><div class="hc-n">锐界幻境MiragEdge</div><span class="pill">3 / 4</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188086.html" target="_blank"><img src="assets/play/icons/20188086.png" alt=""><div class="hc-t"><div class="hc-n">奇木云</div><span class="pill">41 / 200</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188693.html" target="_blank"><img src="assets/play/icons/20188693.png" alt=""><div class="hc-t"><div class="hc-n">世界树</div><span class="pill">0 / 80</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188083.html" target="_blank"><img src="assets/play/icons/20188083.png" alt=""><div class="hc-t"><div class="hc-n">云雾灵境</div><span class="pill">41 / 150</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20187898.html" target="_blank"><img src="assets/play/icons/20187898.png" alt=""><div class="hc-t"><div class="hc-n">乌托星岛</div><span class="pill">0 / 64</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20187886.html" target="_blank"><img src="assets/play/icons/20187886.png" alt=""><div class="hc-t"><div class="hc-n">睡觉服</div><span class="pill">0 / 500</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188760.html" target="_blank"><img src="assets/play/icons/20188760.png" alt=""><div class="hc-t"><div class="hc-n">齿轮の松饼小镇</div><span class="pill">18 / 128</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20186566.html" target="_blank"><img src="assets/play/icons/20186566.png" alt=""><div class="hc-t"><div class="hc-n">做一个打铁匠吧_二周目</div><span class="pill">0 / 32</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188721.html" target="_blank"><img src="assets/play/icons/20188721.png" alt=""><div class="hc-t"><div class="hc-n">化世辰</div><span class="pill">10 / 40</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188608.html" target="_blank"><img src="assets/play/icons/20188608.png" alt=""><div class="hc-t"><div class="hc-n">CraftTogether</div><span class="pill">22 / 2026</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20186179.html" target="_blank"><img src="assets/play/icons/20186179.png" alt=""><div class="hc-t"><div class="hc-n">梦の乡</div><span class="pill">0 / 1211</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20187840.html" target="_blank"><img src="assets/play/icons/20187840.png" alt=""><div class="hc-t"><div class="hc-n">SKYCRAFT</div><span class="pill">0 / 1</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188370.html" target="_blank"><img src="assets/play/icons/20188370.png" alt=""><div class="hc-t"><div class="hc-n">青云</div><span class="pill">0 / 35</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20183945.html" target="_blank"><img src="assets/play/icons/20183945.png" alt=""><div class="hc-t"><div class="hc-n">Survine</div><span class="pill">4 / 500</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20183759.html" target="_blank"><img src="assets/play/icons/20183759.png" alt=""><div class="hc-t"><div class="hc-n">GSE※梦想嘉年华※</div><span class="pill">2 / 20</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20181781.html" target="_blank"><img src="assets/play/icons/20181781.png" alt=""><div class="hc-t"><div class="hc-n">东方~MyCraft!!!!!雪花耶耶</div><span class="pill">5 / 20</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188528.html" target="_blank"><img src="assets/play/icons/20188528.png" alt=""><div class="hc-t"><div class="hc-n">云烟之世</div><span class="pill">2 / 60</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20182835.html" target="_blank"><img src="assets/play/icons/20182835.png" alt=""><div class="hc-t"><div class="hc-n">【闰猹第76周目】我的星露谷-阳光谷</div><span class="pill">0 / 15</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20184562.html" target="_blank"><img src="assets/play/icons/20184562.png" alt=""><div class="hc-t"><div class="hc-n">末路光圈</div><span class="pill">0 / 200</span></div></a><a class="hot-card" href="https://play.mcmod.cn/sv20188327.html" target="_blank"><img src="assets/play/icons/20188327.png" alt=""><div class="hc-t"><div class="hc-n">[Morjow]从零开始の中世纪人生</div><span class="pill">0 / 100</span></div></a></div>
+      </section>
+    </main>
+    <aside class="play-side">
+      <div class="state-box"><p>总收录 970 台服务器, 615 台运行中。</p><p>当前 7478 名玩家正在游戏中。</p></div>
+      <div class="tool-grid"><a href="#" data-toast="添加服务器（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7"/><path d="M12 20V10M9 13l3-3 3 3"/></svg>添加服务器</a><a href="#" data-toast="审核状态（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>审核状态</a><a href="#" data-toast="回收站（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>回收站</a><a href="#" data-toast="我的服务器（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>我的服务器</a><a href="#" data-toast="我收藏的（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg>我收藏的</a><a href="#" data-toast="我忽略的（演示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>我忽略的</a></div>
+      <a class="adbox" href="#" data-toast="广告位（演示）"><span class="tag">广告</span><img src="assets/play/ad.png" alt="广告"></a>
+    </aside>
+  </div>
+
+  <section class="blk">
+    <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3E7B2C"><path d="M12 21s-8-4.7-8-10a4.6 4.6 0 0 1 8-2.8A4.6 4.6 0 0 1 20 11c0 5.3-8 10-8 10z"/></svg><h2>公益服务器</h2><a class="more" href="#" data-toast="更多服务器（演示）">更多 &gt;</a></div>
+    <div class="free-grid"><a class="free-card" href="https://play.mcmod.cn/sv20188526.html" target="_blank"><img src="assets/play/icons/20188526.png" alt=""><div class="hc-t"><div class="hc-n">星灯云浪</div><span class="pill">7 / 200</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20187625.html" target="_blank"><img src="assets/play/icons/20187625.png" alt=""><div class="hc-t"><div class="hc-n">地球猫猫教</div><span class="pill">0 / 128</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188173.html" target="_blank"><img src="assets/play/icons/20188173.png" alt=""><div class="hc-t"><div class="hc-n">iMinecraft 11th: 新世界</div><span class="pill">0 / 128</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188017.html" target="_blank"><img src="assets/play/icons/20188017.png" alt=""><div class="hc-t"><div class="hc-n">AsoulCraft</div><span class="pill">7 / 50</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188735.html" target="_blank"><img src="assets/play/icons/20188735.png" alt=""><div class="hc-t"><div class="hc-n">火车站</div><span class="pill">0 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20186675.html" target="_blank"><img src="assets/play/icons/20186675.png" alt=""><div class="hc-t"><div class="hc-n">MCLINK</div><span class="pill">7 / 128</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv0.html" target="_blank"><img src="assets/play/none.jpg" alt=""><div class="hc-t"><div class="hc-n">LoopDream</div><span class="pill">0 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20186201.html" target="_blank"><img src="assets/play/icons/20186201.png" alt=""><div class="hc-t"><div class="hc-n">KA和朋友们的服务器</div><span class="pill">10 / 30</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20187950.html" target="_blank"><img src="assets/play/icons/20187950.png" alt=""><div class="hc-t"><div class="hc-n">NekoCube 喵喵立方体</div><span class="pill">0 / 233</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188467.html" target="_blank"><img src="assets/play/icons/20188467.png" alt=""><div class="hc-t"><div class="hc-n">Raspberry</div><span class="pill">0 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20187835.html" target="_blank"><img src="assets/play/icons/20187835.png" alt=""><div class="hc-t"><div class="hc-n">Mortar迫击炮</div><span class="pill">0 / 128</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188788.html" target="_blank"><img src="assets/play/icons/20188788.png" alt=""><div class="hc-t"><div class="hc-n">星空之境</div><span class="pill">0 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188204.html" target="_blank"><img src="assets/play/icons/20188204.png" alt=""><div class="hc-t"><div class="hc-n">尘归星海</div><span class="pill">27 / 200</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188632.html" target="_blank"><img src="assets/play/icons/20188632.png" alt=""><div class="hc-t"><div class="hc-n">哥特女皇</div><span class="pill">5 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188716.html" target="_blank"><img src="assets/play/icons/20188716.png" alt=""><div class="hc-t"><div class="hc-n">星落喵屿</div><span class="pill">0 / 2026</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20185567.html" target="_blank"><img src="assets/play/icons/20185567.png" alt=""><div class="hc-t"><div class="hc-n">风山之佑</div><span class="pill">0 / 20</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188329.html" target="_blank"><img src="assets/play/icons/20188329.png" alt=""><div class="hc-t"><div class="hc-n">CrazySurvive</div><span class="pill">16 / 100</span></div></a><a class="free-card" href="https://play.mcmod.cn/sv20188108.html" target="_blank"><img src="assets/play/icons/20188108.png" alt=""><div class="hc-t"><div class="hc-n">RHT</div><span class="pill">0 / 520</span></div></a></div>
+  </section>
+
+  <section class="blk">
+    <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#8A5AC8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg><h2>热门版本</h2><a class="more" href="#" data-toast="更多服务器（演示）">更多 &gt;</a></div>
+    <div class="ver-cols"><div class="ver-col"><div class="sub">&lt; Minecraft 1.12.2 &gt;</div><ul class="ver-list"><li><a class="ver-item" href="https://play.mcmod.cn/sv20188326.html" target="_blank"><img src="assets/play/icons/20188326.png" alt=""><span class="vi-t"><span class="vi-n">永恒追忆</span><span class="pill">1 / 1 (!)</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20186001.html" target="_blank"><img src="assets/play/icons/20186001.png" alt=""><span class="vi-t"><span class="vi-n">呓语·东竹茶庄</span><span class="pill">8 / 9</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20181611.html" target="_blank"><img src="assets/play/icons/20181611.png" alt=""><span class="vi-t"><span class="vi-n">猫世界(公益服)</span><span class="pill">0 / 100 ( 51 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187942.html" target="_blank"><img src="assets/play/icons/20187942.png" alt=""><span class="vi-t"><span class="vi-n">夜渊之旅</span><span class="pill">230 / 230 (!)</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20184728.html" target="_blank"><img src="assets/play/icons/20184728.png" alt=""><span class="vi-t"><span class="vi-n">AHA美西螈</span><span class="pill">0 / 233</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187760.html" target="_blank"><img src="assets/play/icons/20187760.png" alt=""><span class="vi-t"><span class="vi-n">夜梦之城</span><span class="pill">9 / 10</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20181922.html" target="_blank"><img src="assets/play/icons/20181922.png" alt=""><span class="vi-t"><span class="vi-n">FPWcraft-Star Techno</span><span class="pill">0 / 50</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187579.html" target="_blank"><img src="assets/play/icons/20187579.png" alt=""><span class="vi-t"><span class="vi-n">快乐星球</span><span class="pill">22 / 300</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188899.html" target="_blank"><img src="assets/play/icons/20188899.png" alt=""><span class="vi-t"><span class="vi-n">星晴</span><span class="pill">20 / 21</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188806.html" target="_blank"><img src="assets/play/icons/20188806.png" alt=""><span class="vi-t"><span class="vi-n">炼狱空降</span><span class="pill">73 / 74</span></span></a></li></ul></div><div class="ver-col"><div class="sub">&lt; Minecraft 1.7.10 &gt;</div><ul class="ver-list"><li><a class="ver-item" href="https://play.mcmod.cn/sv20185567.html" target="_blank"><img src="assets/play/icons/20185567.png" alt=""><span class="vi-t"><span class="vi-n">风山之佑</span><span class="pill">0 / 20</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20186566.html" target="_blank"><img src="assets/play/icons/20186566.png" alt=""><span class="vi-t"><span class="vi-n">做一个打铁匠吧_二周目</span><span class="pill">0 / 32 ( 47 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20185395.html" target="_blank"><img src="assets/play/icons/20185395.png" alt=""><span class="vi-t"><span class="vi-n">神彗</span><span class="pill">27 / 99 ( 96 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187083.html" target="_blank"><img src="assets/play/icons/20187083.png" alt=""><span class="vi-t"><span class="vi-n">深空矩阵新视野290</span><span class="pill">43 / 100 ( 305 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20185371.html" target="_blank"><img src="assets/play/icons/20185371.png" alt=""><span class="vi-t"><span class="vi-n">辛月谜途中洲第一纪元</span><span class="pill">1 / 25 ( 93 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20183291.html" target="_blank"><img src="assets/play/icons/20183291.png" alt=""><span class="vi-t"><span class="vi-n">风城无情群组服</span><span class="pill">3 / 20 ( 299 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187809.html" target="_blank"><img src="assets/play/icons/20187809.png" alt=""><span class="vi-t"><span class="vi-n">妙脆角</span><span class="pill">0 / 200</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20185173.html" target="_blank"><img src="assets/play/icons/20185173.png" alt=""><span class="vi-t"><span class="vi-n">超越</span><span class="pill">17 / 100 ( 32 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20182857.html" target="_blank"><img src="assets/play/icons/20182857.png" alt=""><span class="vi-t"><span class="vi-n">倾城</span><span class="pill">20 / 100</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188628.html" target="_blank"><img src="assets/play/icons/20188628.png" alt=""><span class="vi-t"><span class="vi-n">Mygo</span><span class="pill">11 / 29 ( 300 MODS )</span></span></a></li></ul></div><div class="ver-col"><div class="sub">&lt; Minecraft 1.16.5 &gt;</div><ul class="ver-list"><li><a class="ver-item" href="https://play.mcmod.cn/sv20187834.html" target="_blank"><img src="assets/play/icons/20187834.png" alt=""><span class="vi-t"><span class="vi-n">Esir</span><span class="pill">0 / 500</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv0.html" target="_blank"><img src="assets/play/none.jpg" alt=""><span class="vi-t"><span class="vi-n">天启进话RPG</span><span class="pill">0 / 2024 ( 26 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188600.html" target="_blank"><img src="assets/play/icons/20188600.png" alt=""><span class="vi-t"><span class="vi-n">奥仙德</span><span class="pill">0 / 2025</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188124.html" target="_blank"><img src="assets/play/icons/20188124.png" alt=""><span class="vi-t"><span class="vi-n">奶粉邦生活幻想</span><span class="pill">0 / 40 ( 150 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20186201.html" target="_blank"><img src="assets/play/icons/20186201.png" alt=""><span class="vi-t"><span class="vi-n">KA和朋友们的服务器</span><span class="pill">10 / 30 ( 303 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20188510.html" target="_blank"><img src="assets/play/icons/20188510.png" alt=""><span class="vi-t"><span class="vi-n">净土Network</span><span class="pill">0 / 512</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20186291.html" target="_blank"><img src="assets/play/icons/20186291.png" alt=""><span class="vi-t"><span class="vi-n">N站</span><span class="pill">0 / 200</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20181850.html" target="_blank"><img src="assets/play/icons/20181850.png" alt=""><span class="vi-t"><span class="vi-n">圣地亚哥SDYG</span><span class="pill">9 / 20 ( 302 MODS )</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187835.html" target="_blank"><img src="assets/play/icons/20187835.png" alt=""><span class="vi-t"><span class="vi-n">Mortar迫击炮</span><span class="pill">0 / 128</span></span></a></li><li><a class="ver-item" href="https://play.mcmod.cn/sv20187031.html" target="_blank"><img src="assets/play/icons/20187031.png" alt=""><span class="vi-t"><span class="vi-n">土豆服</span><span class="pill">3 / 10</span></span></a></li></ul></div></div>
+  </section>
+
+  <section class="blk">
+    <div class="blk-hd"><svg class="bh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#D8A420"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><h2>热门模组</h2></div>
+    <div class="mod-cols"><div class="mod-col"><div class="sub">&lt; 科技 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/260.html" target="_blank"><img src="assets/play/mods/1726552508.jpg" alt=""><span class="mi-t"><span class="mi-n">应用能源2</span><span class="mi-r">安装率: 96% (72台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/2.html" target="_blank"><img src="assets/play/mods/1596622593.jpg" alt=""><span class="mi-t"><span class="mi-n">工业时代2</span><span class="mi-r">安装率: 82.67% (62台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/181.html" target="_blank"><img src="assets/play/mods/1594742071.jpg" alt=""><span class="mi-t"><span class="mi-n">末影接口</span><span class="mi-r">安装率: 78.67% (59台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/255.html" target="_blank"><img src="assets/play/mods/8523345428402311624.jpg" alt=""><span class="mi-t"><span class="mi-n">重力装甲</span><span class="mi-r">安装率: 64% (48台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/187.html" target="_blank"><img src="assets/play/mods/1683366517.jpg" alt=""><span class="mi-t"><span class="mi-n">通用机械</span><span class="mi-r">安装率: 62.67% (47台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/517.html" target="_blank"><img src="assets/play/mods/1650894575.jpg" alt=""><span class="mi-t"><span class="mi-n">AE2 Stuff</span><span class="mi-r">安装率: 62.67% (47台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/1323.html" target="_blank"><img src="assets/play/mods/1531217137.jpg" alt=""><span class="mi-t"><span class="mi-n">通用机械发电机</span><span class="mi-r">安装率: 57.33% (43台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/425.html" target="_blank"><img src="assets/play/mods/1644609267.jpg" alt=""><span class="mi-t"><span class="mi-n">热力基本</span><span class="mi-r">安装率: 56% (42台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/357.html" target="_blank"><img src="assets/play/mods/1497967417.jpg" alt=""><span class="mi-t"><span class="mi-n">热力膨胀4</span><span class="mi-r">安装率: 54.67% (41台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/463.html" target="_blank"><img src="assets/play/mods/1603292427.jpg" alt=""><span class="mi-t"><span class="mi-n">沉浸工程</span><span class="mi-r">安装率: 53.33% (40台)</span></span></a></li></ul></div><div class="mod-col"><div class="sub">&lt; 魔法 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/332.html" target="_blank"><img src="assets/play/mods/1640486226.jpg" alt=""><span class="mi-t"><span class="mi-n">植物魔法</span><span class="mi-r">安装率: 98.67% (74台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/573.html" target="_blank"><img src="assets/play/mods/3463176050211880705.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘时代</span><span class="mi-r">安装率: 73.33% (55台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/212.html" target="_blank"><img src="assets/play/mods/1594368191.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘工匠</span><span class="mi-r">安装率: 62.67% (47台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/385.html" target="_blank"><img src="assets/play/mods/1650898063.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘能源</span><span class="mi-r">安装率: 61.33% (46台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/497.html" target="_blank"><img src="assets/play/mods/1631062458.jpg" alt=""><span class="mi-t"><span class="mi-n">额外植物学</span><span class="mi-r">安装率: 61.33% (46台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/417.html" target="_blank"><img src="assets/play/mods/1748061830.jpg" alt=""><span class="mi-t"><span class="mi-n">污秽魔法</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/475.html" target="_blank"><img src="assets/play/mods/1594733826.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘基础学</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/233.html" target="_blank"><img src="assets/play/mods/1497926843.jpg" alt=""><span class="mi-t"><span class="mi-n">禁忌魔法</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/148.html" target="_blank"><img src="assets/play/mods/1514394279.jpg" alt=""><span class="mi-t"><span class="mi-n">魔法蜜蜂</span><span class="mi-r">安装率: 38.67% (29台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/488.html" target="_blank"><img src="assets/play/mods/1497862215.jpg" alt=""><span class="mi-t"><span class="mi-n">血液兵工厂</span><span class="mi-r">安装率: 34.67% (26台)</span></span></a></li></ul></div><div class="mod-col"><div class="sub">&lt; 实用 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/20.html" target="_blank"><img src="assets/play/mods/1515809055.jpg" alt=""><span class="mi-t"><span class="mi-n">更多箱子</span><span class="mi-r">安装率: 100% (75台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/505.html" target="_blank"><img src="assets/play/mods/1498029956.jpg" alt=""><span class="mi-t"><span class="mi-n">无尽贪婪</span><span class="mi-r">安装率: 80% (60台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/683.html" target="_blank"><img src="assets/play/mods/1594772004.jpg" alt=""><span class="mi-t"><span class="mi-n">匠魂2</span><span class="mi-r">安装率: 74.67% (56台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/423.html" target="_blank"><img src="assets/play/mods/1594774694.jpg" alt=""><span class="mi-t"><span class="mi-n">龙之进化/龙之研究</span><span class="mi-r">安装率: 72% (54台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/877.html" target="_blank"><img src="assets/play/mods/1502888852.jpg" alt=""><span class="mi-t"><span class="mi-n">更好的建筑之杖</span><span class="mi-r">安装率: 68% (51台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/408.html" target="_blank"><img src="assets/play/mods/1603008217.jpg" alt=""><span class="mi-t"><span class="mi-n">储物抽屉</span><span class="mi-r">安装率: 61.33% (46台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/468.html" target="_blank"><img src="assets/play/mods/1676123712.jpg" alt=""><span class="mi-t"><span class="mi-n">傻瓜烹饪/懒人厨房</span><span class="mi-r">安装率: 61.33% (46台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/1112.html" target="_blank"><img src="assets/play/mods/1524297454.jpg" alt=""><span class="mi-t"><span class="mi-n">无尽收容 / 更多空间箱子</span><span class="mi-r">安装率: 46.67% (35台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/754.html" target="_blank"><img src="assets/play/mods/1700962075.jpg" alt=""><span class="mi-t"><span class="mi-n">自然罗盘/生物群系指南针</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/561.html" target="_blank"><img src="assets/play/mods/1514389822.jpg" alt=""><span class="mi-t"><span class="mi-n">永恒奇点</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li></ul></div><div class="mod-col"><div class="sub">&lt; 冒险 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/61.html" target="_blank"><img src="assets/play/mods/1585132338.jpg" alt=""><span class="mi-t"><span class="mi-n">暮色森林</span><span class="mi-r">安装率: 69.33% (52台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/366.html" target="_blank"><img src="assets/play/mods/1705580512.jpg" alt=""><span class="mi-t"><span class="mi-n">拔刀剑</span><span class="mi-r">安装率: 45.33% (34台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/380.html" target="_blank"><img src="assets/play/mods/1650819287.jpg" alt=""><span class="mi-t"><span class="mi-n">稀有精英怪</span><span class="mi-r">安装率: 34.67% (26台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/915.html" target="_blank"><img src="assets/play/mods/1660692086.jpg" alt=""><span class="mi-t"><span class="mi-n">冒险地牢</span><span class="mi-r">安装率: 29.33% (22台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/399.html" target="_blank"><img src="assets/play/mods/1571228884.jpg" alt=""><span class="mi-t"><span class="mi-n">盖亚魔典3</span><span class="mi-r">安装率: 29.33% (22台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/434.html" target="_blank"><img src="assets/play/mods/1762039440.jpg" alt=""><span class="mi-t"><span class="mi-n">极限末地生存</span><span class="mi-r">安装率: 29.33% (22台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/209.html" target="_blank"><img src="assets/play/mods/1742682556.jpg" alt=""><span class="mi-t"><span class="mi-n">考古与化石</span><span class="mi-r">安装率: 24% (18台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/867.html" target="_blank"><img src="assets/play/mods/1502523429.jpg" alt=""><span class="mi-t"><span class="mi-n">末影动物园</span><span class="mi-r">安装率: 24% (18台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/1077.html" target="_blank"><img src="assets/play/mods/1602924072.jpg" alt=""><span class="mi-t"><span class="mi-n">尼格洛兹·无尽曈曚</span><span class="mi-r">安装率: 24% (18台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/966.html" target="_blank"><img src="assets/play/mods/1599501878.jpg" alt=""><span class="mi-t"><span class="mi-n">最后的太刀匠人</span><span class="mi-r">安装率: 24% (18台)</span></span></a></li></ul></div><div class="mod-col"><div class="sub">&lt; 农业 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/218.html" target="_blank"><img src="assets/play/mods/1497926974.jpg" alt=""><span class="mi-t"><span class="mi-n">潘马斯农场</span><span class="mi-r">安装率: 69.33% (52台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/5.html" target="_blank"><img src="assets/play/mods/1772255508.jpg" alt=""><span class="mi-t"><span class="mi-n">林业</span><span class="mi-r">安装率: 52% (39台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/1109.html" target="_blank"><img src="assets/play/mods/1523856396.jpg" alt=""><span class="mi-t"><span class="mi-n">植物学</span><span class="mi-r">安装率: 34.67% (26台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/404.html" target="_blank"><img src="assets/play/mods/1498038079.jpg" alt=""><span class="mi-t"><span class="mi-n">生活调味料</span><span class="mi-r">安装率: 26.67% (20台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/514.html" target="_blank"><img src="assets/play/mods/1497926947.jpg" alt=""><span class="mi-t"><span class="mi-n">农业工艺</span><span class="mi-r">安装率: 20% (15台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/410.html" target="_blank"><img src="assets/play/mods/8891268270366708189.jpg" alt=""><span class="mi-t"><span class="mi-n">食物工艺</span><span class="mi-r">安装率: 18.67% (14台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/929.html" target="_blank"><img src="assets/play/mods/1622212985.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘农业</span><span class="mi-r">安装率: 14.67% (11台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/1222.html" target="_blank"><img src="assets/play/mods/1622213062.jpg" alt=""><span class="mi-t"><span class="mi-n">神秘农业扩展</span><span class="mi-r">安装率: 12% (9台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/344.html" target="_blank"><img src="assets/play/mods/3482906622772521552.jpg" alt=""><span class="mi-t"><span class="mi-n">枫树</span><span class="mi-r">安装率: 12% (9台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/386.html" target="_blank"><img src="assets/play/mods/1708512726.jpg" alt=""><span class="mi-t"><span class="mi-n">豆腐工艺</span><span class="mi-r">安装率: 8% (6台)</span></span></a></li></ul></div><div class="mod-col"><div class="sub">&lt; 装饰 &gt;</div><ul class="mod-list"><li><a class="mod-item" href="https://www.mcmod.cn/class/835.html" target="_blank"><img src="assets/play/mods/1500632283.jpg" alt=""><span class="mi-t"><span class="mi-n">凿子</span><span class="mi-r">安装率: 58.67% (44台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/108.html" target="_blank"><img src="assets/play/mods/1619327254.jpg" alt=""><span class="mi-t"><span class="mi-n">超多生物群系</span><span class="mi-r">安装率: 49.33% (37台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/113.html" target="_blank"><img src="assets/play/mods/1602937156.jpg" alt=""><span class="mi-t"><span class="mi-n">收藏馆</span><span class="mi-r">安装率: 38.67% (29台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/807.html" target="_blank"><img src="assets/play/mods/1614172259.jpg" alt=""><span class="mi-t"><span class="mi-n">建筑师工艺</span><span class="mi-r">安装率: 34.67% (26台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/146.html" target="_blank"><img src="assets/play/mods/1558587370.jpg" alt=""><span class="mi-t"><span class="mi-n">更多树</span><span class="mi-r">安装率: 34.67% (26台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/263.html" target="_blank"><img src="assets/play/mods/1764763234.jpg" alt=""><span class="mi-t"><span class="mi-n">MrCrayfish 的家具</span><span class="mi-r">安装率: 33.33% (25台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/114.html" target="_blank"><img src="assets/play/mods/1603292284.jpg" alt=""><span class="mi-t"><span class="mi-n">自然</span><span class="mi-r">安装率: 30.67% (23台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/149.html" target="_blank"><img src="assets/play/mods/1530985083.jpg" alt=""><span class="mi-t"><span class="mi-n">木匠方块</span><span class="mi-r">安装率: 29.33% (22台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/464.html" target="_blank"><img src="assets/play/mods/1589779451.jpg" alt=""><span class="mi-t"><span class="mi-n">时装工坊</span><span class="mi-r">安装率: 28% (21台)</span></span></a></li><li><a class="mod-item" href="https://www.mcmod.cn/class/109.html" target="_blank"><img src="assets/play/mods/1606276509.jpg" alt=""><span class="mi-t"><span class="mi-n">竹</span><span class="mi-r">安装率: 26.67% (20台)</span></span></a></li></ul></div></div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="frame">
+    <div class="foot-links">
+      <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+    </div>
+  </div>
+  <div class="frame">
+    <span class="copy-line">©Copyright MC百科 2013-2026 mcmod.cn | 鄂ICP备11010313号-2</span>
+    <span>鄂公网安备 42030302000264号</span>
+  </div>
+  <div class="frame foot-sub">
+    <span>本站为 MC百科 找服玩页复刻演示，仅用于网页设计学习。</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1600);}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-toast]');if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));}});
+  var tw=document.getElementById('toolWrap');
+  document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+  document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});
+  var sw=document.getElementById('searchWrap'),sd=document.getElementById('searchDrop');
+  document.getElementById('topSearchBtn').addEventListener('click',function(e){e.stopPropagation();sd.classList.toggle('open');});
+  document.addEventListener('click',function(e){if(!sw.contains(e.target))sd.classList.remove('open');});
+  var hero=document.querySelector('.play-hero'),MX=14;
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width)*2-1;
+    hero.style.setProperty('--bx',(-nx*MX).toFixed(1)+'px');
+  });
+  hero.addEventListener('mouseleave',function(){hero.style.setProperty('--bx','0px');});
+})();
+</script>

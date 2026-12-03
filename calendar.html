@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的世界黄历 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{
+  --bg:#ffffff;--panel:#ffffff;--line:rgba(0,0,0,.10);
+  --green:#7CBD3F;--green2:#3E7B2C;--text:#333333;--dim:#9AA0A0;
+  --orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--teal:#2E9A8B;--red:#E0603A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+
+/* 顶部导航 */
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+
+/* 次级导航 */
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px;position:relative}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap;flex:none}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a.on{color:var(--green2);font-weight:bold}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.sub-nav a.on i{color:var(--green2)}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+/* 页面主体 */
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:24px;color:#2b2b2b;display:flex;align-items:center;gap:10px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:30px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.tool-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:none}
+.tool-icon.c1{background:linear-gradient(135deg,#7CBD3F,#3E7B2C)}
+.tool-icon.c2{background:linear-gradient(135deg,#8A5AC8,#5a3a9a)}
+.tool-icon.c3{background:linear-gradient(135deg,#E8962A,#c06a10)}
+.tool-icon.c4{background:linear-gradient(135deg,#E0603A,#b04020)}
+.tool-icon.c5{background:linear-gradient(135deg,#4C7FE0,#2a5ab0)}
+.tool-icon.c6{background:linear-gradient(135deg,#2E9A8B,#1a6a5e)}
+.tool-icon.c7{background:linear-gradient(135deg,#9AA0A0,#6a7070)}
+.tool-card h3{font-size:16px;color:#333}
+.tool-card p{font-size:13px;color:var(--dim);line-height:1.6;flex:1}
+.tool-card .go{font-size:13px;color:var(--green2);font-weight:bold;display:flex;align-items:center;gap:4px}
+
+/* 页脚 */
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 实用工具页：原站版式 ===== */
+.common-frame{background:#fff}
+.tools-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.tools-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.tools-bc-home:hover{color:var(--green2)}
+.tools-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.tools-bc-item{font-size:12px;color:#555;text-decoration:none}
+.tools-bc-item:hover{color:var(--green2)}
+.tools-bc-item.cur{color:#555;cursor:default}
+.common-center{width:1200px;margin:0 auto;padding:14px 0 20px}
+.common-nav{height:32px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;display:flex;align-items:center;padding:0 12px}
+.common-nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;color:#333}
+.common-nav .home{color:#666;display:flex;align-items:center}
+.common-nav .home:hover{color:var(--green2)}
+.common-nav .line{color:#AAA}
+.tools-frame{margin-top:10px}
+.tools-title{font-size:16px;line-height:40px;color:#434343}
+.tools-list{margin:10px 0 0;padding:0;list-style:none;font-size:0}
+.tools-list li{width:33.33%;display:inline-block;vertical-align:top;margin:0 0 20px;font-size:14px}
+.tools-list li a{display:block;padding-left:58px;position:relative;min-height:58px}
+.tools-list li i{position:absolute;left:0;top:0;width:58px;height:58px;padding:5px;border:1px solid #DDD;border-radius:10px;box-sizing:border-box;display:block}
+.tools-list li i img{width:100%;height:100%;display:block}
+.tools-list li span.block{display:block;max-width:200px}
+.tools-list li .title{font-size:16px;font-weight:bold;color:#434343;line-height:26px;margin:0}
+.tools-list li .content{font-size:14px;color:#888;line-height:22px;margin:2px 0 0}
+.tools-list li a:hover .title{color:#000;text-decoration:underline}
+.tools-list li a:hover .content{color:#555}
+@media(min-width:1920px){.tools-list li{width:25%}}
+@media(max-width:1240px){.common-center{width:auto;padding:14px 16px 20px}.tools-bc{width:auto;margin:20px 16px 0}.footer .frame{width:auto;padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.tools-list li{width:50%}.ft-top{flex-wrap:wrap}.ft-brand{flex:none;width:100%;padding-right:0}.ft-col{width:calc(50% - 18px)}}
+@media(max-width:600px){.tools-list li{width:100%}.ft-col{width:100%}}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:20px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px;text-decoration:none}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+.footer .frame{display:block}
+.footer .ft-top{display:flex}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .top-nav .inner{padding:0 10px}
+  .logo{margin-right:8px;font-size:15px;letter-spacing:0}
+  .logo svg{width:18px;height:18px}
+  .navs{padding-left:6px;min-width:0}
+  .def-nav,.pulldown-nav{width:66px;font-size:13px}
+  .pulldown-nav{gap:3px}
+  .pulldown-nav::after{width:6px;height:6px}
+}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+<style>
+
+/* ===== 我的世界黄历 ===== */
+.alm-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.alm-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.alm-bc-home:hover{color:var(--green2)}
+.alm-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.alm-bc-item{font-size:12px;color:#555;text-decoration:none}
+.alm-bc-item:hover{color:var(--green2)}
+.alm-bc-item.cur{color:#555;cursor:default}
+.alm-wrap{width:1200px;margin:0 auto}
+.alm-tabbar{display:flex;align-items:stretch;border-bottom:1px solid #E6E6E6;margin-top:24px}
+.alm-tab{position:relative;height:44px;line-height:44px;padding:0 22px;font-size:15px;color:#333;cursor:pointer;background:none;border:0;font-family:inherit}
+.alm-tab:hover{color:var(--green2)}
+.alm-tab.on{color:#E46A1B;font-weight:bold}
+.alm-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#E46A1B}
+.alm-tab-donate{display:inline-flex;align-items:center;gap:6px;color:#333;text-decoration:none}
+.alm-tab-donate:hover{color:var(--green2)}
+.alm-tab-donate svg{color:#E4573D}
+.alm-pane{display:none;padding:22px 0 8px}
+.alm-pane.on{display:block}
+.alm-help p,.alm-log p{font-size:14px;color:#333;line-height:2;margin:0 0 4px}
+.alm-log p strong{font-size:14px;color:#222}
+.alm-stage{width:100%;padding:26px 0 10px;overflow:hidden}
+.alm-fit{width:100%;display:flex;justify-content:center}
+.alm-frame{position:relative;width:900px;height:700px;flex:none;border:1px solid #DDD;
+  background:url("assets/alm/almanacs_bg.png") no-repeat 0 0/900px 700px;transform-origin:top center}
+.alm-time{position:absolute;left:156px;top:114px;width:600px;height:70px;font-family:"Microsoft YaHei","Microsoft YaHei UI",Arial,sans-serif}
+.alm-date{position:absolute;left:0;top:0;width:280px;line-height:33px;text-align:right}
+.alm-date p{margin:0;font-size:22px;color:#333}
+.alm-clock{position:absolute;left:300px;top:0;width:280px;line-height:60px;text-align:right;font-size:34px;color:#444}
+.alm-good,.alm-bad{position:absolute;width:500px;height:235px;padding:10px;box-sizing:border-box;overflow:hidden}
+.alm-good{left:247px;top:188px}
+.alm-bad{left:247px;top:424px}
+.alm-blk{width:100%;margin-bottom:5px;float:left}
+.alm-blk .t{font-size:14px;font-weight:bold;color:#444;line-height:21px}
+.alm-blk .d{font-size:14px;color:#666;line-height:21px}
+.alm-topic{margin-top:10px;border-top:1px solid #EFEFEF;padding-top:26px}
+.alm-t-title{font-size:16px;color:#333;font-weight:bold;margin-bottom:18px}
+.alm-chan{display:flex;align-items:center;gap:14px;font-size:13px;color:#666;margin-bottom:10px}
+.alm-chan a{color:#666}
+.alm-chan a.on{color:#E46A1B;font-weight:bold}
+.alm-chan a:hover{color:var(--green2)}
+.alm-tipbar{font-size:12px;color:#999;line-height:1.9;margin-bottom:14px}
+.alm-pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 14px;font-size:13px;color:#666}
+.alm-pg{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border:1px solid #DDD;border-radius:3px;color:#555;background:#fff}
+.alm-pg:hover{border-color:var(--green);color:var(--green2)}
+.alm-pg.on{border-color:#337AB7;color:#fff;background:#337AB7}
+.alm-pgstat{margin-left:6px;color:#999}
+.alm-cms{list-style:none;margin:0;padding:0}
+.alm-cm{display:flex;gap:14px;padding:18px 0;border-bottom:1px dashed #ECECEC}
+.alm-av{width:60px;flex:none;text-align:center}
+.alm-av img{width:48px;height:48px;border-radius:4px;object-fit:cover;display:block;margin:0 auto 6px;background:#EFEFEF}
+.alm-av-ph{display:block;width:48px;height:48px;line-height:48px;border-radius:4px;background:#5F7A8C;color:#fff;font-size:17px;margin:0 auto 6px;text-align:center}
+.alm-floor{font-size:12px;color:#999}
+.alm-body{flex:1;min-width:0;overflow:hidden}
+.alm-meta{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.alm-name{font-size:13px;color:#337AB7}
+.alm-ctime{font-size:12px;color:#999}
+.alm-say{max-height:180px;overflow:hidden}
+.alm-say p{margin:0 0 2px;font-size:14px;color:#333;line-height:1.9;word-break:break-all;overflow-wrap:anywhere}
+.alm-reply{display:inline-block;margin-top:6px;font-size:12px;color:#999}
+.alm-reply:hover{color:var(--green2)}
+@media (max-width:1240px){.alm-wrap{width:auto;padding:0 15px}.alm-bc{width:auto;margin:20px 15px 0}}
+
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+<main>
+
+
+<div class="alm-bc">
+  <a class="alm-bc-home" href="index.html" aria-label="回到首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.8 12.3h3.1V21h5.3v-5.6h3.6V21h5.3v-8.7h3.1z"/></svg></a>
+  <span class="alm-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <a class="alm-bc-item" href="tools.html">MC百科实用工具</a>
+  <span class="alm-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="alm-bc-item cur">我的世界黄历</span>
+</div>
+
+<div class="alm-wrap">
+  <div class="alm-tabbar">
+    <button class="alm-tab on" type="button" data-tab="1">工具界面</button>
+    <button class="alm-tab" type="button" data-tab="2">使用帮助</button>
+    <button class="alm-tab" type="button" data-tab="3">更新日志</button>
+    <a class="alm-tab alm-tab-donate" href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.4-8.8C1.2 9.1 2.7 5.6 6 4.6c2.1-.6 4.3.3 6 2.3 1.7-2 3.9-2.9 6-2.3 3.3 1 4.8 4.5 3.4 7.6C19.5 16.3 12 21 12 21z"/></svg>奶一口</a>
+  </div>
+
+  <!-- ===== 工具界面 ===== -->
+  <div class="alm-pane on" id="pane1">
+    <div class="alm-stage">
+      <div class="alm-fit" id="almFit">
+        <div class="alm-frame" id="almFrame">
+          <div class="alm-time">
+            <div class="alm-date" id="almDate">
+              <p>今天是：2026年 11月 07日</p>
+              <p>星期六</p>
+            </div>
+            <div class="alm-clock" id="almClock">06:16 PM</div>
+          </div>
+          <div class="alm-good" id="almGood"></div>
+          <div class="alm-bad" id="almBad"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 使用帮助 ===== -->
+  <div class="alm-pane alm-help" id="pane2">
+    <p>1.本系统处于测试阶段, MC百科会持续更新~ 所以如果上午看到的内容跟下午不同, 请务必不要惊慌, 避免踩踏事件发生~</p>
+    <p>2.由本系统导致的被ban, 魔力减免, 四肢瘫痪等影响MC百科概不负责~</p>
+  </div>
+
+  <!-- ===== 更新日志 ===== -->
+  <div class="alm-pane alm-log" id="pane3">
+    <p><strong>2015年2月25日</strong></p>
+    <p>修复相同条目重复出现在益忌内的BUG.</p>
+    <p><strong>2015年1月13日</strong></p>
+    <p>正式上线.</p>
+  </div>
+
+  <!-- ===== 工具短评 ===== -->
+  <div class="alm-topic">
+    <div class="alm-t-title">工具短评：</div>
+    <div class="alm-chan">
+      <span>选择频道:</span>
+      <a class="alm-chan-a on" href="#" data-chan="1">[ 喷泉广场 ]</a>
+      <a class="alm-chan-a" href="#" data-chan="2">冒险者公会</a>
+      <a class="alm-chan-a" href="#" data-chan="3">丛林神庙</a>
+    </div>
+    <div class="alm-tipbar">小贴士：MC百科官方不会在短评回复中发布MOD下载，非官方MOD下载中可能包含魔改包或木马文件！请支持 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[官方正版下载]</a> 与 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[MC百科正版下载]</a> 。</div>
+      <div class="alm-pager">
+        <a class="alm-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
+        <a class="alm-pg" href="#" data-toast="第 2 页（演示）">2</a>
+        <a class="alm-pg" href="#" data-toast="第 3 页（演示）">3</a>
+        <a class="alm-pg" href="#" data-toast="下一页（演示）">下一页</a>
+        <a class="alm-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <span class="alm-pgstat">当前 1 / 16 页　共有 309 条</span>
+      </div>
+    <ul class="alm-cms">
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av4.png" alt="Carbonpounds"><span class="alm-floor">336 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">Carbonpounds</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>菠萝菠萝哒</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av4.png" alt="Carbonpounds"><span class="alm-floor">335 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">Carbonpounds</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>今日忌下矿</p><p>我：无附魔铁镐出钻</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av4.png" alt="Carbonpounds"><span class="alm-floor">334 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">Carbonpounds</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>OHHHHHHHHHHHHHHH！！！！！！！！！</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av4.png" alt="Carbonpounds"><span class="alm-floor">333 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">Carbonpounds</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>应该可以发了</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av2.png" alt="pppopipupu"><span class="alm-floor">332 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">pppopipupu</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>1̸̗͔̯̘̳̩̤̱͖̖͇̱̪̯̥̬͉͕̲̥̇͂̉̐̐̄̂̿́̆̒͒́̎̍̌̚</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av3.png" alt="焚燒冬天·墨白言靈"><span class="alm-floor">331 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">焚燒冬天·墨白言靈</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>故地重游，顺带存个档（</p><p>今天是 2024/2/2。</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av2.png" alt="pppopipupu"><span class="alm-floor">330 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">pppopipupu</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>‌</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+        <li class="alm-cm">
+          <div class="alm-av"><img src="assets/alm/avatars/av2.png" alt="pppopipupu"><span class="alm-floor">329 楼</span></div>
+          <div class="alm-body">
+            <div class="alm-meta"><span class="alm-name">pppopipupu</span><span class="alm-ctime">2年前</span></div>
+            <div class="alm-say"><p>‌</p></div>
+            <a class="alm-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+          </div>
+        </li>
+    </ul>
+      <div class="alm-pager">
+        <a class="alm-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
+        <a class="alm-pg" href="#" data-toast="第 2 页（演示）">2</a>
+        <a class="alm-pg" href="#" data-toast="第 3 页（演示）">3</a>
+        <a class="alm-pg" href="#" data-toast="下一页（演示）">下一页</a>
+        <a class="alm-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <span class="alm-pgstat">当前 1 / 16 页　共有 309 条</span>
+      </div>
+  </div>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 我的世界黄历 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+<script>
+
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1700);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-toast]');
+    if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));return;}
+    var c=e.target.closest('.alm-chan-a');
+    if(c){e.preventDefault();
+      [].forEach.call(document.querySelectorAll('.alm-chan-a'),function(x){x.classList.remove('on')});
+      c.classList.add('on');
+      toast('已切换到频道：'+c.textContent.replace(/[\[\]]/g,'').trim()+'（演示）');
+      return;}
+  });
+
+  /* ---- 益 / 忌 ---- */
+  var GOOD = [["探索神殿", "发现未被开封的宝箱"], ["与爬行者亲密接触", "友好的爬行者不会造成生命财产危险"], ["种植马铃薯", "成倍收成"], ["下矿", "能挖到钻石"], ["驯服一只猫", "苦力怕再也不敢靠近"], ["挖远古残骸", "一个区块挖到三个"], ["附魔钓鱼", "钓上来一本经验修补"], ["和村民交易", "半价买到了绿宝石"], ["点燃下界门", "一次就点亮"], ["进村庄", "村口箱子里是满的"]], BAD = [["投掷雪球", "不小心砸到OP被锋利X的剑砍死"], ["半夜挖矿", "会一头撞进僵尸刷怪笼"], ["高空搭建筑", "脚手架会被苦力怕炸断"], ["直视末影人", "会被追着打到天亮"], ["在冰面奔跑", "会掉进冰窟窿"], ["带满背包去挖矿", "死了以后一个也找不回来"]];
+  function mk(seed){var x=seed%2147483647||7;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648;};}
+  function pick(arr,n,rnd){var a=arr.slice(),o=[];for(var i=0;i<n&&a.length;i++){var k=Math.floor(rnd()*a.length);o.push(a.splice(k,1)[0]);}return o;}
+  function render(list,el){
+    var h='';
+    for(var i=0;i<list.length;i++){
+      h+='<div class="alm-blk"><div class="t">'+list[i][0]+'</div><div class="d">'+list[i][1]+'</div></div>';
+    }
+    el.innerHTML=h;
+  }
+  function buildAlmanac(){
+    var d=new Date();
+    var seed=parseInt(''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2),10);
+    var rnd=mk(seed*97+6);   /* 6 = 原站该工具 TopicId，作固定盐 */
+    render(pick(GOOD,4,rnd),document.getElementById('almGood'));
+    render(pick(BAD,2,rnd),document.getElementById('almBad'));
+  }
+
+  /* ---- 日期 / 时间 ---- */
+  var WK=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tickTime(){
+    var d=new Date();
+    var h=d.getHours(),ampm=h>=12?'PM':'AM';
+    var h12=h%12||12;
+    document.getElementById('almDate').innerHTML=
+      '<p>今天是：'+d.getFullYear()+'年 '+pad(d.getMonth()+1)+'月 '+pad(d.getDate())+'日</p><p>'+WK[d.getDay()]+'</p>';
+    document.getElementById('almClock').textContent=pad(h12)+':'+pad(d.getMinutes())+' '+ampm;
+  }
+
+  /* ---- 缩放适配 ---- */
+  function fit(){
+    var fit=document.getElementById('almFit'), f=document.getElementById('almFrame');
+    var w=fit.clientWidth||900, s=Math.min(1, w/902);
+    f.style.transform='scale('+s+')';
+    f.style.marginBottom='-'+Math.round(702*(1-s))+'px';
+  }
+
+  buildAlmanac(); tickTime(); fit();
+  setInterval(tickTime,30000);
+  window.addEventListener('resize',fit);
+})();
+
+</script>
+<script>
+
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.alm-tab[data-tab]'));
+  function show(n){
+    tabs.forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===n);});
+    ['1','2','3'].forEach(function(k){
+      var p=document.getElementById('pane'+k); if(p) p.classList.toggle('on', k===n);
+    });
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));});});
+})();
+
+</script>
+</body>
+</html>

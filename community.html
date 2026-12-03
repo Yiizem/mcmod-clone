@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>百科社群 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{--bg:#fff;--panel:#fff;--line:rgba(0,0,0,.10);--green:#7CBD3F;--green2:#3E7B2C;--text:#333;--dim:#9AA0A0;--orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--red:#E0603A;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+.page-head{padding:22px 0 14px}
+.page-head h1{font-size:22px;color:#2b2b2b;display:flex;align-items:center;gap:8px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:4px}
+
+.page-wrap{display:flex;gap:20px;align-items:flex-start;padding-bottom:28px}
+.main-col{flex:1;min-width:0}
+.side-col{width:300px;flex:none;position:static}
+
+.cat-group{margin-bottom:16px}
+.cat-title{font-size:15px;font-weight:bold;color:#555;padding:10px 14px;background:#f5f7f2;border:1px solid var(--line);border-radius:8px 8px 0 0;border-bottom:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat-title .name{display:flex;align-items:center;gap:8px}
+.cat-title .badge{font-size:11px;color:var(--dim);font-weight:normal}
+.cat-title .mods{font-size:11px;color:var(--dim);font-weight:normal}
+.forum-list{background:#fff;border:1px solid var(--line);border-radius:0 0 8px 8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.forum-list.one{grid-template-columns:1fr}
+.forum-list.one .f-card{border-right:none;gap:22px}
+.forum-list.one .f-icon{width:260px;height:125px}
+.forum-list.one .f-info{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:5px 20px;align-content:center}
+.forum-list.one .f-info h3{grid-column:1;grid-row:1}
+.forum-list.one .f-num{grid-column:1;grid-row:2}
+.forum-list.one .f-info .desc{grid-column:1;grid-row:3}
+.forum-list.one .f-mod{grid-column:1;grid-row:4}
+.forum-list.one .f-last{grid-column:2;grid-row:1/span 4;align-self:center}
+.f-card{display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06);border-right:1px solid rgba(0,0,0,.06);min-width:0}
+.f-card:nth-child(2n){border-right:none}
+.f-card:hover{background:#fafcf7}
+.f-icon{width:180px;height:125px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;overflow:hidden;background:#f2f4ef}
+.f-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.f-icon.c1{background:rgba(124,189,63,.10);color:var(--green2)}
+.f-icon.c2{background:rgba(138,90,200,.15);color:var(--purple)}
+.f-icon.c3{background:rgba(232,150,42,.15);color:var(--orange)}
+.f-icon.c4{background:#f2f4ef;color:#C3C8C2}
+.f-icon.c5{background:#f2f4ef;color:#C3C8C2}
+.f-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.f-info h3{font-size:15px;color:#333;display:flex;align-items:center;gap:6px}
+.f-info h3 a{color:#333}
+.f-info h3 a:hover{color:var(--green2)}
+.today{font-size:11px;color:var(--red);font-weight:normal}
+.f-num{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-num b{color:#333;font-weight:normal}
+.f-info .desc{font-size:12px;color:var(--dim);line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.f-mod{font-size:12px;color:#9AA0A0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-last{font-size:12px;color:var(--dim);line-height:1.5;min-width:0}
+.f-last .lt{color:#555;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-last .who{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 16px 12px 40px;border-bottom:1px solid rgba(0,0,0,.06);font-size:12px;color:var(--dim);background:#fcfdfb}
+.sub-row .sub-label{flex:none}
+.sub-row a{display:flex;align-items:center;gap:8px;color:#555}
+.sub-row a:hover{color:var(--green2)}
+.sub-row img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,0,0,.08)}
+
+.board{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:#666;line-height:1.8}
+.board strong{color:var(--green2)}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.side-box .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f5f7f2;border-bottom:1px solid var(--line);font-size:13px;font-weight:bold;color:#555}
+.side-box .hd a{font-size:12px;color:var(--dim);font-weight:normal}
+.side-box ul{list-style:none}
+.side-box li{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px solid rgba(0,0,0,.05)}
+.side-box li:last-child{border-bottom:none}
+.side-box li a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#444}
+.side-box li .tm{color:#B0B6B0;flex:none;font-size:12px}
+
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:18px 0 14px;margin-top:8px}
+.foot-links{display:flex;gap:70px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:12px}
+.foot-links dl{font-size:12px;color:#999}
+.foot-links dl dt{color:#777;font-weight:bold;margin-bottom:5px}
+.foot-links dl dd{line-height:1.9}
+.foot-links a{color:#888}
+.foot-links a:hover{color:var(--green2)}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer .frame .copy-line{flex:1}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bbs-hero{margin-top:18px;margin-bottom:16px}
+.banner{--bx:0px;position:relative;width:100%;height:180px;overflow:hidden;border-radius:8px;background:#cfe3f2}
+.banner img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:translate3d(var(--bx),0,0) scale(1.04);transition:transform .18s ease-out}
+.banner img.lg{position:absolute;left:50%;top:50%;width:56%;max-width:672px;height:auto;display:block;transform:translate(calc(-50% + var(--bx) * .55), -50%);transition:transform .18s ease-out}
+.ct-grid{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:18px;overflow:hidden}
+.ct-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:12px;color:#666;border-bottom:1px solid rgba(0,0,0,.07);background:#fbfcfa}
+.ct-head b a{color:var(--green2)}
+.ct-head > a{font-size:12px;color:var(--green2)}
+.ct-body{display:grid;grid-template-columns:218px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px;padding:10px 14px 14px;align-items:start}
+.ct-col{min-width:0}
+.ct-col h4{font-size:12px;color:#555;font-weight:bold;padding-bottom:6px;border-bottom:1px solid rgba(0,0,0,.06);margin-bottom:6px}
+.ct-col ul{list-style:none}
+.ct-col li{font-size:12px;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-col li a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#444}
+.ct-col li a:hover{color:var(--green2)}
+.ct-col li a.hp{color:#8F2A90;font-weight:bold}
+.ct-col li a.hr{color:#EE5023}
+.ct-col li a.hb{color:#2897C5}
+.news-slide{position:relative;width:218px;height:200px;overflow:hidden;border-radius:4px;background:#eee}
+.news-slide img{position:absolute;inset:0;width:218px;height:200px;object-fit:cover;opacity:0;transition:opacity .4s;display:block}
+.news-slide img.on{opacity:1}
+.n-dots{display:flex;gap:8px;justify-content:center;margin-top:8px;list-style:none}
+.n-dots li{font-size:11px;color:#999;cursor:pointer;min-width:13px;text-align:center;line-height:18px;border-radius:3px}
+.n-dots li:hover{color:var(--green2);background:rgba(124,189,63,.12)}
+.n-dots li.on{color:var(--green2);font-weight:bold}
+.ct-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.ct-row .ct-grid{flex:1;min-width:0;margin-bottom:0}
+.ct-side{width:300px;flex:none}
+.board-dark{background:#46523a;border:2px solid #C9A96A;padding:11px 13px;margin-bottom:10px;font-size:12px;color:#fff;line-height:1.85}
+.board-dark b{color:#9FCF72;font-weight:bold}
+.board-acts{display:flex;background:#fff;border:1px solid var(--line);border-right:none;margin-bottom:10px}
+.board-acts a{flex:1;height:50px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:bold;color:#4f5a4a;border-right:1px solid var(--line);cursor:pointer}
+.board-acts a:hover{background:#f6f8f3;color:var(--green2)}
+.board-acts .ic-clock{width:24px;height:24px;border-radius:50%;background:#3E9BD6;display:flex;align-items:center;justify-content:center;flex:none}
+.board-acts .q{color:#4C7FE0;font-size:17px;font-weight:900;font-style:italic}
+.board-acts .plus{color:#5E9A3A;font-size:19px;font-weight:900}
+.board-blank{background:#fff;border:1px solid var(--line);height:148px}
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.forum-list{grid-template-columns:1fr}.forum-list.one .f-icon{width:208px;height:100px}.f-card{border-right:none}.f-icon{width:144px;height:100px}.f-num,.f-last{display:none}.sub-row{padding-left:24px}.page-wrap{flex-direction:column}.side-col{width:100%;position:static}.foot-links{flex-wrap:wrap;gap:24px}.ct-row{flex-direction:column}.ct-side{width:100%}.ct-body{grid-template-columns:1fr 1fr}.banner{height:130px}.banner img.lg{width:70%}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+</head>
+<body>
+
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav on" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+    </nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+
+<div class="frame">
+  <div class="bbs-hero">
+    <div class="banner">
+      <img class="bg" src="assets/bbs-banner/banner1.png" alt="MC百科社群横幅背景">
+      <img class="lg" src="assets/bbs-banner/banner2.png" alt="MC MOD.cn 最大的Minecraft中文MOD百科">
+    </div>
+  </div>
+
+  <div class="ct-row">
+  <div class="ct-grid">
+    <div class="ct-head">
+      <span>欢迎新用户：<b><a href="#" data-toast="新用户主页（演示）">594194</a></b></span>
+      <a href="#" data-toast="最新回复列表（演示）">最新回复</a>
+    </div>
+    <div class="ct-body">
+      <div class="ct-col">
+        <h4>最新图片</h4>
+        <div class="news-slide" id="newsSlide">
+          <img class="on" src="assets/bbs-news/n1.jpg" alt="【GUI添加】SCORCHED GUNS 2">
+          <img src="assets/bbs-news/n2.jpg" alt="MC百科未来会不会引入AI审核？">
+          <img src="assets/bbs-news/n3.jpg" alt="[多图警告]赛博斗蛐蛐">
+          <img src="assets/bbs-news/n4.jpg" alt="[Mod创作]苦力怕雷达">
+          <img src="assets/bbs-news/n5.jpg" alt="1.12.2自制整合包崩溃">
+          <img src="assets/bbs-news/n6.jpg" alt="【GUI添加】《机械动力：安德科">
+          <img src="assets/bbs-news/n7.jpg" alt="一个高质量恐怖模组">
+          <img src="assets/bbs-news/n8.jpg" alt="Minecraft Dev Starter DSH插件">
+          <img src="assets/bbs-news/n9.jpg" alt="MCModder-Lite 轻量级界面优化">
+          <img src="assets/bbs-news/n10.jpg" alt="【GUI修改】Thaumaturge 奥术工作台">
+        </div>
+        <ul class="n-dots" id="newsDots">
+          <li class="on">1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li>
+        </ul>
+      </div>
+
+      <div class="ct-col">
+        <h4>最新主题</h4>
+        <ul>
+          <li><a href="#" data-toast="打开主题（演示）" title="bwa部分配置表">bwa部分配置表</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="bwm部分配置表">bwm部分配置表</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="【GUI修改】Thaumaturge 奥术工作台">【GUI修改】Thaumaturge 奥术工作台</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="地牢战术配置">地牢战术配置</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="Minecraft Dev Starter DSH插件">Minecraft Dev Starter DSH插件</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="模拟殖民地相关问题">模拟殖民地相关问题</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="求助巫法仆从数量多导致FPS降低">求助巫法仆从数量多导致FPS降低</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="游玩时发现部分音效缺失（？">游玩时发现部分音效缺失（？</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="一个高质量恐怖模组，有没有人知道在哪里获取？">一个高质量恐怖模组，有没有人知道在哪里获取？</a></li>
+          <li><a href="#" data-toast="打开主题（演示）" title="[JITL]光明之旅·神之本质2.0.0.0及以上版本汉化资源包">[JITL]光明之旅·神之本质2.0.0.0及以上版本汉化资源包</a></li>
+        </ul>
+      </div>
+
+      <div class="ct-col">
+        <h4>最新回复</h4>
+        <ul>
+          <li><a class="hp" href="#" data-toast="打开帖子（演示）" title="[2023-10-16]=创作分享= 发贴指引 | 交流守则">[2023-10-16]=创作分享= 发贴指引 | 交流守则</a></li>
+          <li><a class="hr" href="#" data-toast="打开帖子（演示）" title="百科资料删除申请专用帖">百科资料删除申请专用帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="报错tv">报错tv</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="批量添加资料JSON收纳帖">批量添加资料JSON收纳帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Pixelmon 相关资源列表">Pixelmon 相关资源列表</a></li>
+          <li><a class="hr" href="#" data-toast="打开帖子（演示）" title="百科资料合并与综合功能申请专用帖">百科资料合并与综合功能申请专用帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Thaumaturge 的奥术工作台能量栏怎么写比较合理">Thaumaturge 的奥术工作台能量栏怎么写比较合理</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="游玩时发现部分音效缺失（？">游玩时发现部分音效缺失（？</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Murublight 译名修改意见">Murublight 译名修改意见</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Neoforge官方仓库暂时下线，临时解决措施">Neoforge官方仓库暂时下线，临时解决措施</a></li>
+        </ul>
+      </div>
+
+      <div class="ct-col">
+        <h4>热帖</h4>
+        <ul>
+          <li><a class="hp" href="#" data-toast="打开帖子（演示）" title="[2023-10-16]=创作分享= 发贴指引 | 交流守则">[2023-10-16]=创作分享= 发贴指引 | 交流守则</a></li>
+          <li><a class="hr" href="#" data-toast="打开帖子（演示）" title="百科资料删除申请专用帖">百科资料删除申请专用帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="批量添加资料JSON收纳帖">批量添加资料JSON收纳帖</a></li>
+          <li><a class="hr" href="#" data-toast="打开帖子（演示）" title="百科资料合并与综合功能申请专用帖">百科资料合并与综合功能申请专用帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Murublight 译名修改意见">Murublight 译名修改意见</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="Neoforge官方仓库暂时下线">Neoforge官方仓库暂时下线</a></li>
+          <li><a class="hb" href="#" data-toast="打开帖子（演示）" title="许愿就可以写模组!一个辅助AI写MOD,分析错误的工具!">许愿就可以写模组!一个辅助AI写MOD,分析错误的工具!</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="尝试通过KubeJS实现免疫特定效果状态但出现游戏崩溃">尝试通过KubeJS实现免疫特定效果状态但出现游戏崩溃</a></li>
+          <li><a class="hb" href="#" data-toast="打开帖子（演示）" title="站内下载授权综合帖">站内下载授权综合帖</a></li>
+          <li><a href="#" data-toast="打开帖子（演示）" title="有没有可以优化多核性能的模组">有没有可以优化多核性能的模组</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+    <aside class="ct-side">
+      <div class="board-dark">
+        百科目前一共拥有 <b>20,695</b> 个模组专区，<b>806,780</b> 个资料，与 <b>5,250</b> 个独立教程。<br>
+        感谢对MC百科的支持！（百科总编辑：<b>1,141,476</b> 次）
+      </div>
+      <div class="board-acts">
+        <a href="#" data-toast="查看编辑历史（演示）" title="编辑历史">编辑历史</a>
+        <a href="#" data-toast="查看审核列表（演示）" title="审核列表">审核列表</a>
+        <a href="#" data-toast="为百科添加新模组（演示）" title="添加模组">添加模组</a>
+      </div>
+      <div class="board-blank"></div>
+    </aside>
+  </div>
+  <div class="page-wrap">
+    <div class="main-col">
+
+      <div class="cat-group" id="g1">
+        <div class="cat-title"><span class="name">= 主城 = <span class="badge">公告与讨论</span></span></div>
+        <div class="forum-list">
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid11.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="新闻/公告版块（演示）">新闻/公告</a></h3>
+        <div class="f-num"><span>主题：<b>122</b>　帖数：<b>1,524</b></span></div>
+        <div class="desc">日常发布百科最新动态与 MineCraft 的最新快报。</div>
+        <div class="f-mod">版主：3TUSK</div>
+        <div class="f-last"><span class="lt">关于 Plain Craft Launcher 2 的悲 …</span><span class="who">2026-10-26 23:25 · 2013zjd</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid12.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="百科编辑讨论版块（演示）">百科编辑讨论</a><span class="today">(2)</span></h3>
+        <div class="f-num"><span>主题：<b>1,004</b>　帖数：<b>1 万</b></span></div>
+        <div class="desc">在百科中编辑时，遇到的任何问题都可以在这里讨论。</div>
+        <div class="f-mod">版主：Zi_Min</div>
+        <div class="f-last"><span class="lt">百科资料删除申请专用帖 …</span><span class="who">8 小时前 · xin11037</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+
+      <div class="cat-group" id="g2">
+        <div class="cat-title"><span class="name">= 创作分享 = <span class="badge">技术 / 杂谈 / 问答</span></span><span class="mods">分区版主：Zi_Min</span></div>
+        <div class="forum-list one">
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid31.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="技术讨论版块（演示）">技术讨论</a><span class="today">(3)</span></h3>
+        <div class="f-num"><span>主题：<b>1,504</b>　帖数：<b>9,423</b></span></div>
+        <div class="desc">科技控的基地，魔法控的星空，技术宅在这里诞生。</div>
+        <div class="f-mod">版主：CannonFotter、封兽·鵺</div>
+        <div class="f-last"><span class="lt">bwa部分配置表</span><span class="who">8 小时前 · yiyuke</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid32.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="百科杂谈版块（演示）">百科杂谈</a></h3>
+        <div class="f-num"><span>主题：<b>1,484</b>　帖数：<b>9,903</b></span></div>
+        <div class="desc">年轻人啊，我以前也和你一样是一位冒险者，直到我发现了百科的这个专区。</div>
+        <div class="f-mod">版主：Tihkhatet、封兽·鵺</div>
+        <div class="f-last"><span class="lt">☆Mcmodder☆——MC百科编审辅助 …</span><span class="who">昨天 22:52 · zgxh_zhr</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid35.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="你问我答版块（演示）">你问我答</a><span class="today">(1)</span></h3>
+        <div class="f-num"><span>主题：<b>7,109</b>　帖数：<b>2 万</b></span></div>
+        <div class="desc">有人说你简陋的才识不足以理解其中的奥妙，但你又知道这世界上总有人知道你问题的答案，那么就在此把问题提出来，然后在悬赏公告板后面多写几个 0。</div>
+        <div class="f-mod">版主：封兽·鵺</div>
+        <div class="f-last"><span class="lt">报错tv</span><span class="who">9 小时前 · yiyuke</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid36.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="崩溃解答版块（演示）">崩溃解答</a></h3>
+        <div class="f-num"><span>主题：<b>4,332</b>　帖数：<b>1 万</b></span></div>
+        <div class="desc">没有什么问题是一个金袋子解决不了的！如果有？那么，那么…… 或许两个金袋子也无法解决了……。</div>
+        <div class="f-mod">版主：白露若月</div>
+        <div class="f-last"><span class="lt">1.12.2自制整合包崩溃</span><span class="who">6 天前 · Tim2344</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid33.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="视频专区版块（演示）">视频专区</a></h3>
+        <div class="f-num"><span>主题：<b>368</b>　帖数：<b>600</b></span></div>
+        <div class="desc">发布 MC 视频教程、娱乐解说/实况的专区，底部收录了各大网站有一定影响力的 MineCraft 视频教程作者专区。</div>
+        <div class="f-mod">版主：QQ酱29797</div>
+        <div class="f-last"><span class="lt">【模组包评测】3分《惊变100天 …</span><span class="who">2026-10-27 11:11 · QQ酱944015</span></div>
+      </div>
+    </div>
+          <div class="sub-row">
+            <span class="sub-label">子版块：</span>
+            <a href="#" data-toast="SF_Chipan 专区（演示）"><img src="assets/bbs-icons/SF_Chipan.jpg" alt="SF_Chipan">SF_Chipan</a>
+            <a href="#" data-toast="MarcoV 专区（演示）"><img src="assets/bbs-icons/MarcoV.jpg" alt="MarcoV">MarcoV</a>
+            <a href="#" data-toast="BlackCandleWw 专区（演示）"><img src="assets/bbs-icons/BlackCandleWw.jpg" alt="BlackCandleWw">BlackCandleWw</a>
+          </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid34.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="编程开发版块（演示）">编程开发</a></h3>
+        <div class="f-num"><span>主题：<b>364</b>　帖数：<b>1,752</b></span></div>
+        <div class="desc">MOD / 插件开发交流。</div>
+        <div class="f-mod">版主：SNIPER722、wormz、QQ酱19696</div>
+        <div class="f-last"><span class="lt">许愿就可以写模组！一个辅助 AI 写 M…</span><span class="who">5 天前 · guguz</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid37.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="命令方块讨论版块（演示）">命令方块讨论</a></h3>
+        <div class="f-num"><span>主题：<b>45</b>　帖数：<b>133</b></span></div>
+        <div class="desc">命令方块可以帮助人们做许多事情，例如黑科技，黑科技与黑科技。</div>
+        <div class="f-last"><span class="lt">【原创搬迁】Minecraft 指令手册 …</span><span class="who">2026-1-3 22:39 · QQ酱88633</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon c5"><i class="iconfont icon-pinglun"></i></div>
+      <div class="f-info">
+        <h3><a href="features.html">MOD 特性反馈</a></h3>
+        <div class="f-num"><span>主题：<b>1,261</b>　帖数：<b>2,110</b></span></div>
+        <div class="desc">用于搜集模组的特性反馈，重现证实真实性后加入 MC百科“MOD特性警示”中。</div>
+        <div class="f-mod">版主：寒冽、赤刃泉润CQR 等 8 人</div>
+        <div class="f-last"><span class="lt">1.20.1 关于贤者之石与连锁挖掘的 …</span><span class="who">2026-10-24 21:48 · QQ酱553757</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon c4"><i class="iconfont icon-fangzi"></i></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="服务端讨论版块（演示）">服务端讨论</a></h3>
+        <div class="f-num"><span>主题：<b>87</b>　帖数：<b>248</b></span></div>
+        <div class="desc">在这里可以讨论服务端、服务器插件相关的内容。</div>
+        <div class="f-last"><span class="lt">开设自用生存 Paper 服务器新手教 …</span><span class="who">6 天前 · QQ酱560684</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+
+      <div class="cat-group" id="g3">
+        <div class="cat-title"><span class="name">= MinecraftPE = <span class="badge">基岩版专区</span></span><span class="mods">分区版主：Steve一直微笑</span></div>
+        <div class="forum-list">
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid74.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="PE讨论版块（演示）">PE讨论</a></h3>
+        <div class="f-num"><span>主题：<b>4</b>　帖数：<b>14</b></span></div>
+        <div class="desc">基岩版玩法与问题讨论。</div>
+        <div class="f-mod">版主：虫子Musi</div>
+        <div class="f-last"><span class="lt">整合包矿石块无法分解疑难求解 …</span><span class="who">2026-4-8 17:30 · MiCkl</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid71.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="PE教程版块（演示）">PE教程</a></h3>
+        <div class="f-num"><span>主题：<b>3</b>　帖数：<b>12</b></span></div>
+        <div class="desc">基岩版教程与经验分享。</div>
+        <div class="f-mod">版主：洛衣</div>
+        <div class="f-last"><span class="lt">可以辅助 AI 给基岩版写模组的工具 …</span><span class="who">5 天前 · guguz</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid72.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="PE服务器版块（演示）">PE服务器</a></h3>
+        <div class="f-num"><span>主题：<b>17</b>　帖数：<b>36</b></span></div>
+        <div class="desc">基岩版服务器与联机相关内容。</div>
+        <div class="f-last"><span class="lt">1.20.1forge端RPG+冒险＋养老模 …</span><span class="who">2026-3-15 17:00 · chenjinhong</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid73.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="PE资源搬运版块（演示）">PE资源搬运</a></h3>
+        <div class="f-num"><span>主题：<b>3</b>　帖数：<b>28</b></span></div>
+        <div class="desc">基岩版资源、内核与整合包搬运。</div>
+        <div class="f-mod">版主：QQ酱30952</div>
+        <div class="f-last"><span class="lt">[内核]PowerNukkitX</span><span class="who">2025-3-31 23:50 · QQ酱855646</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+
+      <div class="cat-group" id="g4">
+        <div class="cat-title"><span class="name">= 后勤部 = <span class="badge">站务 / 申请 / 反馈</span></span></div>
+        <div class="forum-list one">
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid54.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="常见问题版块（演示）">常见问题</a></h3>
+        <div class="f-num"><span>主题：<b>21</b>　帖数：<b>175</b></span></div>
+        <div class="desc">这里包含了一些经常会问题的问题，在提问和反馈之前先来这里看看吧~。</div>
+        <div class="f-mod">版主：白露若月</div>
+        <div class="f-last"><span class="lt">[#11] MC百科整合包(Modpack)收 …</span><span class="who">2026-7-20 12:22 · DYMNM</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid52.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="申请相关版块（演示）">申请相关</a></h3>
+        <div class="f-num"><span>主题：<b>2,040</b>　帖数：<b>4,797</b></span></div>
+        <div class="desc">分区编辑员、管理员、全域编辑员，可以在这里申请。</div>
+        <div class="f-last"><span class="lt">申请 Create: Food 编辑员</span><span class="who">4 天前 · 134679134679</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid51.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="意见反馈版块（演示）">意见反馈</a></h3>
+        <div class="f-num"><span>主题：<b>959</b>　帖数：<b>3,201</b></span></div>
+        <div class="desc">对百科有建设建议、功能追加、BUG 修复等都可在此提出。</div>
+        <div class="f-last"><span class="lt">请求删除模组 RoadWeaver 阡陌交 …</span><span class="who">昨天 13:08 · 15195662916</span></div>
+      </div>
+    </div>
+              <div class="f-card">
+      <div class="f-icon"><img src="assets/bbs-icons/fid53.png" alt="版块图标"></div>
+      <div class="f-info">
+        <h3><a href="#" data-toast="百科内务版块（演示）">百科内务</a></h3>
+        <div class="f-num"><span>主题：<b>16</b>　帖数：<b>116</b></span></div>
+        <div class="desc">数据删除 · 私密版块</div>
+        <div class="f-last"><span class="lt">私密版块</span><span class="who">仅内部可见</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="side-col">
+      <div class="side-box">
+        <div class="hd"><span>热门模组</span><a href="index.html">更多</a></div>
+        <ul>
+          <li><a href="#" data-toast="怪物入侵 (Invasion)（演示）">怪物入侵 (Invasion)</a><span class="tm">12 年前</span></li>
+          <li><a href="#" data-toast="[FF] 字体修复 (FontFix)（演示）">[FF] 字体修复 (FontFix)</a><span class="tm">12 年前</span></li>
+          <li><a href="#" data-toast="[SC2] 史蒂夫的矿车2（演示）">[SC2] 史蒂夫的矿车2</a><span class="tm">13 年前</span></li>
+          <li><a href="#" data-toast="我的环境 (ENVIROMINE)（演示）">我的环境 (ENVIROMINE)</a><span class="tm">11 年前</span></li>
+          <li><a href="#" data-toast="[IC2EXP] 工业时代2:实验版（演示）">[IC2EXP] 工业时代2:实验版</a><span class="tm">12 年前</span></li>
+          <li><a href="#" data-toast="[Ex Nihilo] 空岛辅助（演示）">[Ex Nihilo] 空岛辅助</a><span class="tm">11 年前</span></li>
+          <li><a href="#" data-toast="凿子 (Chisel)（演示）">凿子 (Chisel)</a><span class="tm">9 年前</span></li>
+          <li><a href="#" data-toast="[WP] 高级水力发电机（演示）">[WP] 高级水力发电机</a><span class="tm">12 年前</span></li>
+          <li><a href="#" data-toast="[RP] 红石力量（演示）">[RP] 红石力量</a><span class="tm">12 年前</span></li>
+          <li><a href="#" data-toast="原始生物 (Primitive Mobs)（演示）">原始生物 (Primitive Mobs)</a><span class="tm">7 年前</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <div class="hd"><span>最新教程</span><a href="index.html">更多</a></div>
+        <ul>
+          <li><a href="#" data-toast="阳光谷物语 Society: Sunlit Valley 基础内容说明（演示）">阳光谷物语 Society: Sunlit Valley 基础…</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="内部空间最终战斗指导（演示）">内部空间最终战斗指导（常规+取巧）</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="广义拔刀术——论体系化的多模组剑客（演示）">广义拔刀术——论体系化的多模组剑客</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="SlahExpansion 的 SA 效果展示（演示）">SlahExpansion 的 SA 效果展示</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="配置文件详解 - 真正永恒的伙伴（演示）">配置文件详解 - 真正永恒的伙伴</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="分类速览药水效用-诡厄巫法（演示）">分类速览药水效用-诡厄巫法</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="SlashExpansion SE 介绍（演示）">SlashExpansion SE 介绍</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="1.3.x版本反应堆热量机制介绍（演示）">1.3.x版本反应堆热量机制介绍…</a><span class="tm">1 天前</span></li>
+          <li><a href="#" data-toast="Windows 系统 Forge 服开服保姆级教程（演示）">Windows 系统 Forge 服开服保姆级教程</a><span class="tm">6 天前</span></li>
+          <li><a href="#" data-toast="基础物品元质成分与技术性配方（演示）">基础物品元质成分与技术性配方…</a><span class="tm">7 天前</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="frame">
+    <div class="foot-links">
+      <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+    </div>
+  </div>
+  <div class="frame">
+    <span class="copy-line">©Copyright MC百科 2013-2026 mcmod.cn | 鄂ICP备11010313号-2</span>
+    <span>鄂公网安备 42030302000264号</span>
+  </div>
+  <div class="frame foot-sub">
+    <span>本站为 MC百科 社群页复刻演示，仅用于网页设计学习。</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  window.toast=function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1600);};
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-toast]');if(a&&a.getAttribute('data-toast')){e.preventDefault();window.toast(a.getAttribute('data-toast'));}});
+  var tw=document.getElementById('toolWrap');
+  document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+  document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});
+  var sk=document.getElementById('searchKey');
+  if(sk){
+    sk.addEventListener('focus',function(){if(this.value==='搜索MOD/资料/教程..')this.value='';});
+    sk.addEventListener('blur',function(){if(this.value==='')this.value='搜索MOD/资料/教程..';});
+    document.getElementById('subSearch').addEventListener('submit',function(){window.toast('演示页面：搜索功能未接入');});
+  }
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('topSearchBtn'),wrap=document.getElementById('searchWrap'),drop=document.getElementById('searchDrop');
+  if(btn&&drop){
+    btn.addEventListener('click',function(e){e.stopPropagation();drop.classList.toggle('open');});
+    document.addEventListener('click',function(e){if(wrap&&!wrap.contains(e.target))drop.classList.remove('open');});
+  }
+})();
+</script>
+<script>
+(function(){
+  var slide=document.getElementById('newsSlide'),dots=document.getElementById('newsDots');
+  if(!slide||!dots)return;
+  var imgs=slide.querySelectorAll('img'),lis=dots.querySelectorAll('li'),cur=0,timer=null;
+  function show(i){
+    imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    lis.forEach(function(li,k){li.classList.toggle('on',k===i)});
+    cur=i;
+  }
+  lis.forEach(function(li,k){
+    li.addEventListener('click',function(){show(k);restart();});
+  });
+  function next(){show((cur+1)%imgs.length);}
+  function restart(){clearInterval(timer);timer=setInterval(next,4000);}
+  restart();
+  slide.addEventListener('mouseenter',function(){clearInterval(timer)});
+  slide.addEventListener('mouseleave',restart);
+})();
+</script>
+<script>
+(function(){
+  var hero=document.querySelector('.bbs-hero'),banner=document.querySelector('.banner');
+  if(!hero||!banner)return;
+  var MAX_X=16;
+  hero.addEventListener('mousemove',function(e){
+    var r=banner.getBoundingClientRect();
+    var nx=(e.clientX-r.left)/r.width*2-1;
+    if(nx<-1)nx=-1;if(nx>1)nx=1;
+    banner.style.setProperty('--bx',(-nx*MAX_X).toFixed(1)+'px');
+  });
+  hero.addEventListener('mouseleave',function(){
+    banner.style.setProperty('--bx','0px');
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的世界成就生成器 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{
+  --bg:#ffffff;--panel:#ffffff;--line:rgba(0,0,0,.10);
+  --green:#7CBD3F;--green2:#3E7B2C;--text:#333333;--dim:#9AA0A0;
+  --orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--teal:#2E9A8B;--red:#E0603A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+
+/* 顶部导航 */
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+
+/* 次级导航 */
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px;position:relative}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap;flex:none}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a.on{color:var(--green2);font-weight:bold}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.sub-nav a.on i{color:var(--green2)}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+/* 页面主体 */
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:24px;color:#2b2b2b;display:flex;align-items:center;gap:10px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:30px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.tool-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:none}
+.tool-icon.c1{background:linear-gradient(135deg,#7CBD3F,#3E7B2C)}
+.tool-icon.c2{background:linear-gradient(135deg,#8A5AC8,#5a3a9a)}
+.tool-icon.c3{background:linear-gradient(135deg,#E8962A,#c06a10)}
+.tool-icon.c4{background:linear-gradient(135deg,#E0603A,#b04020)}
+.tool-icon.c5{background:linear-gradient(135deg,#4C7FE0,#2a5ab0)}
+.tool-icon.c6{background:linear-gradient(135deg,#2E9A8B,#1a6a5e)}
+.tool-icon.c7{background:linear-gradient(135deg,#9AA0A0,#6a7070)}
+.tool-card h3{font-size:16px;color:#333}
+.tool-card p{font-size:13px;color:var(--dim);line-height:1.6;flex:1}
+.tool-card .go{font-size:13px;color:var(--green2);font-weight:bold;display:flex;align-items:center;gap:4px}
+
+/* 页脚 */
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 实用工具页：原站版式 ===== */
+.common-frame{background:#fff}
+.tools-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.tools-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.tools-bc-home:hover{color:var(--green2)}
+.tools-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.tools-bc-item{font-size:12px;color:#555;text-decoration:none}
+.tools-bc-item:hover{color:var(--green2)}
+.tools-bc-item.cur{color:#555;cursor:default}
+.common-center{width:1200px;margin:0 auto;padding:14px 0 20px}
+.common-nav{height:32px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;display:flex;align-items:center;padding:0 12px}
+.common-nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;color:#333}
+.common-nav .home{color:#666;display:flex;align-items:center}
+.common-nav .home:hover{color:var(--green2)}
+.common-nav .line{color:#AAA}
+.tools-frame{margin-top:10px}
+.tools-title{font-size:16px;line-height:40px;color:#434343}
+.tools-list{margin:10px 0 0;padding:0;list-style:none;font-size:0}
+.tools-list li{width:33.33%;display:inline-block;vertical-align:top;margin:0 0 20px;font-size:14px}
+.tools-list li a{display:block;padding-left:58px;position:relative;min-height:58px}
+.tools-list li i{position:absolute;left:0;top:0;width:58px;height:58px;padding:5px;border:1px solid #DDD;border-radius:10px;box-sizing:border-box;display:block}
+.tools-list li i img{width:100%;height:100%;display:block}
+.tools-list li span.block{display:block;max-width:200px}
+.tools-list li .title{font-size:16px;font-weight:bold;color:#434343;line-height:26px;margin:0}
+.tools-list li .content{font-size:14px;color:#888;line-height:22px;margin:2px 0 0}
+.tools-list li a:hover .title{color:#000;text-decoration:underline}
+.tools-list li a:hover .content{color:#555}
+@media(min-width:1920px){.tools-list li{width:25%}}
+@media(max-width:1240px){.common-center{width:auto;padding:14px 16px 20px}.tools-bc{width:auto;margin:20px 16px 0}.footer .frame{width:auto;padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.tools-list li{width:50%}.ft-top{flex-wrap:wrap}.ft-brand{flex:none;width:100%;padding-right:0}.ft-col{width:calc(50% - 18px)}}
+@media(max-width:600px){.tools-list li{width:100%}.ft-col{width:100%}}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:20px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px;text-decoration:none}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+.footer .frame{display:block}
+.footer .ft-top{display:flex}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .top-nav .inner{padding:0 10px}
+  .logo{margin-right:8px;font-size:15px;letter-spacing:0}
+  .logo svg{width:18px;height:18px}
+  .navs{padding-left:6px;min-width:0}
+  .def-nav,.pulldown-nav{width:66px;font-size:13px}
+  .pulldown-nav{gap:3px}
+  .pulldown-nav::after{width:6px;height:6px}
+}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+<style>
+/* ===== 我的世界成就生成器 ===== */
+@font-face{font-family:"ACHPixel";src:url("assets/ach/fusion-pixel-12px-monospaced-zh_hans.woff2") format("woff2");font-display:swap}
+.ach-frame{background:#fff;padding-bottom:6px}
+.ach-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.ach-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.ach-bc-home:hover{color:var(--green2)}
+.ach-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.ach-bc-item{font-size:12px;color:#555;text-decoration:none}
+.ach-bc-item:hover{color:var(--green2)}
+.ach-bc-item.cur{color:#555;cursor:default}
+.ach-wrap{width:1200px;margin:0 auto}
+.ach-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;padding:14px 0 16px;border-bottom:1px solid #EFEFEF}
+.ach-tags .cap{font-size:14px;color:#666;margin-right:4px}
+.ach-tag{display:inline-flex;align-items:center;height:27px;padding:0 9px;border:1px solid #DCE4EC;border-radius:13px;font-size:13px;color:#0066CC;background:#fff;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.ach-tag:hover{border-color:var(--green);color:var(--green2);background:#F7FBF2}
+.ach-tabbar{display:flex;align-items:stretch;border-bottom:1px solid #E6E6E6;margin-top:24px}
+.ach-tab{position:relative;height:44px;line-height:44px;padding:0 22px;font-size:15px;color:#333;cursor:pointer;background:none;border:0;font-family:inherit}
+.ach-tab:hover{color:var(--green2)}
+.ach-tab.on{color:#E46A1B;font-weight:bold}
+.ach-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#E46A1B}
+.ach-tab a{color:#333;display:inline-flex;align-items:center;gap:5px}
+.ach-tab a:hover{color:var(--green2)}
+.ach-tab-donate{display:inline-flex;align-items:center;gap:6px;color:#333;text-decoration:none}
+.ach-tab-donate:hover{color:var(--green2)}
+.ach-tab-donate svg{color:#E4573D}
+.ach-tab svg{color:#E4573D}
+.ach-pane{display:none;padding:22px 0 8px}
+.ach-pane.on{display:block}
+.ach-notice{font-size:14px;color:#333;margin-bottom:22px}
+.ach-form{width:100%;max-width:760px;border-collapse:collapse}
+.ach-form>tbody>tr>td{padding:0 0 6px;vertical-align:middle}
+.ach-form>tbody>tr>td.lb{width:132px;font-size:14px;color:#333;height:44px;text-align:left}
+.ach-form>tbody>tr>td.ctl{height:44px}
+.ach-form>tbody>tr>td.tip{height:auto;padding:0 0 14px;font-size:13px;color:#888;line-height:1.7}
+.ach-radio{display:inline-flex;align-items:center;gap:6px;margin-right:22px;font-size:14px;color:#333;cursor:pointer;user-select:none}
+.ach-radio input{width:15px;height:15px;margin:0;accent-color:#666;cursor:pointer}
+.ach-input{width:380px;max-width:100%;height:36px;border:1px solid #CCC;border-radius:3px;padding:0 10px;font-size:14px;font-family:inherit;color:#333;outline:none;background:#fff}
+.ach-input:focus{border-color:#7CBD3F;box-shadow:0 0 0 2px rgba(124,189,63,.15)}
+.ach-input::placeholder{color:#ADADAD}
+.ach-iconrow{display:flex;align-items:center;gap:10px}
+.ach-iconprev{width:32px;height:32px;border:1px solid #E2E2E2;background:#F7F7F7;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ach-iconprev img{width:32px;height:32px;image-rendering:pixelated;display:block}
+.ach-help{width:32px;height:32px;border:1px solid #C9C9C9;background:linear-gradient(#FAFAFA,#EDEDED);color:#666;font-size:17px;font-weight:bold;border-radius:3px;line-height:30px;text-align:center;cursor:pointer;flex:none}
+.ach-help:hover{background:#EDEDED}
+.ach-upbox{display:none;align-items:center;gap:10px}
+.ach-upbox.on{display:flex}
+.ach-file{font-size:13px;color:#666}
+.ach-colorwrap{display:inline-flex;align-items:center;gap:10px}
+.ach-colorin{width:52px;height:32px;padding:0;border:1px solid #CCC;background:#fff;cursor:pointer}
+.ach-hex{font-family:Consolas,monospace;font-size:13px;color:#555;width:74px}
+.ach-reset{font-size:13px;color:#337AB7;cursor:pointer;text-decoration:none}
+.ach-reset:hover{color:var(--green2);text-decoration:underline}
+.ach-gen{margin:16px 0 0;height:38px;padding:0 26px;border-radius:3px;background:#5CB85C;border:1px solid #4CAE4C;color:#fff;font-size:15px;font-family:inherit;cursor:pointer}
+.ach-gen:hover{background:#449D44}
+.ach-out{margin-top:26px;display:none}
+.ach-out.on{display:block}
+.ach-canvasbox{display:inline-block;line-height:0;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ach-canvasbox canvas{width:320px;height:64px;image-rendering:pixelated;display:block}
+.ach-outbar{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:13px;color:#888}
+.ach-dl{height:30px;line-height:28px;padding:0 16px;border:1px solid #5CB85C;border-radius:3px;color:#449D44;font-size:13px;background:#fff}
+.ach-dl:hover{background:#F2FAF2}
+.ach-help-pane p,.ach-log p{font-size:14px;color:#333;line-height:1.9}
+.ach-log strong{color:#111}
+.ach-topic{padding:34px 0 10px}
+.ach-topic-title{font-size:16px;color:#333;font-weight:bold;border-bottom:1px solid #EEE;padding-bottom:12px;margin-bottom:6px}
+.ach-cms{list-style:none}
+.ach-cm{position:relative;display:flex;gap:14px;padding:20px 0;border-bottom:1px dashed #EAEAEA}
+.ach-av{width:48px;flex:none}
+.ach-av img{width:48px;height:48px;border-radius:3px;display:block;background:#EEE}
+.ach-cm-body{flex:1;min-width:0}
+.ach-cm-head{font-size:13px;color:#999;margin-bottom:6px}
+.ach-cm-head b{font-size:14px;color:#0066CC;font-weight:normal;margin-right:10px}
+.ach-cm-text{font-size:14px;color:#333;line-height:1.8;margin-bottom:10px;word-break:break-word}
+.ach-cm-img{max-width:320px;height:auto;display:block;border:0}
+.ach-cm-act{position:absolute;right:0;top:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.ach-cm-act a{font-size:13px;color:#888}
+.ach-cm-act a:hover{color:var(--green2)}
+.ach-tipbar{margin-top:14px;font-size:12px;color:#999;line-height:1.9}
+.ach-pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 0 4px;font-size:13px;color:#666}
+.ach-pgstat{margin-right:6px;color:#999}
+.ach-pg{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border:1px solid #DDD;border-radius:3px;color:#555;background:#fff}
+.ach-pg:hover{border-color:var(--green);color:var(--green2)}
+.ach-pg.on{border-color:#337AB7;color:#fff;background:#337AB7}
+.ach-pgjump{margin-left:auto;color:#999}
+.ach-pgjump input{width:44px;height:26px;border:1px solid #DDD;border-radius:2px;text-align:center;font-size:13px;font-family:inherit;color:#333;margin:0 4px}
+.ach-pgjump a{color:#337AB7}
+.ach-pgjump a:hover{color:var(--green2)}
+.ach-tipbar a{color:#337AB7}
+@media(max-width:1240px){.ach-wrap{width:auto;padding:0 16px}.ach-bc{width:auto;margin:20px 16px 0}}
+@media(max-width:700px){
+.ach-form>tbody>tr>td.lb{width:96px;font-size:13px}
+.ach-input{width:100%}
+.ach-cm-img{max-width:100%}
+.ach-cm-act{position:static;flex-direction:row;margin-top:8px}
+.ach-tab{padding:0 12px;font-size:14px}
+.ach-canvasbox canvas{width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+
+<div class="ach-bc">
+  <a class="ach-bc-home" href="index.html" aria-label="回到首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.8 12.3h3.1V21h5.3v-5.6h3.6V21h5.3v-8.7h3.1z"/></svg></a>
+  <span class="ach-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <a class="ach-bc-item" href="tools.html">MC百科实用工具</a>
+  <span class="ach-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="ach-bc-item cur">我的世界成就生成器</span>
+</div>
+<div class="ach-frame">
+  <div class="ach-wrap">
+    <div class="ach-tags">
+      <span class="cap">深入探索</span>
+      <a class="ach-tag" href="index.html">Minecraft Mod百科</a>
+      <a class="ach-tag" href="achievement-generator.html">成就生成器</a>
+      <a class="ach-tag" href="tools.html">MC百科工具</a>
+      <a class="ach-tag" href="community.html">游戏社群</a>
+      <a class="ach-tag" href="modpacks.html">整合包下载</a>
+      <a class="ach-tag" href="#" data-toast="预购主机游戏（演示）">预购主机游戏</a>
+      <a class="ach-tag" href="#" data-toast="体验消除游戏（演示）">体验消除游戏</a>
+      <a class="ach-tag" href="#" data-toast="电子游戏、电视游戏、视频游戏（演示）">电子游戏、电视游戏、视频游戏</a>
+      <a class="ach-tag" href="thaumcraft-helper.html">神秘研究助手</a>
+      <a class="ach-tag" href="#" data-toast="字体选择（演示）">字体选择</a>
+    </div>
+
+    <div class="ach-tabbar">
+      <button class="ach-tab on" type="button" data-tab="1">工具界面</button>
+      <button class="ach-tab" type="button" data-tab="2">使用帮助</button>
+      <button class="ach-tab" type="button" data-tab="3">更新日志</button>
+      <a class="ach-tab ach-tab-donate" href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21s-7.5-4.5-9.3-9A5.2 5.2 0 0 1 12 6.5a5.2 5.2 0 0 1 9.3 5.5C19.5 16.5 12 21 12 21z"/></svg>奶一口</a>
+    </div>
+
+    <!-- ===== 工具界面 ===== -->
+    <div class="ach-pane on" id="pane1">
+      <p class="ach-notice">提示: 登陆后即可去除水印~</p>
+      <table class="ach-form">
+        <tbody>
+          <tr>
+            <td class="lb">成就背景图片:</td>
+            <td class="ctl"><label class="ach-radio"><input type="radio" name="image_bg" value="minecraft" checked>原版MC</label></td>
+          </tr>
+          <tr><td></td><td class="tip">这里可以选择成就的背景图片主题风格~!</td></tr>
+
+          <tr>
+            <td class="lb">图标引用方式:</td>
+            <td class="ctl">
+              <label class="ach-radio"><input type="radio" name="icon_type" value="0" id="iconType_mcmod" checked>MC百科资料图标</label>
+              <label class="ach-radio"><input type="radio" name="icon_type" value="1" id="iconType_upload">本地上传</label>
+            </td>
+          </tr>
+
+          <tr id="rowMcmod">
+            <td class="lb">MC百科小图标:</td>
+            <td class="ctl">
+              <div class="ach-iconrow">
+                <input class="ach-input" id="icon_bg_mcmod" maxlength="100" placeholder="输入一个资料ID.." value="11059" style="width:320px">
+                <span class="ach-iconprev"><img id="iconPrev" src="assets/ach/icons/11059.png" alt="资料图标预览"></span>
+                <button class="ach-help" type="button" id="iconHelp" title="说明">?</button>
+              </div>
+            </td>
+          </tr>
+          <tr id="rowUpload" style="display:none">
+            <td class="lb">上传小图标:</td>
+            <td class="ctl">
+              <div class="ach-iconrow">
+                <input type="file" class="ach-file" id="iconFile" accept="image/*">
+                <span class="ach-iconprev"><img id="upPrev" src="assets/ach/icons/11059.png" alt="上传图标预览" style="opacity:.3"></span>
+              </div>
+            </td>
+          </tr>
+          <tr><td></td><td class="tip">在这里可以搜索一张百科内资料的小图标作为成就左侧的图片~!</td></tr>
+
+          <tr>
+            <td class="lb">字体:</td>
+            <td class="ctl">
+              <label class="ach-radio"><input type="radio" name="font_file" value="pixel" checked>minecraft</label>
+              <label class="ach-radio"><input type="radio" name="font_file" value="song">宋体</label>
+            </td>
+          </tr>
+          <tr><td></td><td class="tip">选择一个自己喜欢的字体吧~ </td></tr>
+
+          <tr>
+            <td class="lb">标题文字:</td>
+            <td class="ctl"><input class="ach-input" id="text_title" type="text" value="获得成就！" maxlength="20"></td>
+          </tr>
+          <tr><td></td><td class="tip">这里填写标题的文字，默认字号下，不要超过 15 个为最佳~</td></tr>
+
+          <tr>
+            <td class="lb">标题颜色:</td>
+            <td class="ctl">
+              <div class="ach-colorwrap">
+                <input class="ach-colorin" type="color" id="HEX_title" value="#FAFA00">
+                <span class="ach-hex" id="hexTitle">#FAFA00</span>
+                <a class="ach-reset" href="#" id="reset_title">[ 重设 ]</a>
+              </div>
+            </td>
+          </tr>
+          <tr><td></td><td class="tip">为标题选一个喜欢的颜色吧~ ( 推荐用默认颜色! )</td></tr>
+
+          <tr>
+            <td class="lb">正文文字:</td>
+            <td class="ctl"><input class="ach-input" id="text_text" type="text" value="第一次打开 MC百科" maxlength="20"></td>
+          </tr>
+          <tr><td></td><td class="tip">这里填写正文的文字，默认字号下，不要超过 15 个为最佳~</td></tr>
+
+          <tr>
+            <td class="lb">正文颜色:</td>
+            <td class="ctl">
+              <div class="ach-colorwrap">
+                <input class="ach-colorin" type="color" id="HEX_text" value="#FEFEFE">
+                <span class="ach-hex" id="hexText">#FEFEFE</span>
+                <a class="ach-reset" href="#" id="reset_text">[ 重设 ]</a>
+              </div>
+            </td>
+          </tr>
+          <tr><td></td><td class="tip">为正文选一个喜欢的颜色吧~ ( 推荐用默认颜色! )</td></tr>
+
+          <tr>
+            <td class="lb"></td>
+            <td class="ctl"><button class="ach-gen" type="button" id="start">开始生成</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="ach-out" id="callback">
+        <div class="ach-canvasbox"><canvas id="achCanvas" width="320" height="64"></canvas></div>
+        <div class="ach-outbar">
+          <a class="ach-dl" id="dlBtn" href="#" download="minecraft-achievement.png">下载图片</a>
+          <span>图片已生成，也可右键另存为保存到自己的电脑里~</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 使用帮助 ===== -->
+    <div class="ach-pane ach-help-pane" id="pane2">
+      <p>Minecraft成就生成系统, 无水印~ 更多功能正在完善中~ 如果你有更好的建议欢迎提出!</p>
+      <p>*不保证生成的图片永久保存, 建议右键另存为保存到自己的电脑里~</p>
+    </div>
+
+    <!-- ===== 更新日志 ===== -->
+    <div class="ach-pane ach-log" id="pane3">
+      <p><strong>2018年5月20日</strong><br>修复在特定情况下引用MC百科小图标时会出现图标过大的问题.</p>
+      <p><strong>2018年5月19日</strong><br>修复由于图片服务器迁移, 导致物品图标无法正确输出的问题.<br>现在在生成前会先显示对应的图标, 以便预估效果.<br>现已允许上传自定义图标~<br>删除了"方正黄草"字体.</p>
+      <p><strong>2018年2月21日</strong><br>修复图片不存在时会出错的问题, 并优先使用已上传的base64图标, 修复有灰底的BUG (如果图片本身有灰底就没辙了 _(:з」∠)_ )</p>
+      <p><strong>2016年2月7日</strong><br>新鲜出炉.. 热的! </p>
+    </div>
+
+    <!-- ===== 工具短评 ===== -->
+    <div class="ach-topic">
+      <div class="ach-topic-title">工具短评：</div>
+      <ul class="ach-cms">
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av1.png" alt="史蒂夫的铁镐"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>史蒂夫的铁镐</b>1849 条 · 2024-06-11</div>
+            <div class="ach-cm-text">刚在 MC百科生成了一张自己的成就图，感觉比在游戏里拿成就还开心。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v1.png" alt="获得成就！第一次打开 MC百科">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av2.png" alt="红石爱好者"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>红石爱好者</b>1847 条 · 2024-05-08</div>
+            <div class="ach-cm-text">把整本神秘时代笔记读完之后的第一件事，就是来做张成就图纪念一下。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v2.png" alt="获得成就！读完了整本神秘时代笔记">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av3.png" alt="Creeper?Aw"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>Creeper?Aw</b>1836 条 · 2024-03-19</div>
+            <div class="ach-cm-text">徒手挖到第一颗钻石的那个瞬间，值得被记下来。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v3.png" alt="挑战达成！徒手挖到第一颗钻石">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av4.png" alt="木质工具"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>木质工具</b>1830 条 · 2024-02-02</div>
+            <div class="ach-cm-text">今天也是适合看黄历、适合做成就图的一天。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v4.png" alt="进度达成！今天也是适合看黄历的一天">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av1.png" alt="末地旅行家"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>末地旅行家</b>1822 条 · 2023-12-24</div>
+            <div class="ach-cm-text">进退两难的时候抛了硬币，结果还是继续玩游戏。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v5.png" alt="获得成就！在进退两难时抛了硬币">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+        <li class="ach-cm">
+          <div class="ach-av"><img src="assets/ach/avatars/av2.png" alt="绯红菌"></div>
+          <div class="ach-cm-body">
+            <div class="ach-cm-head"><b>绯红菌</b>1815 条 · 2023-11-30</div>
+            <div class="ach-cm-text">把整片天空按进了方块里，这个描述我自己都很满意。</div>
+            <img class="ach-cm-img" src="assets/ach/wall/v6.png" alt="挑战达成！把整片天空按进了方块里">
+          </div>
+          <div class="ach-cm-act"><a href="#" data-toast="F-试玩（演示）">F-试玩</a><a href="#" data-toast="收藏成功（演示）">+收藏</a></div>
+        </li>
+      </ul>
+      <div class="ach-pager">
+        <span class="ach-pgstat">共 1800 条评论，当前 1/90 页</span>
+        <a class="ach-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
+        <a class="ach-pg" href="#" data-toast="第 2 页（演示）">2</a>
+        <a class="ach-pg" href="#" data-toast="第 3 页（演示）">3</a>
+        <a class="ach-pg" href="#" data-toast="下一页（演示）">下一页</a>
+        <a class="ach-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <span class="ach-pgjump">跳转至 <input type="text" value="1" maxlength="3"> 页 <a href="#" data-toast="跳转（演示）">确定</a></span>
+      </div>
+      <div class="ach-tipbar">
+        小贴士：MC百科官方不会在短评回复中发布MOD下载，非官方MOD下载中可能包含魔改包或木马文件！请支持 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[官方正版下载]</a> 与 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[MC百科正版下载]</a> 。
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 我的世界成就生成器 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+<div id="toast"></div>
+<script>var ACH_ICONS={"1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACa0lEQVR42tWXTarCQBCEvYWCIEg2LnQjgjuFgBt3rnMBD+DeI3jkPCrwhUrbieIfvEAzM5mhq7q6p6Oj0X99LpdLfb1eW/sZ8Pl8rgWemfa+Bny73VogRbzZbDpr7Wtk/TFgJHYwn2+3244KWu/3+5bUWzmWA5milcmxR+yqaE56MtIvFRcOBCwDUEC887MevZPEBom4Iw7LIU4zNQ6HQ3Nea87xLgbysEZOp1N9PB47B5lHqVn7NfQ60Jp0xFSt1+uGbEoAErI+GYlYpmg9Yq8Tl10mYMA1pgTKsqyrqmpMa43uKCs8X/PO93a7XQPKiKUEBKjoi6JoichETJIibQR2cswFuFqtmhHwyWQynAIi91RAij2IeA14dyRaWZRdBrE7AoAAqKgh4mpALLZhBwCcyP097+4I4Nyjly0Wi3o+n7d7TkxjBIDIdDqtx+Px3Z6iTxWIKVgulx0igIqQaoQ1RQWwnPtaNpvNGkKDCgAsA0Sjk/AUcFbOAI3A7Kn4UIMaSQkADIjmkj9eUU9XVnSKFrBYgIMKZJF6tKTFr6cT0Fxye8R+Fb0we1OQycytoD+whgDRAh5z7/L3NiKqWwAOpLQocq8H75bxujmQgGWuUG8f8KsVe4LqQBbzL9LeYuXY64C1znALHnbCPvkhEhWQMzl36f3Oext2NQa/hgBBxNtxnMerF+WmDrwlpwrEhuOElH//QnrPQH6XFyAKkMh9v/eXkUvuRiFSC5FA1oi88bB++rdhLDgKkeZEH4it14kMXrtnH5c7fq79Y+Qd8Cmp3yESizD77H7tH1Js0TH3P/uPiBo/B/708wcwIAOJ/wfT5wAAAABJRU5ErkJggg==","11059":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADeUlEQVR42tVXW0tUYRT1uQKHosZGREfDC1o6ozYK6WQmmag5MngZFdGsqF60tCEkG0TxwSLsIVCInrq8dSMo6imIKBJB8CXot+xcX+3j/r7zzTiDFnhgcY7MzFlrr733OsesrL16fIq3EePb/cv034h/PJqktWeLVqxcDP87IagyET1JEBBrPaUB5PgMAr7OXFDYNWLc7PXEOXoz3UuhY17qbwrSk8fP6cXTl/T21Qf68nlVicBnUsCOhaAiBm4OxCcTtPRgWRE/LCtRwDWw+n2DwmU+9T35W0ZGxNxTthjEAJN9vDLmXG+sRBTU9fovpyUSLCKlI/hQ9vnd0m0X8cjdFucaWO6Jan+nEmC2xyVgpitIAAuQLphC3tdUacSM9bWf2wroCRUqWAXE2yspEWui0XApyT0HOmqLnRnAEAIYQAnMAWbAzAiguTyXehsqqLumwC4A5JHaQgfsCFsm25MqB8wt4IrrNoUxIMIlAKRzV/scwAUWAWwnwOwzEwOoXuYGRLgEzA63KeKbgx1Uf6JYuWCKQHsggDeFp1sKgM0mOQilAGRJUgdAfmd6Vp2LvNmaACnKZjWTwWLudY5nnys5rQ6gOrjAAoDZxAKV+jxKCAs0nbFVijOI8w4doJ5oP5Xk+7Tq4ZJ1C3Dz+rICujF+SwECgPm5RW0+5JDKIZNVDsSGqb9vUAloOduqRIAc30u6hhOdIVUtyId8Rx0hEABnbENqGzKQQUBne5eDcOMZ5QrPiFXAeOtxChTmOMTAwmj1n/P8PZcLEGEdsr4hRVrnydZE+L2e5EGEHLjeUu44EG86rQkBTBcgwiRH9ZIU6PIeVmc4wAOaNIhAIklHQrVbbggXOLA4XMzqge5AlSaEBzRlELGAxkiFJmQqGFBn3giObe4pTz6Iog1+lws1wbr0gsgUMOXP14RgK0BubgGQe3C/RlrdXORcm6todYBzoL0tslW5IQAOhIqOWAWwA6YAWT2vojWIIIKjGCKkEADhZD4nzLzHzpvWy+pBnjSIOA25FagWIgYHRujS2DVnC2QamikIMuw8AHIZxZyC1jWUrWCg18gFCMk0iECMvT9fmac9itN+N5SDJp1JK4g2K8ULTEcgXwm0rl26h3wS2kTYyDnvU1qd8Wv63yGVIcQ5IMMo6ZDt1sGzwS1ii4GMerzTw1zDPftf9m+nF2nusiRp5QAAAABJRU5ErkJggg==","12":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFaElEQVR42tVX2U4jVxScvxgv4Ci4G4MNw+62u42NzRr2bYBhiQRhEBDCmggJERYh9kQQHnnhASGeEIjlG/isE1f13I6RIZpMSKSxVOrNvlXnnDrntt+8+Vo/y8vLsr+/T9zf38v/Rmx8Z8jZ2RkR+ylGXF1dEeaY+d8JMToM2djYkNXVVbm9vZXUbynBPSC5m+T91EFKJicn5fDw8PWEbG1tMTKgu7ubR2vCIjGuNzc3iZubGycL4Yawc/+Lic0fTGeRx8dHItIf4TVEqbRHuiJE3R918vDwINHvo1L9SzWxs7NDXF9ff76Q6IeoHBwcEEqAIsM5FsZxYWGBsH60CDxHVsxJ08kYygFEBiKEOfo3HpmZmeEC79+/p7MVGRAdiTLdu7u7cnx8LIm1hFT/XC0XFxd8Zn20nHJAOKJW5QBwf35+3gkEyBIwOzsrQFdXl/NDFYU5bsrU1BSvkSFc43uJXxNE7e+1YnTa4kF+cnIi1qTFsrS0tFDA+fk5iVtbWyUej78sABgZGZHt7W1ClaG+vl4iPZEnmYHz6f79FKGyEF+OkxxQv4eQ4uJiqaiokNra2mwBelznAo2NjVJaWspzvUb/q8c/mkw7FkO5gOR2klDtaDQafJ6ZQRADkUhEXH6XuENuMc1nvKDX66JFNJs4LQYIDYd4TKVSMj4+TrcbLYZcXl7K+vr6kxoDe3t7jmAQIWIQW5bFI+61t7fzmCVgbm6O6feX+mVxcZHkuFYiVHnoiTTp3d0djxB1dHTktCaIPEUe8SV8JHJ945JYLCa6rktTUxMBYVkCYA4QIFoc9ZROLwRaA1JeXs7M9PX1SU9PD79zenpKYAABSDPKB1KQeyu9kpeXZ4vIc0mOmSOGYVAASpElAARwMdwNATgHcL+yslL8xX4ZGBiQoaEh0So0ttXg4KBT47KyMkYPclVzTdMk18ql6SAAkbu+dUkoFHpeABBoDkh+Uz7JICAcDjue8Jf7CZw3NzfL2NjYU5OlF/cUeySRSDDliB4CsIa3ymuXp9xDniwBiBwP4AGkH0S8rrAJg/1BEuIcMwHH3t5ecQfdDrlyOAABudW5LBla2FPhYUbcRW4KzhKAiPOK8mz3D9oGROrRirheWVmhAM3SWCYYFd/1lHjEle9iepUAp+XSZN6wV/x+PzvB5/NREJ5nCYCxlAHhfJQCBCCEiIKOAuno6GA0EDA9Pc3vw7xqyEAAHI9I0Qm4dgfczhEZBfmzcwCLBQeCJAm0B2g0vc5uPz2RFhLVZGJigoTJZJKlUgKwIByuHE/CAjcdj5rDE2ou4DfPD6JPRoMAKEXrgRyLoObICMZoplkhEmWiudI1dhfa9fW88/CItbyGl+lHVlSWcP7iXlDYV0iHKwGYBUtLS1LQWcBSaFWa442amhqSKxOCEEIy2xLXEICMMDOfkCUApurs7HRaDSSIFAJUxMPDw+zpoqIimhIvpiB563vLRVEOmA8CnohLl6Wurs4ZyzBlloC2tjbp7++X/Pp8CX4I2v2e1OlaEEMAJiEiBzFEIUOoPVKrZgGmH86j0ShrD3L1DEB74l6WAKQPIrSwxv7G247aITXD3qQoqsbenEZHR3kPrs+N2cNGTT8n8nR7QnRDQwPfAShIc0lJScnLb0ZIo/+dn/VEu7HeSXswsUUH7c0JAiAU0UNAjmXPekSHFsxsRbUTohU/+90QItTYBdbW1tiGKIXasiFOmQrEALKYaTaUAp754rfjzPcCEMMPme8Mai/ARMRer0qhdsVX+38AM8LZGNnoDBgWcwGkTL3u4pTE/v+syV7rA0NiKiJSlKiqqoqtxXL8kxr/ayGVGiOGEIj4av9l/wnHzuQaslSI0wAAAABJRU5ErkJggg==","2":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACgElEQVR42tWXvUoDURCF80JpghCrIFsuaVY7g4JWKYQ0gYBNbG2MYOUr2OQFLHwMa19k5Sx8y9nJ3U0wP+DCcO/de5lz5szc2aTX+6/PfD4vl8tlbScDnk6npcBTpr2jAa9WqxpIEa9fFo219jWyPhgwEjuYzz/fnxoqaP29fqtJ7ZVjOZApWpkce8SuiuakJ0X6T8WFAwHLABQQ7/ysR+8ksU4i7ojDcojTlBo/Xx/Vea05x7sYyNYaKYqizPO8cZB5lJq1X0OvA61JR0zVYDAoh8NhmgAkZG0yErFM0XrEXicuu0zAgGtMEsiyrJxMJpVprdEdpQrP17zzvdFoVIEyYkkCAlT0i7uiJiITMUmKtBHYyTEXYL/fr0bAL7Pz7hQQuacCUuxBxGvAuyPRyqLsMohtEAAEQEUNEVcDYrENOwDgRO7vebdBAOcevex5dlPOrsf1nhPTGAEgcju+KMejs409RZ9UIKbg9fGhQQRQEVKNsKaoAJZzX8vur/KKUKcCAMsA0egkPAWclTNAIzB7Kj7UoEaSBAAGRHPJH6+opytVdIoWsFiAnQqkIvVoSYtfTyegueT2iP0qemG2piAlM7eC/sAaAkQLeMy9y9/aiKhuATiQ0qLIvR68W8br5kAClrlCrX3Ar1bsCaoDWcy/SHuLlWOvA9Y6wy3Y2gnb5IdIVEDO5Nyl9zvvbdjV6PwaAgQRb8dxHq9elJs68JacVCA2HCek/PsX0nsG8ru8AFGARO77rb+MXHI3CpFaiARSjcgbD+udfxvGgqMQaU70gdh6nUjntdv1cbnj59o/Rt4Bd5J6HyKxCFOf3aP9Q4otOub+ZP8RUePkwId+fgHaB1KBfmJuawAAAABJRU5ErkJggg==","233177":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA4VBMVEUAAABSKSdTKShUKilDOhNMPSFQQCRSShNURCZZURNsVzJ4YDV5YDYpKQA2NjY4OAA4ODg5OTk6Ojo7Ozs8Lxw/Pz9CNSJHR0dISABISEhJSUlLS0tMPSZMTExPTwBPT09RUVFUAABUVFRWVgBWVlZdXV1kUDJnUTBoaGhpaWlqVDNrVTRra2ttbW1wcHB4eHh8Yj58fHx/f3+AgICDg4OFhYWHh4eMjIyNjY2SkpKTc0SUlJSVdUaXl5ebm5udnZ2goKCioqKjo6OlpaWmpqaoqKipqamsrKywsLDRvVHXxFgV6q4DAAAADXRSTlMAX19ff39/f39/f39/xa440QAAASZJREFUGBntwdlWglAUANAjDlccgsICzQgSFcsmrx0qczonLrf+/4Na2mo10UOvrfaGf78mfA+2PF9Anp7wBeAUTN/0II9nWiWcz6SwRBPyXIlBVTPp2qDUhRx4XxuWFafr+rDXSuArxMVD/bSSMq1MsylubxL4aHI5Z3pqnBITkfCFRXohJbxJcEGcMlEh5EJo1KxSkzhdzqSEralMWSkizophaPCqPqh2tSKVpVOEjWgsJa3WTEYYLteZbgzLLVJaIboObATBKJ7ckREWdFEbxVCdVQ4yjdeH7V0HXgXHcZxgyvRInGZMzzrBzpFtw7t+Px4nqBUzKZ0huh3Hgc+iaHwhJXOmcOK6jgPfRSfnI4mYtN29fcgXBHHkdOwd+FkU2Tb8QS9DxDB/uJuZugAAAABJRU5ErkJggg==","3":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACfklEQVR42tWXPWrDQBCFfYeUqVIHQ3DjzoVLJ2Bc+wBxkaAi7n0El+lC0AVS5VqpUwQ2PIlPPI1Xsol/IIJhd7TLvjdvZkf2YPBfn/V6nTabTWMXA16tVkngOdPa2YC3220DpIi/P25bvtY14p8MGIkdzOc/X/ctFeSn9NmQOirHOkCmaGU62CN2VTQnPTnSfyouDhCwDEAB8c73evROEusl4gexWQdyaE4NPdovn328i4HsrZHFYpFms1lrI/MoNb5fQ68D+aQjpmo0GqXxeJwnAAlZl4xEXKuQWhF7nbjsMgEDrjFLYDqdpuVyWZl8jX5QrvDc552vTSaTCpQRyxIQoKJ/f71riMhETJIibQR2cswFOBwOqxHw58eb/hQQuacCUqxBxGvAuyPRyqLsMojtEAAEQEUNEVcDYrENOwDgRO7vebdDgMM9ellZvqS34rpZc2IaIwBEimKenh6udtYUfVaBmIKyLFtEABUh1Qg+RQWwDne/JlNUhHoVALgGr0E0OglPAXt1GKARmDUVH2pQI1kCAAOiueSPV9TTlSs6RQtYLMBeBXKRerSkxa+nE9BccnvEfhW9MDtTkJOZW0F/wIcA0QIec+/ydzYiqlsADqS0KHKvB++W8bo5kIBlrlBnH/CrFXuC6kAW8y/S3mJ1sNcBvvZwC/Z2wi75IRIVqKWft6T3O+9t2NXo/RoCBBFvx3Eer16UmzrwlpxVIDYcJ6T8+xfSewbyu7wAUYBE7uudv4xc8nZLLpu27CS8sqMa3njwD/5tGAuOQqQ50Qdi63Uivdfu0Mfljp9r/xh5BzxI6mOIxCLMfXbP9g8ptuiY+4v9R0SNiwOf+vkF1cpslaxuvHkAAAAASUVORK5CYII=","380701":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAb1BMVEUAAABJOClUVFRYQi5YQzJcRjReSDReXl5mUDlyVj52WT+xqJu1rJ+/tafDuavFu63Hva/Jv7Hg2Mvm3dHn39Pp4dXr49ft5djv59nv59vx6Nvx6d3z6t3169/17N/37uH37+H58OP58eP78uX+9ejBKr5uAAAAAXRSTlMAQObYZgAAANVJREFUOMul08tuwyAUhOEPQ3zJpX3/p6zUJo3s2NCFnSyyMVJnhQ7waw5nAHSdNz0rjR2FCIrwtrFW8j4hcZC3ZUEBswbRWOEh7BzYJ3DSa1+FaJZFs8XkWtVF1JoNRrRGDO6CT181HhKNGcGCZESjIMiVhOwEzsgGREcsde+QaPxaXPyILq6I7uiEag90JhQPWatYNEI1IRjAARyRnT3WQVUSbji7od9mMZm3pNUQnile05AdMInb3ToPHy//RS+JTlJtFwEboUhmjWz9bdl3DeH/+gM+KzjYZyuLoQAAAABJRU5ErkJggg==","4":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD6ElEQVR42tVXzU8TURDnpq3dtLS0BfpBi0iklPKRkEYsYIotUkFECFCREBMlTYgQBfVAlMSbQSXh5sEo8SAHiYmRg4lXPfk/jTtD5jn7urQxfCRuMnn73tvO7ze/mTe7ran5X6+1tTXY2NhQdmrApVIJENzOcO/EgLe2tuDC2GuyutQX8Kf2FHB05C3gPirByhwbMEvMYKHCDo3+5Edab7j02aJC/eB3OH/9PUSu7BKpI+UYHaD5e7fJPMl9FSHvMTDec3p00v+kiJ0DjBoNQUL5HWjIfIP6/Fcy+Wx45hc05PfVGpNkq0hEOpL5lBG3jGxDaGjPJPEBwpO76hkk58/+hrrcDyIhf4eGa1VrZGJiAgqFgnqwObsJ3QubEDHBWOrE+CtoKnyiUT+Gsg5wHsz/VKrJVPX09EA6nbYnwCTQ2HH7zCaZdNQ8+oYslH9Hxs5RgabJlyDrh/0gMIPjaEsgm83C3NwcGc5xlI7sCk/OeU3uDQwMECiPbLYEENCbfg7evnVFBA2JYYUjCRx1YEmO7xGwo6ODRgY34sOVU8CRo9V2LlIqcI1HXGcisgZkd+Ro0XTZ0ZhYGQEGYUB38pmqCakG14jehiUAg3Pkcp3Xygiwc1mIaHW9M2Akn6o9TAc/g6MO4IrlaW60XAZH9FYZKYzeVgE9BVgLkgiDOusfg7erpOZcVK7WafB15sAZnbZIjuaKXgVP+1hlBQi0bQncqVWz5a4SAY6cTaaAiaIzjIiJSGDec0Vz4I4PqDUkYUsg0HUf3BefKBAj8YKKUT+iMl12RcfS66SqKmAXqYy2NnnPUpRIShLgVDgiRVULqIC3uR+M2DVwhXPga81U7oS6zEZyne4RDAnwPs6ZAEfrbJwkAjIFrpYRcEWuH5AwUxFI9NkT4OpGAE/LA3EcHx4UZe+SRSEuWP24MbAjOmXmfpTy74kN0jNIwN+WOfwUoHNf6i6ca1yw5NqbXDGjX4RQT9GSfyRNjsMj4IyNk2Mm4YyOmX5umATyRABJuc3RHclU7oR63vHe0/qICNS2L5cpQI7j5vEL3bQUG45IQKrjifereqn4NjQiy2ZUJUUEwZBAMDV/cN9mqpGepXv96MmCpMZkqsMFKevFthUzYLD7tkliRb0PnOFVyxvSa5KJ9U8pBRhMP3pnfOPgCJqyR/vL9g/9MuIKRxJopEhojZoU94RA550yAkYsC2c9Q+DwDf/tB95xCznb74DDLr3hGM3zEGgv0jzYVYSmzCwR5S6oQOtGLZJXjbjaxbWhvysCiVnLy4jzj4WGdmTgSkTkSZBfO7IIT+wfkt6i9X5/av8RWY1TBz7u6w9nHAW/0xa6hwAAAABJRU5ErkJggg==","5":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACeklEQVR42tWXvW7CQBCECeR1aGjoXFBShdoNJYWlNPQ8gsv0KfOSzo11nzVeziZKACmWVvb9cDM7+2O8WPzX63w+d5fLZbCnAZ9Op07gJdPaw4Dbth2A5HG7Wo3HaV13xncDRmIH8+cPIyLTOKEPpP4UYx3QWzpU9vX6OvLYVdEz4SmR/lVycYCAZQAKiDnf+5FJMjc4kG2WiB/EZh2IpCU1NN/vz/t8LjpyM0cOh0O33+9HG3mOUjP2MvQ80JhwxFBtNptuu92WCUBCNiUjHrdZGfeYOQfmHAEDrnuRwG636+q67k1j3f2gUuL5mDlfq6qqB+WOFQkIUN4fl8uBiEzEJCnSRmAnx7MA1+t1fwd89/IyHwI891BAijWIeA54d8RbWZRdBrErAoAAKK8h4mpALLZhBwAcz32euSsCHO7eyz5TUtUpJKw5Md0jAETe0++qLLmvyfuiAjEEAnYigGpeOcKYpAJYh/sYMvv0m1kFAJY1abNAmux5zAcIoQCgEZg1JV9lCSgSRQJ4B0hfDdlbL1EPVynp5C1gMQFnFSh56t4SFi9PJ6Bnye0eeyl6Yk6GoCQzVUF/YAwBvH1L69T6KPYm/2QjIrsF4EDKA3nu+eDdMpabA1VZCVdosg94acWeUOdciPEXaW+xOtjzgLH29GWZw3CzFZfkh0hUwOPuyebxpw27GrNvw9rkdmIjVfJzLL0oN3ngLbmoQGw4TqjJ8sdmhQKAxdIjAfHc1yf/GbnksSU3lguRQKkReeNh/OP/hjHhSMSjkRDR2HqdyGzZ/fRyuePr2l9G1H0kcrfvAycSk7D02n3YF1Js0TH2T/tGRI2nA9/7+gZLewUtsIOy/AAAAABJRU5ErkJggg==","52354":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACwklEQVR42tWX2W4iMRBFEwhLwpqVTSB4Aok85P9/ztGxdFDJchOSYSaalq7c0HbVrfKtcvfNzX98pQL/5mq1Wqndbmf0er2Mu7u7jNvb279HBIedTifj4eEhYzKZZPT7/Tw6h/Gqjo1wNBplx4vFIj0+PqbVapX/4/75+TlNp9P0+vqaCf0xEVJtxBgGOJzNZpkAjgDOAf/xfDwep8FgkOH67xJJOAf39/cZRAlIM05eXl7Ser3OeH9/z4DEcrlM8/n8BDIBtPeVWE+KZjLiMnKiggBGycDhcEjH4zF9fHyk/X6fo99sNjkju90uzx8Ohyd0u91IoJHI6SFqVlBPT0/ZOYZwjpPtdptHfgs0AEFGwHyyp35+RCCWGinGAYRINSBqYDVAhO1hjuu0c0nfyI5LaMBIIIIT8Pb2lmGqIUG6rQJQs3mWgOrXuQISqhqHagSHbpmNqlznf40EdE6UOlHB3MteI6WDMkrXxVKM8xoJxEXuoyquCCmV2tEOa4CtmmBs12cJ6FwCLETNGIt72uQ8Clct0D29D9vQvAUsoPQwonPuYypLAmaP9dG5BMzkRRnAqaxdCGivjGoiRm+VxMwBmpIdNWqpSkDhRYcQYTElJgG3otY3onZYZxAVLdUzwCSj95iVBARMbU3xPIuk6RkeTIrxrAaABBgxQJ3bjmtiitpRsKae9b4vmNlGAqbSFJtC2EPAhlOKqewfPLM1A4hYghcRiPtoRDjHWDxgSgKK13Uq34zwPLy2NRNQzRjQoQa5N8q4BbH2LVmz5XxsFtVTPw2tZbXgvkcC9oOmzhcjN2OV/lEnoFEzYU/QgdtTngFGGqvFJlak/us3o3jYxG7GWKsCt8HMGbXlevYUbLrK083o7YTRqBlza+L2NHa+77wdlw2n1opr7wFX/VAp32hKAleL+AffhL/zjfibjq96fQLGSdF1rV+7vAAAAABJRU5ErkJggg==","5348":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAF6UlEQVR42tVXO48bZRSN2LU9fozn4Rl7Xh6P7V17nd3NPlgSQFFIkSYFhCZUFAQhJBA0QANKgUQQaaKAoEJIVEQiEkVQIqDaAAod4iEUKfwP6ss5dzwrtHYeikKkWLqaTTzz3XPPOffe8YEDj+rHt5syjnyNttWUh5Y49lsyDj05PNmSax+HMgw6MunFGrFt/n9A+kmk1f59ZV3+uJzIiydNOf+GK++/6shfl5fk0odtufntMbl5+rT0O96DA9KLIhkh8dfnE7l1NZXTJ+qys3r4euha0vNs6biOuJDg5NEju8efePrH7z8N5PdLiQzCjgyjzv0DyZJYxnFb49zrvpx9JZMnHz/xaxwcuT7wHYkgBWOjn2hk+Nuzt3cvf9QRgtjsd2W5m0fbse4dSBfIJ0jKyNq+Rug05dY3qfxzYyK+u7MbeY5sZLHGSjfSGIZtGfWOXf/5i0iOvPOb3MB1KQ7ywHcM705mJY1Jy5IRDNbzGa60mg2NLuh+74wtF99uyS9fxpIGT+0y6WoKAEkoh2DAnz6P5Ktzfbl6MZAzzzbl1DM1adYMjajlyjhNZAVh1apSq5RngZiNulhmQzporyzwZRT7shL6krY9cfBd0rIhRUsuvJXIuy/ZcuVCID98Fsqfl2I5+t2aXPsEiZ+z5fnjptAfPoD3IMtalsoIBjaNijSMspQXFmRx4bFZAL5lSowkJhA6AOLblsZaL9I4NOhJAC0jz92j9M0XLDn7siMfvObIqeNNVGrjnqZ2wcYg1WC1jEppUcqLC+KapuaYZaBWE4ssEEC9Jh6S+XB47NoadPUGjLU9zMTnd4j2NMJppPDGwW4IwLHUUTGjhIqZnFLWKvn/GeXSLIDl5WWZTCZSww0ty1IQvTZ8ABY8x0FVvgQANIwCyOLLEOayoC8jQ8VrWSKHANBu1JTqklK9IFVloAIvVMHAoiRJIkEQzALo9XoyGAxkfX1dNjc3gbKM/jaho6NJCILRBsURNB7FHWhty2rWlYOouAHgDpIvThOT9hakrCApk6dpKl20pOd54rruLIC6YSgAMjEajWRnZ0e2t7eVEVZBNmxKw8EDVrowJ8NEtea0YhqMreYBOGlnYp7Z7/cljmOtnACqYGS2DZumJqiicgIYj8cqSQGkhUMJkjor9fBLHQlYLaskSHZLntiQpaUlTc7ERVRKJRRkKLAZAHRoDIc3YUZWwK4ggJWVFQVDEFtbW3BxQ+lNAIT3NAGaXUN966hsOBzOJOZ3mlxlqUsVIOYOIwPoq3BoAiAWDq6BDSYhgCI2NjZkdXVVyBg7h5XXq4ZqnGWZJqTReGW7NRB0fhubUg1ZNe48lvNWwY3UFlSyUv7bQxsRAKsjvWSH1zAMNSGvERZXkbiMYlixbzWUpQYSV+a13/4PfdBBT1NvQ4dHrmnabumBdr2uiVkxk/m+L51ORwGY0yRkjfeaOKupviiB+ppKdPc3HSBmmxEIH+C1MgXCscxZwBal7gUAVsx7yBKfMQGSifefQ0bvuozYIjyQh7FyA5VQuxSDiCDICr8PsWB45f00FitmUu6ULtiq49n951CW2y8jGIrGKpZRVR8oadVd7n2s3s1+rFONINSgkIotxVlBukl/HztignG8jEXGZVScUywjGrY6DwB1o+FaAMGen7eMxnGoVMagll2ijLALjMoe1WNMyHnLiP6grygdTTl3EHEOcNBw/HLJEMj+ZUSPcOPRqEVSGsxt5BrvX0akn8lZGJPrM0Zl/iAitQTBOcDRy3ChL4EUy4iaU18arNBXJ+hU42IZURoGhxrHc3O6K24rQfHhIGLfd/FGxMoLRriYbFRQLKPcgLm+lKFYRkxqViu6iGhOFmDXq3sS3PO7IQcRGaEvGGSDa9dzbAWzfxlx0OSuN3PWEDmgXIL7fjvO5/iiDiJ2RApmulxIbDl0jqGMVVRj9z9VFxI8sN8HBMKgDzgD+PrGzmHVfM1y9yrOJfjffiFRFgZB+Dqyc+0LCR7ab0QOIp0DUwke2V/Z/wIy3kmjhZdvFgAAAABJRU5ErkJggg==","6":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACgElEQVR42tWXsapTQRCG7+PYpAlCCiFFymCTRpBgJxIETROwM4UPkEKwEsS8jJ2vYWNrJXjkC3zhz2TPucF7b8ADw+6eXeb/55/ZOcnNzf/6bDabbrvdHu1qwKvVqgO8Zew9GPButzsCEfGLn79O1uwzur43YCVOsJy/+/77RAXW3378OZK6U45xgBEthuOMOFVhbnpapP+puHQAMCYgQL7Lsxl9ktQGiaQjD+NQpy01eDjP2nO+q4HcWiOLxaKbz+cnB51XqV3nNcw6YG06aqrG43E3mUzaBCSB9cloxJiPzrNOUnYMYMEZmwRms1m3XC4PxpoxHbUKL9e+y73pdHoAddSaBAAk+qcfvhyJYBBDUqWtwEnOOYCj0egwCv74+ZvhFBh5pkJS7kkkayC7o9FiVXZMYmcEBBGQqCWSakistuEEENzI873vzgjoPKPH3n/82j359Pm4l8QYK4BEnr182z169fpsj+ibCtQU7Pf7EyKCQogacW1RCYzzXGPr9fpAaFABgTFBGJNEpsCzOBO0ArtH8amGNdIkILAgzJG/XtFMV6voiFawWoCDCrQizWhNS17PJMAcuTPivIpZmL0paMnsrbA/uJaA0Qpec5/y9zYiqxuABCItRJ71kN2yXrcEAhhLhXr7QF6t2hOoA6zmH9LZYnGcdeCaM96CWzthn/wSqQrgDOcpfd75bMOpxuDXUCCJZDuu83r1qtzWQbbkpgK14SQh8p9fyOwZyp/yCmQBGnnu9/4ySsnTLERroRJoNaJsPK4v/m1YC85CtDnZB2rrTSKD1+7SJ+Wun+v8GGUHvEjquxCpRdj67D7YP6Taomvur/YfUTWuDnzfz1/m7XSU7cQMowAAAABJRU5ErkJggg==","8":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB+0lEQVR42tWXMa7CMBBEuRANDakoKOmocwEOQM8ROHK+JtJ8PU3WJvpApB9pZTtGntmZ9QK73X997vf79Hg8fmMz4NvtNglc8Xw+5/Bae18DJlACSwGtNXr9MWBLTLBqnuRM6i2PM1PPfXju2Z6K9J+Kq8rOXrMAE8xhklRlldT0MzPm4fw81UgyeWZJ5Hq9TpfLZXGwwaoCrBTwe9uR5A6Hw3Q8HmsCJqFoyZjAlVKVCgI2uMaSwPl8nsZxnENrjVnVvevIOvHe6XSaQT06SgICVPYmorlGrV14Glt9gEQFuN/v55EkuhY4c1rh8J6JUF52RwKl7AoTWxAwCFUwEb/3niIrngCcG9xK+N2CgA/P7J2590hMYwL0wDVX9qUCrywgKEm5qAysw7m2BbamqYCBWwSsBglZAYNWwLlnIk0FCMIryStKu5gZwZk5bekqUGXKbLMoRSqlrTzn+qUFlcy8FbwlJuBsh2FYKEBi3UaUAJQ5idGarHgC2f9sRs1bwGqvekL6r/dssTo4C5AEV3XClvwVuVYRpv9VIXZrIInQlpzn1Uu5SYy1ULbizLLKmM3KCqS8vA1UgvvNX0aUvGpCSYKVnWrwJni9+rdhFlwScx/I1rv62q19KHd+V/S+jN4G7hHJIqy64Nf+IWWLTu83+49oNTYH/vTzAwOUNjVuiP3LAAAAAElFTkSuQmCC"};</script>
+<script>
+
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1700);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-toast]');
+    if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));}
+  });
+
+  /* 顶栏：实用工具下拉 与 搜索弹框 */
+  var tw=document.getElementById('toolWrap');
+  if(tw){
+    document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+    document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});
+  }
+  var sw=document.getElementById('searchWrap'),sd=document.getElementById('searchDrop');
+  if(sd){
+    document.getElementById('topSearchBtn').addEventListener('click',function(e){e.stopPropagation();sd.classList.toggle('open');});
+    document.addEventListener('click',function(e){if(!sw.contains(e.target))sd.classList.remove('open');});
+  }
+
+  /* tab 切换 */
+  var tabs=[].slice.call(document.querySelectorAll('.ach-tab[data-tab]'));
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        x.classList.remove('on');
+        document.getElementById('pane'+x.getAttribute('data-tab')).classList.remove('on');
+      });
+      b.classList.add('on');
+      document.getElementById('pane'+b.getAttribute('data-tab')).classList.add('on');
+    });
+  });
+
+  var iconInput=document.getElementById('icon_bg_mcmod'),
+      iconPrev=document.getElementById('iconPrev'),
+      helpBtn=document.getElementById('iconHelp'),
+      fileInput=document.getElementById('iconFile'),
+      upPrev=document.getElementById('upPrev'),
+      rowMc=document.getElementById('rowMcmod'),
+      rowUp=document.getElementById('rowUpload'),
+      titleIn=document.getElementById('text_title'),
+      textIn=document.getElementById('text_text'),
+      cTitle=document.getElementById('HEX_title'),
+      cText=document.getElementById('HEX_text'),
+      hexTitle=document.getElementById('hexTitle'),
+      hexText=document.getElementById('hexText'),
+      startBtn=document.getElementById('start'),
+      outBox=document.getElementById('callback'),
+      canvas=document.getElementById('achCanvas'),
+      ctx=canvas.getContext('2d'),
+      dlBtn=document.getElementById('dlBtn');
+
+  var uploaded=null, drawn=false;
+
+  function iconData(id){
+    var k=String(id).trim();
+    return ACH_ICONS.hasOwnProperty(k)?ACH_ICONS[k]:null;
+  }
+
+  function refreshIcon(){
+    var src=iconData(iconInput.value);
+    if(src){iconPrev.src=src;iconPrev.style.opacity='1';}
+    else{iconPrev.style.opacity='.25';}
+    return src;
+  }
+
+  iconInput.addEventListener('input',refreshIcon);
+  helpBtn.addEventListener('click',function(){
+    toast('这里填写 MC百科资料的 ID（例如 11059 命令方块）。演示页内置了 13 个资料图标，也可改用本地上传。');
+  });
+
+  document.getElementById('iconType_mcmod').addEventListener('change',function(){
+    rowMc.style.display='';rowUp.style.display='none';
+  });
+  document.getElementById('iconType_upload').addEventListener('change',function(){
+    rowMc.style.display='none';rowUp.style.display='';
+  });
+
+  fileInput.addEventListener('change',function(){
+    var f=fileInput.files&&fileInput.files[0];
+    if(!f)return;
+    if(f.size>1400000){toast('这个图标的尺寸太大了，为保证性能，请适当压缩~');fileInput.value='';return;}
+    var fr=new FileReader();
+    fr.onload=function(){
+      var url=fr.result, img=new Image();
+      img.onload=function(){
+        if(img.width>500||img.height>500){toast('图标宽高必须各小于500~');fileInput.value='';return;}
+        uploaded=url;upPrev.src=url;upPrev.style.opacity='1';
+        redraw();
+      };
+      img.src=url;
+    };
+    fr.readAsDataURL(f);
+  });
+
+  function fmtHex(v){return (v||'').toUpperCase();}
+  cTitle.addEventListener('input',function(){hexTitle.textContent=fmtHex(cTitle.value);redraw();});
+  cText.addEventListener('input',function(){hexText.textContent=fmtHex(cText.value);redraw();});
+  document.getElementById('reset_title').addEventListener('click',function(e){
+    e.preventDefault();cTitle.value='#FAFA00';hexTitle.textContent='#FAFA00';redraw();
+  });
+  document.getElementById('reset_text').addEventListener('click',function(e){
+    e.preventDefault();cText.value='#FEFEFE';hexText.textContent='#FEFEFE';redraw();
+  });
+  [].slice.call(document.querySelectorAll('input[name="font_file"]')).forEach(function(r){
+    r.addEventListener('change',redraw);
+  });
+  titleIn.addEventListener('input',redraw);
+  textIn.addEventListener('input',redraw);
+
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function drawImageSafe(img){
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(img,18,16,32,32);
+  }
+
+  function render(iconImg){
+    var W=320,H=64;
+    ctx.clearRect(0,0,W,H);
+    roundRect(0,0,W,H,6);ctx.fillStyle='#000';ctx.fill();
+    roundRect(2,2,W-4,H-4,4.5);ctx.fillStyle='#545454';ctx.fill();
+    roundRect(6,6,W-12,H-12,3.2);ctx.fillStyle='#212121';ctx.fill();
+    if(iconImg)drawImageSafe(iconImg);
+
+    var fontSel=document.querySelector('input[name="font_file"]:checked');
+    var fam=(fontSel&&fontSel.value==='song')?'"SimSun","宋体",serif':'"ACHPixel","Minecraft",monospace';
+
+    ctx.textAlign='left';
+    ctx.textBaseline='alphabetic';
+    ctx.font='16px '+fam;
+    ctx.fillStyle=cTitle.value;
+    ctx.fillText(titleIn.value||'',66,28);
+    ctx.fillStyle=cText.value;
+    ctx.fillText(textIn.value||'',66,50);
+
+    ctx.textAlign='right';
+    ctx.font='12px '+fam;
+    ctx.fillStyle='rgba(255,255,255,.95)';
+    ctx.fillText('mcmod.cn',316,62);
+  }
+
+  function iconImg(cb){
+    var useUpload=document.getElementById('iconType_upload').checked;
+    var src=useUpload?uploaded:iconData(iconInput.value);
+    if(!src){cb(null);return;}
+    var img=new Image();
+    img.onload=function(){cb(img);};
+    img.onerror=function(){cb(null);};
+    img.src=src;
+  }
+
+  function redraw(){
+    if(!drawn)return;
+    iconImg(function(img){
+      render(img);
+      try{dlBtn.href=canvas.toDataURL('image/png');}catch(e){}
+    });
+  }
+
+  function paint(){
+    iconImg(function(img){
+      render(img);
+      drawn=true;
+      outBox.classList.add('on');
+      try{dlBtn.href=canvas.toDataURL('image/png');}catch(e){}
+    });
+  }
+
+  startBtn.addEventListener('click',function(){
+    if(!textIn.value.trim()){toast('请输入成就正文！');return;}
+    if(document.fonts&&document.fonts.load){
+      document.fonts.load('16px ACHPixel').then(paint).catch(paint);
+    }else{paint();}
+    toast('生成中..');
+  });
+
+  /* 首次进入先把字体拉起来，避免生成时抖动 */
+  if(document.fonts&&document.fonts.load){document.fonts.load('16px ACHPixel');}
+})();
+
+</script>
+</body>
+</html>

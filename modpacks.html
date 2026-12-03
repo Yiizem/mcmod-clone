@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>整合包检索 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{--bg:#fff;--panel:#fff;--line:rgba(0,0,0,.10);--green:#7CBD3F;--green2:#3E7B2C;--text:#333;--dim:#9AA0A0;--orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(135deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+.page-head{padding:24px 0 16px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.page-head h1{font-size:22px;color:#2b2b2b;display:flex;align-items:center;gap:8px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:4px}
+.add-btn{background:var(--green);color:#fff;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:bold;cursor:pointer}
+.add-btn:hover{background:var(--green2)}
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:24px}
+.pack-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+.pack-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pack-banner{height:80px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:bold}
+.pack-banner.b1{background:linear-gradient(135deg,#3a7d44,#7CBD3F)}
+.pack-banner.b2{background:linear-gradient(135deg,#6b4e2e,#a07840)}
+.pack-banner.b3{background:linear-gradient(135deg,#4C7FE0,#8AB4F0)}
+.pack-banner.b4{background:linear-gradient(135deg,#8A5AC8,#B89AE0)}
+.pack-banner.b5{background:linear-gradient(135deg,#E8962A,#F0C060)}
+.pack-banner.b6{background:linear-gradient(135deg,#E0603A,#F09070)}
+.pack-body{padding:14px 16px}
+.pack-body .name{font-size:15px;font-weight:bold;color:#333;margin-bottom:4px}
+.pack-body .ver{font-size:12px;color:var(--dim);margin-bottom:8px}
+.pack-body .desc{font-size:12px;color:#666;line-height:1.6;margin-bottom:10px}
+.pack-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pack-tags span{font-size:11px;padding:2px 8px;border-radius:3px;background:#f2f4ef;color:#666}
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.pack-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.pack-grid{grid-template-columns:1fr}}
+
+/* ===== 整合包检索页 ===== */
+.mp-nav{display:flex;align-items:center;gap:8px;height:32px;margin-top:10px;padding:0 5px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;font-size:13px;color:#555}
+.mp-nav .mp-home{display:flex;align-items:center;color:#555}
+.mp-nav .mp-home svg{display:block}
+.mp-nav .line{color:#999}
+.mp-nav a:hover{color:#3E7B2C}
+.mp-filter{padding:12px 0 0}
+.mp-title{font-size:14px;font-weight:bold;color:#212529;line-height:40px}
+.mp-group{margin-bottom:12px}
+.mp-group ul{display:flex;flex-wrap:wrap;gap:10px 10px;padding-bottom:6px}
+.mp-group .mp-subs{display:none}
+.mp-group.auto{display:inline-block;vertical-align:top;margin-right:30px}
+.mp-group.auto ul{display:inline-flex}
+.mp-opt{display:inline-block;font-size:14px;color:#555;border:1px solid #DDD;border-radius:5px;padding:4px 10px;line-height:19px;cursor:pointer;background:#fff;transition:.15s}
+.mp-opt:hover{color:#000;background:#F5F5F5}
+.mp-opt.on{background:#444;border-color:#DDD;color:#FFF}
+.mp-opt.on:hover{background:#444;color:#fff}
+.mp-ver{position:relative;display:inline-block}
+.mp-ver .v{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:19px;padding:4px 10px;border:1px solid #DDD;border-radius:5px;color:#555;cursor:pointer;background:#fff;transition:.15s}
+.mp-ver .v:hover{color:#000;background:#F5F5F5}
+.mp-ver .v.hot{color:#FF3366;border-color:#FF99CC}
+.mp-ver .tri{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor;opacity:.75}
+.mp-ver.on .v{background:#444;color:#FFF;border-color:#DDD}
+.mp-subs{position:absolute;left:0;top:30px;width:auto;min-width:78px;background:#fff;border:1px solid #DDD;border-radius:5px;z-index:5;display:none;padding:2px 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.mp-ver:hover .mp-subs{display:block}
+.mp-subs li{display:block;font-size:13px;color:#555;line-height:20px;padding:0 8px;cursor:pointer;white-space:nowrap}
+.mp-subs li:hover{background:#F5F5F5;color:#000}
+.mp-filter .hr{border:0;border-top:1px solid #EAEAEA;margin:8px 0 6px}
+.mp-ad{margin:14px 0 14px}
+.mp-ad a{display:block}
+.mp-ad img{display:block;width:100%;max-height:70px;object-fit:cover;border-radius:2px}
+.mp-pages{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.mp-pg{gap:0}
+.mp-pg span{display:inline-block;min-width:34px;height:36px;line-height:20px;padding:8px 12px;font-size:14px;text-align:center;color:#555;background:#fff;border:1px solid #DDD;border-left:0;cursor:pointer}
+.mp-pg span:first-child{border-left:1px solid #DDD;border-radius:4px 0 0 4px}
+.mp-pg span:last-child{border-radius:0 4px 4px 0}
+.mp-pg span.on{background:#5A6268;border-color:#545B62;color:#FFF}
+.mp-pg-note{font-size:13px;color:#555}
+.mp-grid{display:grid;grid-template-columns:repeat(6,172px);gap:12px;justify-content:center}
+.mp-card{position:relative;width:172px;border:1px solid #DDD;border-radius:10px;box-shadow:1px 1px 1px #DDD;background:#fff;transition:transform .075s ease-in;overflow:hidden}
+.mp-card:hover{transform:scale(1.03);box-shadow:1px 2px 6px rgba(0,0,0,.12)}
+.mp-cover{height:115px;border-bottom:1px solid #EEE;border-radius:10px 10px 0 0;overflow:hidden}
+.mp-cover img{width:170px;height:115px;display:block}
+.mp-ctitle{height:68px;padding:0 5px 8px}
+.mp-name,.mp-ename{width:160px;line-height:30px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-name{color:#222}
+.mp-ename{color:#888}
+.mp-i{position:absolute;right:5px;top:5px;z-index:2;width:16px;height:16px;line-height:0;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.mp-i svg{display:block}
+.mp-tip{position:absolute;left:0;top:0;width:170px;height:170px;padding:0 6px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:19px;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .12s;z-index:1}
+.mp-card:hover .mp-tip{opacity:1;visibility:visible}
+/* footer */
+.footer .frame{display:block;font-size:12px;color:#8A949A}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:26px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.footer .ft-top{display:flex}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px}
+.ft-col a::before{content:"\203A";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+@media (max-width:1279px){
+  .mp-grid{grid-template-columns:repeat(3,172px)}
+  .ft-top{flex-wrap:wrap;gap:22px}
+  .ft-brand{max-width:100%}
+}
+@media (max-width:900px){
+  .logo{font-size:15px;gap:5px;margin-right:8px;white-space:nowrap}
+  .navs{padding-left:0}
+  .def-nav,.pulldown-nav{width:auto;padding:0 7px;font-size:13px}
+  .top-right{gap:4px}
+}
+@media (max-width:720px){
+  .mp-grid{grid-template-columns:repeat(2,172px)}
+  .mp-title{line-height:34px}
+  .mp-ad img{max-height:none}
+}
+
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.pulldown-nav::after{transform:rotate(135deg)}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+.nav-mp-panel.main{width:930px}
+
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="index.html">主站</a>
+      <div class="nav-mp-panel main">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="index.html"><span class="np-t">最新收录</span><span class="np-s">今日收录模组： 30 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">有新动态</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">审核状态</span><span class="np-s">今日审核量： 170 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">历史编辑</span><span class="np-s">今日编辑量： 254 次</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="index.html">Forge 模组</a><a href="index.html">Fabric 模组</a>
+            <a href="index.html">1.21.1 模组</a><a href="index.html">1.20.1 模组</a>
+            <a href="index.html">1.18.2 模组</a><a href="index.html">1.16.5 模组</a>
+            <a href="index.html">1.12.2 模组</a><a href="index.html">1.7.10 模组</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="index.html">科技模组</a><a href="index.html">魔法模组</a>
+            <a href="index.html">实用模组</a><a href="index.html">冒险模组</a>
+            <a href="index.html">农业模组</a><a href="index.html">装饰模组</a>
+            <a href="index.html">辅助模组</a><a href="index.html">魔改模组</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp" on>
+      <a class="pulldown-nav on" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="#" data-toast="入驻（演示）">[入驻]</a>
+    </div>
+  </div>
+</header>
+<div class="frame">
+  <div class="mp-nav"><a class="mp-home" href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></a><span class="line">›</span><a href="modpacks.html">整合包检索</a></div>
+  <div class="mp-filter">
+    <div class="mp-group category"><div class="mp-title">整合包元素:</div><ul><span class="mp-opt on">全部</span><span class="mp-opt" title="含有科技类模组。">科技</span><span class="mp-opt" title="含有魔法类模组。">魔法</span><span class="mp-opt" title="添加各种添加了新群系、新维度的模组，供玩家探索、冒险。">冒险</span><span class="mp-opt" title="加入了各种建筑辅助向模组，以搭建建筑为主要玩法。">建筑</span><span class="mp-opt" title="含有整合包专属地图。">地图</span><span class="mp-opt" title="含有任务引导。">任务</span><span class="mp-opt" title="游戏难度相对较高，包含了多且难的合成修改。">硬核</span><span class="mp-opt" title="游戏难度相对较低。">休闲</span><span class="mp-opt" title="占据主要玩法的核心模组数量较多。">大型</span><span class="mp-opt" title="占据主要玩法的核心模组数量较少。">轻量</span><span class="mp-opt" title="含有整合包专属初始剧情或完全按剧情走向发展。">剧情</span><span class="mp-opt" title="没有独立主题，模组多且杂，无魔改或仅进行少量平衡性魔改。">水槽</span><span class="mp-opt" title="为空岛、海岛等不生成矿物的地图，矿物不靠挖矿获取。">空岛</span><span class="mp-opt" title="以玩家对战为主要内容。">PvP</span><span class="mp-opt" title="整合包主要参与者来自中国大陆、港澳台。">国创</span></ul></div>
+
+    <div class="mp-group"><div class="mp-title">整合包版本:</div><ul><div class="mp-ver on"><span class="v">全部</span></div><div class="mp-ver"><span class="v hot" title="2026更新">26.x<span class="tri"></span></span><ul class="mp-subs"><li>26.x</li><li>26.1</li><li>26.1.1</li><li>26.1.2</li><li>26.2</li><li>26.3</li><li>26.4</li></ul></div><div class="mp-ver"><span class="v hot" title="棘巧试炼">1.21.x<span class="tri"></span></span><ul class="mp-subs"><li>1.21.x</li><li>1.21.11</li><li>1.21.10</li><li>1.21.9</li><li>1.21.8</li><li>1.21.7</li><li>1.21.6</li><li>1.21.5</li><li>1.21.4</li><li>1.21.3</li><li>1.21.2</li><li>1.21.1</li><li>1.21</li></ul></div><div class="mp-ver"><span class="v hot" title="足迹与故事">1.20.x<span class="tri"></span></span><ul class="mp-subs"><li>1.20.x</li><li>1.20.6</li><li>1.20.5</li><li>1.20.4</li><li>1.20.3</li><li>1.20.2</li><li>1.20.1</li><li>1.20</li></ul></div><div class="mp-ver"><span class="v hot" title="荒野更新">1.19.x<span class="tri"></span></span><ul class="mp-subs"><li>1.19.x</li><li>1.19.4</li><li>1.19.3</li><li>1.19.2</li><li>1.19.1</li><li>1.19</li></ul></div><div class="mp-ver"><span class="v hot" title="洞穴与山崖（第二部分）">1.18.x<span class="tri"></span></span><ul class="mp-subs"><li>1.18.x</li><li>1.18.2</li><li>1.18.1</li><li>1.18</li></ul></div><div class="mp-ver"><span class="v" title="洞穴与山崖（第一部分）">1.17.x<span class="tri"></span></span><ul class="mp-subs"><li>1.17.x</li><li>1.17.1</li><li>1.17</li></ul></div><div class="mp-ver"><span class="v hot" title="下界更新">1.16.x<span class="tri"></span></span><ul class="mp-subs"><li>1.16.x</li><li>1.16.5</li><li>1.16.4</li><li>1.16.3</li><li>1.16.2</li><li>1.16.1</li><li>1.16</li></ul></div><div class="mp-ver"><span class="v" title="嗡嗡蜂群">1.15.x<span class="tri"></span></span><ul class="mp-subs"><li>1.15.x</li><li>1.15.2</li><li>1.15.1</li><li>1.15</li></ul></div><div class="mp-ver"><span class="v" title="村庄与掠夺">1.14.x<span class="tri"></span></span><ul class="mp-subs"><li>1.14.x</li><li>1.14.4</li><li>1.14.3</li><li>1.14.2</li><li>1.14.1</li><li>1.14</li></ul></div><div class="mp-ver"><span class="v" title="水域更新">1.13.x<span class="tri"></span></span><ul class="mp-subs"><li>1.13.x</li><li>1.13.2</li><li>1.13.1</li><li>1.13</li></ul></div><div class="mp-ver"><span class="v hot" title="多彩世界更新">1.12.x<span class="tri"></span></span><ul class="mp-subs"><li>1.12.x</li><li>1.12.2</li><li>1.12.1</li><li>1.12</li></ul></div><div class="mp-ver"><span class="v" title="探险更新">1.11.x<span class="tri"></span></span><ul class="mp-subs"><li>1.11.x</li><li>1.11.2</li><li>1.11.1</li><li>1.11</li></ul></div><div class="mp-ver"><span class="v" title="霜炙更新">1.10.x<span class="tri"></span></span><ul class="mp-subs"><li>1.10.x</li><li>1.10.2</li><li>1.10.1</li><li>1.10</li></ul></div><div class="mp-ver"><span class="v" title="战斗更新">1.9.x<span class="tri"></span></span><ul class="mp-subs"><li>1.9.x</li><li>1.9.4</li><li>1.9</li></ul></div><div class="mp-ver"><span class="v" title="缤纷更新">1.8.x<span class="tri"></span></span><ul class="mp-subs"><li>1.8.x</li><li>1.8.9</li><li>1.8.8</li><li>1.8</li></ul></div><div class="mp-ver"><span class="v hot" title="改变世界的更新">1.7.x<span class="tri"></span></span><ul class="mp-subs"><li>1.7.x</li><li>1.7.10</li><li>1.7.9</li><li>1.7.8</li><li>1.7.5</li><li>1.7.4</li><li>1.7.2</li></ul></div><div class="mp-ver"><span class="v" title="马匹更新">1.6.x<span class="tri"></span></span><ul class="mp-subs"><li>1.6.x</li><li>1.6.4</li><li>1.6.2</li><li>1.6.1</li></ul></div><div class="mp-ver"><span class="v" title="红石更新">1.5.x<span class="tri"></span></span><ul class="mp-subs"><li>1.5.x</li><li>1.5.2</li><li>1.5.1</li></ul></div><div class="mp-ver"><span class="v" title="骇人更新">1.4.x<span class="tri"></span></span><ul class="mp-subs"><li>1.4.x</li><li>1.4.7</li><li>1.4.6</li><li>1.4.5</li><li>1.4.4</li><li>1.4.3</li><li>1.4.2</li></ul></div><div class="mp-ver"><span class="v">1.3.x<span class="tri"></span></span><ul class="mp-subs"><li>1.3.2</li></ul></div><div class="mp-ver"><span class="v">1.2.x<span class="tri"></span></span><ul class="mp-subs"><li>1.2.5</li></ul></div><div class="mp-ver"><span class="v">远古版本<span class="tri"></span></span></div></ul></div>
+
+    <div class="mp-row">
+      <div class="mp-group auto"><div class="mp-title">整合包类型:</div><ul><span class="mp-opt on">全部</span><span class="mp-opt">原生整合</span><span class="mp-opt">魔改整合</span></ul></div>
+
+      <div class="mp-group auto"><div class="mp-title">运作方式:</div><ul><span class="mp-opt on">全部</span><span class="mp-opt">Forge</span><span class="mp-opt">Fabric</span><span class="mp-opt">Quilt</span><span class="mp-opt">数据包</span><span class="mp-opt">LiteLoader</span><span class="mp-opt">Rift</span><span class="mp-opt">NeoForge</span><span class="mp-opt">行为包</span></ul></div>
+
+    </div>
+    <div class="mp-group"><div class="mp-title">打包方式:</div><ul><span class="mp-opt on">全部</span><span class="mp-opt">CurseForge托管</span><span class="mp-opt">FTB整合包</span><span class="mp-opt">其他启动器打包</span><span class="mp-opt">手动精简打包</span><span class="mp-opt">ATLauncher打包</span><span class="mp-opt">Modrinth托管</span><span class="mp-opt">其他方式</span></ul></div>
+
+    <hr class="hr">
+    <div class="mp-group"><div class="mp-title">排序方式:</div><ul><span class="mp-opt on">默认排序</span><span class="mp-opt">按收录时间</span><span class="mp-opt">按最后编辑时间</span></ul></div>
+
+  </div>
+  <div class="mp-ad"><a href="https://link.mcmod.cn/target/service-ad-vat-modpack" target="_blank" rel="nofollow"><img src="assets/modpack/ad.png" alt="广告"></a></div>
+  <div class="mp-pages"><div class="mp-pg"><span class="mp-pg-btn on">1</span><span class="mp-pg-btn">2</span><span class="mp-pg-btn">3</span><span class="mp-pg-btn">4</span><span class="mp-pg-btn">5</span><span class="mp-pg-btn">后页</span><span class="mp-pg-btn">尾页</span></div><span class="mp-pg-note">当前 1 / 48 页，共计 1520 条。</span></div>
+
+  <div class="mp-grid">
+    <a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">重铸宝可梦整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1491.jpg" alt="[PJA] 宝可梦：轻快之旅 Pokémon: Journey of Agility"></div><div class="mp-ctitle"><p class="mp-name">[PJA] 宝可梦：轻快之旅</p><p class="mp-ename">Pokémon: Journey of Agility</p></div></a>
+<a class="mp-card" href="detail.html"><div class="mp-cover"><img src="assets/modpack/covers/1548.jpg" alt="[TCG] TCG卡牌店模拟器 TCG shop Sim"></div><div class="mp-ctitle"><p class="mp-name">[TCG] TCG卡牌店模拟器</p><p class="mp-ename">TCG shop Sim</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一款拔刀剑为核心的整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1026.jpg" alt="破劫之刃 Break Disaster"></div><div class="mp-ctitle"><p class="mp-name">破劫之刃</p><p class="mp-ename">Break Disaster</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">模组数量:400+ 整体难度适中，目前还是非正式版</div><div class="mp-cover"><img src="assets/modpack/covers/1473.jpg" alt="剑痕纪元"></div><div class="mp-ctitle"><p class="mp-name">剑痕纪元</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">以明日方舟同人二创模组为主的整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1263.jpg" alt="[AGT] 大群方舟 Arknights: The Great Tide"></div><div class="mp-ctitle"><p class="mp-name">[AGT] 大群方舟</p><p class="mp-ename">Arknights: The Great Tide</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">通过设计产线，在超平坦上建造自己的【平原化工厂】。</div><div class="mp-cover"><img src="assets/modpack/covers/1483.jpg" alt="[F2] 平原化工厂 Flat Factory"></div><div class="mp-ctitle"><p class="mp-name">[F2] 平原化工厂</p><p class="mp-ename">Flat Factory</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">致力于改善原版游戏体验的基础整合</div><div class="mp-cover"><img src="assets/modpack/covers/467.jpg" alt="[X+] XPlus 2.0 基础整合 XPlus 2.0 Modpack"></div><div class="mp-ctitle"><p class="mp-name">[X+] XPlus 2.0 基础整合</p><p class="mp-ename">XPlus 2.0 Modpack</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">异世相遇，尽享魔法</div><div class="mp-cover"><img src="assets/modpack/covers/1145.jpg" alt="[ELA] 元素觉醒 Elemental Awakening"></div><div class="mp-ctitle"><p class="mp-name">[ELA] 元素觉醒</p><p class="mp-ename">Elemental Awakening</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">美观又舒适的个性化整合包</div><div class="mp-cover"><img src="assets/modpack/covers/606.jpg" alt="[ARC] Arcomua 原版整合 Arcomua Modpack"></div><div class="mp-ctitle"><p class="mp-name">[ARC] Arcomua 原版整合</p><p class="mp-ename">Arcomua Modpack</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">新时代拔刀剑整合包，深度魔改，倾心制作。</div><div class="mp-cover"><img src="assets/modpack/covers/976.jpg" alt="[SST] 刀剑异闻录 Sword Strange Tales"></div><div class="mp-ctitle"><p class="mp-name">[SST] 刀剑异闻录</p><p class="mp-ename">Sword Strange Tales</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">这是一个高度休闲的养老整合包，体验极致舒适生活。</div><div class="mp-cover"><img src="assets/modpack/covers/837.jpg" alt="[AFoP] 宁然一隅 A Fragment of Peace"></div><div class="mp-ctitle"><p class="mp-name">[AFoP] 宁然一隅</p><p class="mp-ename">A Fragment of Peace</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">玩法平衡、深度性能优化、丰富内容的拓展，保障全程流畅稳定； 在广阔的世界中，构建真实沉浸的末世生存，自由开放..</div><div class="mp-cover"><img src="assets/modpack/covers/1352.jpg" alt="[TLWS] 末世生辉 The Last World Shines"></div><div class="mp-ctitle"><p class="mp-name">[TLWS] 末世生辉</p><p class="mp-ename">The Last World Shines</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">踏上神道，晋升证道，救赎世界。</div><div class="mp-cover"><img src="assets/modpack/covers/1537.jpg" alt="[GR] 神道传说"></div><div class="mp-ctitle"><p class="mp-name">[GR] 神道传说</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">简洁而又极致的一款优化整合包！几乎支持所有版本和加载器。</div><div class="mp-cover"><img src="assets/modpack/covers/1159.jpg" alt="[RO] 快速优化 Rapid Optimization"></div><div class="mp-ctitle"><p class="mp-name">[RO] 快速优化</p><p class="mp-ename">Rapid Optimization</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一款优秀的现代僵尸启示录，适合寻求惊险刺激、新探索、具有挑战性的游戏玩法、砍杀/刺伤和射击僵尸的玩家。</div><div class="mp-cover"><img src="assets/modpack/covers/715.jpg" alt="[DC] 亡者世界 DeceasedCraft - Urban Zombie Apocalypse"></div><div class="mp-ctitle"><p class="mp-name">[DC] 亡者世界</p><p class="mp-ename">DeceasedCraft - Urban Zombie Apocalypse</p></div></a>
+<a class="mp-card" href="detail.html"><div class="mp-cover"><img src="assets/modpack/covers/1241.jpg" alt="[GRAE] 诡厄：使徒"></div><div class="mp-ctitle"><p class="mp-name">[GRAE] 诡厄：使徒</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">低配机的冒险福音，强优化！</div><div class="mp-cover"><img src="assets/modpack/covers/883.jpg" alt="[TC] 剑拔弩张之时"></div><div class="mp-ctitle"><p class="mp-name">[TC] 剑拔弩张之时</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">群峦&amp;机械动力&amp;格雷科技完美的结合，非常高难度的硬核科技整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1328.jpg" alt="[TFGM] 群峦格雷：现代版 TerraFirmaGreg-Modern"></div><div class="mp-ctitle"><p class="mp-name">[TFGM] 群峦格雷：现代版</p><p class="mp-ename">TerraFirmaGreg-Modern</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">以格雷科技现代版为核心、经过大量流程魔改和深度性能优化的高版本格雷整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1124.jpg" alt="[GTO] 格雷科技：新征程 GregTech Odyssey"></div><div class="mp-ctitle"><p class="mp-name">[GTO] 格雷科技：新征程</p><p class="mp-ename">GregTech Odyssey</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">尽量简单的格雷空岛</div><div class="mp-cover"><img src="assets/modpack/covers/1500.jpg" alt="[GTSK] 格雷笙息空岛"></div><div class="mp-ctitle"><p class="mp-name">[GTSK] 格雷笙息空岛</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">这是一个希望能全程使用法术战斗通关的冒险包</div><div class="mp-cover"><img src="assets/modpack/covers/1470.jpg" alt="[CMA] 秘法漫纪 Chronicles of Mystic Arcana"></div><div class="mp-ctitle"><p class="mp-name">[CMA] 秘法漫纪</p><p class="mp-ename">Chronicles of Mystic Arcana</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">关于我转生成为史莱姆这档事</div><div class="mp-cover"><img src="assets/modpack/covers/1376.jpg" alt="新生异土 Tensura Neo Otherworld"></div><div class="mp-ctitle"><p class="mp-name">新生异土</p><p class="mp-ename">Tensura Neo Otherworld</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">综合向1.20.1Forge整合包，有深度魔改和详细的任务指引</div><div class="mp-cover"><img src="assets/modpack/covers/826.jpg" alt="[PoT] 真理之路 Path of Truth"></div><div class="mp-ctitle"><p class="mp-name">[PoT] 真理之路</p><p class="mp-ename">Path of Truth</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">TACZ与尸潮的碰撞</div><div class="mp-cover"><img src="assets/modpack/covers/969.jpg" alt="[MRYH] 末日余晖：独自一人"></div><div class="mp-ctitle"><p class="mp-name">[MRYH] 末日余晖：独自一人</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一款以BOSS挑战为主，整体难度较低、比较轻松的冒险向整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1431.jpg" alt="[AWBW] 涟漪之篇 As Written By Whom"></div><div class="mp-ctitle"><p class="mp-name">[AWBW] 涟漪之篇</p><p class="mp-ename">As Written By Whom</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一个低配的养老整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1171.jpg" alt="[SiN] 畅游自然"></div><div class="mp-ctitle"><p class="mp-name">[SiN] 畅游自然</p><p class="mp-ename"></p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一个结合方块宝可梦1.6，奥瑞科技与永恒星光，强化了探索，视觉效果与科技元素的1.21.1新版宝可梦整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1039.jpg" alt="[COS] 方块宝可梦:奥瑞星光 Cobblemon Ori Starlight"></div><div class="mp-ctitle"><p class="mp-name">[COS] 方块宝可梦:奥瑞星光</p><p class="mp-ename">Cobblemon Ori Starlight</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">在各个世界旅行，找回破损的记忆与力量。</div><div class="mp-cover"><img src="assets/modpack/covers/1152.jpg" alt="[JOTW] 世界之旅 Journey of the world"></div><div class="mp-ctitle"><p class="mp-name">[JOTW] 世界之旅</p><p class="mp-ename">Journey of the world</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">神化为主的硬核冒险整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1260.jpg" alt="[TGA] 登神者：天阶咏叹 The God Ascender"></div><div class="mp-ctitle"><p class="mp-name">[TGA] 登神者：天阶咏叹</p><p class="mp-ename">The God Ascender</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">经典末日整合包死亡突围的完全重制版</div><div class="mp-cover"><img src="assets/modpack/covers/910.jpg" alt="[DTR] 死亡突围 · 重临死境 DeadoutRe"></div><div class="mp-ctitle"><p class="mp-name">[DTR] 死亡突围 · 重临死境</p><p class="mp-ename">DeadoutRe</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">《侏罗纪重生之旅》旨在Minecraft中重现史前荣光,这个整合包将竭尽所能给大家提供最好的游玩体验！！！</div><div class="mp-cover"><img src="assets/modpack/covers/1540.jpg" alt="侏罗纪重生之旅 Jurassic Reborn"></div><div class="mp-ctitle"><p class="mp-name">侏罗纪重生之旅</p><p class="mp-ename">Jurassic Reborn</p></div></a>
+<a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">在此，魔法不再演绎装饰般的“娱乐道具”，而会成为你艰难旅途中最大的助力。 无限的机遇与危机并存，各类建筑与地牢..</div><div class="mp-cover"><img src="assets/modpack/covers/1511.jpg" alt="[TD] 幻梦境 The Dreamlands"></div><div class="mp-ctitle"><p class="mp-name">[TD] 幻梦境</p><p class="mp-ename">The Dreamlands</p></div></a>
+  </div>
+  <div class="mp-pages"><div class="mp-pg"><span class="mp-pg-btn on">1</span><span class="mp-pg-btn">2</span><span class="mp-pg-btn">3</span><span class="mp-pg-btn">4</span><span class="mp-pg-btn">5</span><span class="mp-pg-btn">后页</span><span class="mp-pg-btn">尾页</span></div><span class="mp-pg-note">当前 1 / 48 页，共计 1520 条。</span></div>
+
+</div>
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/modpack/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 整合包检索 页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1600);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-toast]');
+    if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));return;}
+    var o=e.target.closest('.mp-opt');
+    if(o){
+      var ul=o.parentNode, all=ul.querySelectorAll('.mp-opt');
+      for(var i=0;i<all.length;i++)all[i].classList.remove('on');
+      o.classList.add('on');
+      toast('演示页面：已选择「'+o.textContent.trim()+'」，筛选未接入真实数据');
+      return;
+    }
+    var v=e.target.closest('.mp-ver .v');
+    if(v&&!v.parentNode.querySelector('.mp-subs')){toast('演示页面：版本 '+v.textContent.trim());return;}
+    var sub=e.target.closest('.mp-subs li');
+    if(sub){toast('演示页面：已选择版本 '+sub.textContent.trim());return;}
+    var pg=e.target.closest('.mp-pg-btn');
+    if(pg){toast('演示页面：翻到「'+pg.textContent.trim()+'」');return;}
+  });
+  var tw=document.getElementById('toolWrap');
+  if(tw){document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+    document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});}
+  var btn=document.getElementById('topSearchBtn'),wrap=document.getElementById('searchWrap'),drop=document.getElementById('searchDrop');
+  if(btn&&drop){
+    btn.addEventListener('click',function(e){e.stopPropagation();drop.classList.toggle('open');});
+    document.addEventListener('click',function(e){if(wrap&&!wrap.contains(e.target))drop.classList.remove('open');});
+  }
+})();
+</script>
+<script>
+/* mock 数据接口：assets/data/modpacks.json */
+
+function msyjEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+async function msyjLoad(url){var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+(function(){ if(location.protocol==='file:'){return;} 
+msyjLoad('assets/data/modpacks.json').then(function(list){
+  var g=document.querySelector('.mp-grid');if(!g)return;
+  g.innerHTML=list.map(function(m){
+    var head='';
+    if(m.tip){head='<span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">'+msyjEsc(m.tip)+'</div>';}
+    return '<a class="mp-card" href="detail.html">'+head+'<div class="mp-cover"><img src="'+msyjEsc(m.cover)+'" alt="'+msyjEsc(m.alt)+'"></div><div class="mp-ctitle"><p class="mp-name">'+msyjEsc(m.name)+'</p><p class="mp-ename">'+msyjEsc(m.ename)+'</p></div></a>';
+  }).join('');
+}).catch(function(){});
+ })();
+
+</script>
+</body>
+</html>
