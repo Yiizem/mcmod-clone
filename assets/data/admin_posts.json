@@ -1,0 +1,65 @@
+[
+  {
+    "title": "机械动力使用心得与自动化流水线分享",
+    "type": "帖子",
+    "author": "AlexAlpha",
+    "date": "2026-11-23",
+    "status": "ok",
+    "statusText": "已通过",
+    "actions": [
+      "通过",
+      "驳回"
+    ]
+  },
+  {
+    "title": "[IF] 工业先锋 附属兼容性补充",
+    "type": "模组",
+    "author": "QQ酱375979",
+    "date": "2026-11-22",
+    "status": "wait",
+    "statusText": "待审核",
+    "actions": []
+  },
+  {
+    "title": "森罗物语：厨房汤锅配方表",
+    "type": "教程",
+    "author": "QQ酱375979",
+    "date": "2026-11-22",
+    "status": "ok",
+    "statusText": "已通过",
+    "actions": [
+      "通过",
+      "驳回"
+    ]
+  },
+  {
+    "title": "神秘时代研究笔记连线勘误",
+    "type": "教程",
+    "author": "fightbt",
+    "date": "2026-11-21",
+    "status": "ok",
+    "statusText": "已通过",
+    "actions": []
+  },
+  {
+    "title": "求荐：1.21.1 科技向轻量整合包",
+    "type": "帖子",
+    "author": "pclurisee",
+    "date": "2026-11-20",
+    "status": "no",
+    "statusText": "已驳回",
+    "actions": []
+  },
+  {
+    "title": "G键合成表 快捷键说明更新",
+    "type": "模组",
+    "author": "Hardy20151226",
+    "date": "2026-11-19",
+    "status": "ok",
+    "statusText": "已通过",
+    "actions": [
+      "通过",
+      "删除"
+    ]
+  }
+]

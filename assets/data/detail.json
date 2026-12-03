@@ -1,0 +1,33 @@
+{
+  "recommend": [
+    {
+      "cover": "assets/modpack/covers/1039.jpg",
+      "name": "[IF] 工业先锋",
+      "rate": "终极好评 94.12%"
+    },
+    {
+      "cover": "assets/modpack/covers/1124.jpg",
+      "name": "G键合成表",
+      "rate": "极限好评 86.33%"
+    },
+    {
+      "cover": "assets/modpack/covers/1145.jpg",
+      "name": "吸血鬼/血族传说",
+      "rate": "绝对好评 95.14%"
+    }
+  ],
+  "comments": [
+    {
+      "avatar": "assets/review/rv1.png",
+      "author": "AlexAlpha",
+      "time": "1 天前",
+      "text": "管线接线教程很实用，建议补一段转速配比的说明。"
+    },
+    {
+      "avatar": "assets/review/rv2.png",
+      "author": "QQ酱375979",
+      "time": "2 天前",
+      "text": "和 AE2 联动做自动合成很舒服，就是前期齿轮材料有点肝。"
+    }
+  ]
+}
