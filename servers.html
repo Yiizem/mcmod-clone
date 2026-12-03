@@ -334,8 +334,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
         </button>
         <div class="search-dropdown" id="searchDrop">
-          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
-          <button type="button" data-toast="搜索（演示）">搜索</button>
+          <input type="text" id="navKey" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" id="navKeyBtn">搜索</button>
         </div>
       </div>
       <a class="login" href="login.html">[入驻]</a>
@@ -436,3 +436,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   hero.addEventListener('mouseleave',function(){hero.style.setProperty('--bx','0px');});
 })();
 </script>
+
+<script>
+/* 导航搜索接入模组检索页 */
+(function(){
+  var nb=document.getElementById('navKeyBtn'), ni=document.getElementById('navKey');
+  if(!nb&&!ni) return;
+  function go(){ var v=ni?ni.value.trim():''; location.href='modlist.html'+(v?'?key='+encodeURIComponent(v):''); }
+  if(nb) nb.addEventListener('click', go);
+  if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+})();
+</script>
+</body>
+</html>

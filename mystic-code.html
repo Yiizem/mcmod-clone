@@ -389,8 +389,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
         </button>
         <div class="search-dropdown" id="searchDrop">
-          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
-          <button type="button" data-toast="搜索（演示）">搜索</button>
+          <input type="text" id="navKey" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" id="navKeyBtn">搜索</button>
         </div>
       </div>
       <a class="login" href="login.html">[入驻]</a>
@@ -707,6 +707,25 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));});});
 })();
 
+</script>
+
+<script>
+/* 导航搜索：下拉开关 + 接入模组检索页 */
+(function(){
+  var sw=document.getElementById('searchWrap'), btn=document.getElementById('topSearchBtn'),
+      sd=document.getElementById('searchDrop'), ni=document.getElementById('navKey'), nb=document.getElementById('navKeyBtn');
+  function go(){ var v=ni?ni.value.trim():''; location.href='modlist.html'+(v?'?key='+encodeURIComponent(v):''); }
+  if(btn&&sd){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      sd.classList.toggle('open');
+      if(sd.classList.contains('open')&&ni){ setTimeout(function(){ ni.focus(); },0); }
+    });
+  }
+  document.addEventListener('click', function(e){ if(sw&&sd&&!sw.contains(e.target)) sd.classList.remove('open'); });
+  if(nb) nb.addEventListener('click', go);
+  if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+})();
 </script>
 </body>
 </html>
