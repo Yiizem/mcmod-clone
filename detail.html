@@ -6,7 +6,7 @@
 <!-- 学号：24001010430 姓名：孟思颐佳 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>模组详情 - MC百科</title>
+<title>机械动力 (Create) - MC百科|最大的Minecraft中文MOD百科</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/iconfont/iconfont.css">
 <style>
@@ -285,6 +285,159 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .footer .brand-logo img{margin-bottom:18px}
   .footer .foot-links{flex-wrap:wrap;gap:40px}
 }
+
+/* ===== 模组详情页（对齐 mcmod 原站） ===== */
+.dt{width:1235px;margin:0 auto 26px;background:#fff;box-shadow:0 0 0 1px #eceff1;border-radius:3px}
+.dt-bc{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#666}
+.dt-bc a{color:#666}
+.dt-bc a:hover{color:var(--green)}
+.dt-bc .home{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#888}
+.dt-bc .sep{color:#c8c8c8}
+.dt-bc .cur{color:#333}
+.dt-grid{display:flex;gap:14px;padding:12px 12px 20px}
+.dt-left{width:240px;flex:none}
+.dt-main{flex:1;min-width:0}
+/* 左栏 */
+.dt-cover{width:240px;height:150px;border:1px solid #e3e3e3;border-radius:4px;overflow:hidden;background:#f7f7f7}
+.dt-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.dt-vote{display:flex;height:24px;margin:6px 0 8px;font-size:12px;line-height:24px;color:#fff;overflow:hidden;border-radius:2px}
+.dt-vote .r{background:#f0a03c;text-align:center;white-space:nowrap}
+.dt-vote .b{background:#3a3f47;text-align:center;white-space:nowrap}
+.dt-vote span{padding:0 8px}
+.dt-block{margin-bottom:12px;border:1px solid #e6e6e6;border-radius:3px;overflow:hidden}
+.dt-bt{height:36px;line-height:36px;padding:0 10px;background:#f4f4f4;font-size:14px;color:#333;display:flex;justify-content:space-between;align-items:center}
+.dt-bt em{font-style:normal;font-size:12px;color:#888}
+.dt-radar{width:240px;height:212px;display:block}
+.dt-bars{padding:2px 8px 8px}
+.dt-bar{margin:7px 0}
+.dt-bar .track{position:relative;height:12px;background:#f1f1f1;border-radius:2px;overflow:hidden}
+.dt-bar .fill{height:12px;background:#5cb85c}
+.dt-bar .neg{position:absolute;right:0;top:0;height:12px;background:#d9534f}
+.dt-bar p{margin:4px 0 0;font-size:12px;color:#555;line-height:1.5}
+.dt-bar b{font-weight:400;color:#333}
+.dt-cta{padding:0 8px 10px}
+.dt-cta button{width:100%;height:34px;border:0;border-radius:3px;background:#3a3f47;color:#fff;font-size:13px;cursor:pointer}
+.dt-cta button:hover{background:#22262c}
+.dt-members{padding:8px 6px;display:flex;flex-wrap:wrap;gap:4px}
+.dt-members a{width:52px;text-align:center;font-size:11px;color:#666;text-decoration:none}
+.dt-members img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 3px;background:#eee}
+.dt-members a span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 右栏头部 */
+.dt-head{display:flex;gap:12px;padding:2px 0 12px;border-bottom:1px solid #f0f0f0}
+.dt-head-l{flex:1;min-width:0}
+.dt-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.dt-badge{height:20px;line-height:20px;padding:0 6px;border-radius:2px;font-size:12px;color:#fff;background:#6c757d}
+.dt-badge.on{background:#8bc34a}
+.dt-badge.red{background:#e74c3c}
+.dt-badge.blue{background:#2d8cf0}
+.dt-badge.purple{background:#9c27b0}
+.dt-badge.brown{background:#8d6e63}
+.dt-badge.teal{background:#26a69a}
+.dt-badge.amber{background:#f0a03c}
+.dt-badge.gray{background:#9aa5b1}
+.dt-title{margin:0 0 8px;font-size:28px;line-height:1.2;color:#222;display:flex;align-items:baseline;gap:10px}
+.dt-title span{font-size:20px;color:#555;font-weight:400}
+.dt-row{display:flex;gap:26px;font-size:13px;color:#666;margin:5px 0;flex-wrap:wrap}
+.dt-row .k{color:#888}
+.dt-tags{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;font-size:13px;color:#555}
+.dt-tags span{position:relative;padding-left:12px}
+.dt-tags span::before{content:"";position:absolute;left:0;top:5px;width:6px;height:6px;border-radius:50%;background:#999}
+.dt-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.dt-links a{position:relative;width:30px;height:30px;border-radius:50%;background:#4a4f57;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dt-links a:hover{background:var(--green)}
+.dt-links a i{font-style:normal;font-weight:700}
+.dt-links a em{position:absolute;top:-9px;right:-6px;font-size:10px;font-style:normal;color:#888;background:#fff;border-radius:6px;padding:0 3px}
+.dt-vers{margin:8px 0;font-size:13px;color:#666}
+.dt-vers .g{margin:5px 0}
+.dt-vers .ld{color:#333;font-weight:700}
+.dt-vers .v{display:inline-block;margin:0 6px 2px 0;color:#1e70c4;text-decoration:none}
+.dt-vers .more{color:#888}
+.dt-devs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dt-devs a{display:flex;align-items:center;gap:5px;border:1px solid #e8e8e8;border-radius:3px;padding:3px 6px;font-size:12px;color:#555;background:#fafafa;text-decoration:none}
+.dt-devs img{width:22px;height:22px;border-radius:3px;object-fit:cover;background:#eee}
+.dt-devs i{font-style:normal;color:#999;font-size:11px}
+.dt-packs{font-size:13px;color:#666;margin:6px 0 2px}
+.dt-packs a{color:#1e70c4}
+/* 评分卡 */
+.dt-score{width:210px;flex:none;text-align:center;padding-left:12px;border-left:1px solid #f0f0f0}
+.dt-score b{display:block;font-size:34px;line-height:1;color:#333;font-weight:700}
+.dt-score .lv{font-size:13px;color:#666;margin-top:4px}
+.dt-stars{display:flex;justify-content:center;gap:2px;margin-top:6px;color:#f0a03c}
+.dt-stars i{font-style:normal;font-size:15px}
+.dt-idx{font-size:12px;color:#888;line-height:1.7;margin-top:8px}
+.dt-stat{border-top:1px solid #f5f5f5;margin-top:8px;padding-top:8px;font-size:12px;color:#888}
+.dt-stat b{display:block;font-size:15px;color:#333;font-weight:400;margin-bottom:2px}
+.dt-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:12px}
+.dt-acts a{border:1px solid #e6e6e6;border-radius:3px;padding:6px 0;color:#555;background:#fafafa}
+.dt-acts a:hover{border-color:#cfd8dc;color:#333}
+.dt-dl{margin-top:10px;width:100%;height:34px;border:0;border-radius:3px;background:#e9edf2;color:#333;font-size:13px;cursor:pointer}
+.dt-dl:hover{background:#dde3ea}
+/* 正文区块 */
+.dt-sec{padding:16px 0 4px}
+.dt-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:18px;color:#222;font-weight:400;padding-bottom:8px;border-bottom:1px dashed #e8e8e8}
+.dt-sec h2::before{content:"";width:16px;height:16px;background:#f0b429;border-radius:2px}
+.dt-sec h2 em{font-style:normal;font-size:13px;color:#888}
+.dt-sec h2 .more{margin-left:auto;font-size:13px;color:#888;font-weight:400}
+.dt-intro p{font-size:14px;line-height:1.9;color:#333;margin:0 0 10px}
+.dt-intro h3{font-size:15px;color:#222;margin:16px 0 8px;font-weight:700}
+.dt-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}
+.dt-tbl th{background:#f6f7f8;border:1px solid #e9ecef;color:#333;font-weight:400;padding:7px 6px;text-align:center}
+.dt-tbl td{border:1px solid #e9ecef;padding:6px;text-align:center;color:#333}
+.dt-tbl td.ok{color:#28a745}
+.dt-tbl td.no{color:#e04b4b}
+.dt-tbl td.soon{color:#e04b4b}
+.dt-tbl td.k{background:#fafafa;color:#555}
+.dt-tbl-cap{text-align:center;font-size:14px;color:#333;margin:12px 0 8px}
+/* 物品列表 */
+.dt-items{font-size:12px}
+.dt-g{margin-bottom:10px}
+.dt-g>.cat{display:inline-block;background:#f0e0b8;color:#5a4a2a;padding:3px 8px;border-radius:2px;font-size:12px;margin-bottom:6px}
+.dt-sub{padding:4px 0 8px;border-bottom:1px dotted #eee}
+.dt-sub b{display:inline-block;min-width:78px;font-weight:400;color:#8a6d3b;background:#fdf6e3;border:1px solid #f3e6c9;border-radius:2px;padding:2px 6px;margin-right:8px;vertical-align:top}
+.dt-sub .list{display:inline-flex;flex-wrap:wrap;gap:2px 12px;width:calc(100% - 96px);vertical-align:top}
+.dt-it{display:inline-flex;align-items:center;gap:4px;color:#555;text-decoration:none;line-height:22px;max-width:150px}
+.dt-it img{width:18px;height:18px;object-fit:contain;background:#f3f3f3}
+.dt-it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt-it:hover{color:#1e70c4}
+/* 合成表 */
+.dt-recs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dt-rec{border:1px solid #e9ecef;border-radius:3px;padding:10px 12px;display:flex;gap:12px;align-items:center;background:#fcfcfc}
+.dt-rec .mat{width:150px;font-size:12px;color:#666;line-height:1.7}
+.dt-rec .mat .nm{color:#333;margin-bottom:2px}
+.dt-rec .mat .arrow{color:#999;margin:4px 0}
+.dt-rec .mat .out{color:#1b7d3f}
+.dt-rec .grid{display:grid;grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:2px;background:#8b8b8b;padding:3px;border:2px solid #6b6b6b;border-radius:3px}
+.dt-rec .grid div{background:#c6c6c6;display:flex;align-items:center;justify-content:center;position:relative}
+.dt-rec .grid div.f{background:#dcdcdc}
+.dt-rec .grid img{width:30px;height:30px;object-fit:contain}
+.dt-rec .to{color:#e0a800;font-size:20px;padding:0 4px}
+.dt-rec .res{position:relative;width:38px;height:38px;background:#c6c6c6;border:2px solid #6b6b6b;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.dt-rec .res img{width:30px;height:30px;object-fit:contain}
+.dt-rec .res em{position:absolute;right:2px;bottom:1px;font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:0 2px;border-radius:2px}
+.dt-rec .st{font-size:11px;color:#999;margin-top:4px}
+/* 更新日志 */
+.dt-log{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid #f2f2f2;font-size:13px}
+.dt-log .v{min-width:74px;color:#333;font-weight:700}
+.dt-log .mc{min-width:150px;color:#1e70c4}
+.dt-log .d{color:#999;min-width:90px}
+.dt-log .go{margin-left:auto;color:#bbb}
+/* 评论 / 推荐 */
+.dt-cm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f2f2f2}
+.dt-cm img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#eee}
+.dt-cm .n{font-size:13px;color:#333;margin-bottom:3px}
+.dt-cm .t{font-size:13px;color:#555;line-height:1.7}
+.dt-pager{display:flex;align-items:center;gap:6px;padding:14px 0 2px;font-size:13px;color:#888;flex-wrap:wrap}
+.dt-pager i{font-style:normal;margin-right:8px}
+.dt-pager b{display:inline-block;min-width:26px;height:26px;line-height:24px;text-align:center;border:1px solid #dcdcdc;border-radius:2px;color:#2b2b2b;font-weight:400;background:#fff;cursor:pointer}
+.dt-pager b.cur{background:#2d8cf0;border-color:#2d8cf0;color:#fff;cursor:default}
+.dt-pager s{color:#bbb;text-decoration:none}
+.dt-rel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.dt-rel a{text-decoration:none;color:#333;font-size:12px}
+.dt-rel img{width:100%;height:104px;object-fit:cover;border-radius:3px;border:1px solid #eee;display:block}
+.dt-rel .n{margin-top:5px;line-height:1.4;height:34px;overflow:hidden}
+.dt-rel .r{color:#888;font-size:11px}
+@media(max-width:1280px){.dt{width:100%}.dt-grid{flex-direction:column}.dt-left{width:100%;display:flex;flex-wrap:wrap;gap:12px}.dt-block{width:100%}.dt-score{width:100%;border-left:0;border-top:1px solid #f0f0f0;padding-top:10px}}
+
 </style>
 <body>
 <header class="top-nav meng-nav">
@@ -362,80 +515,65 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   </div>
 </header>
 
-<div class="meng-detail frame">
-  <div class="tools-bc">
-    <a class="tools-bc-home" href="index.html" aria-label="回到首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.8 12.3h3.1V21h5.3v-5.6h3.6V21h5.3v-8.7h3.1z"/></svg></a>
-    <span class="tools-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-    <a class="tools-bc-item" href="modpacks.html">整合包检索</a>
-    <span class="tools-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-    <span class="tools-bc-item cur">机械动力</span>
+
+<div class="dt frame">
+  <div class="dt-bc">
+    <a class="home" href="index.html" aria-label="首页"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg></a>
+    <span class="sep">›</span>
+    <a href="modlist.html?cat=%E7%A7%91%E6%8A%80">科技Mod</a>
+    <span class="sep">›</span>
+    <span class="cur">机械动力 (Create)</span>
   </div>
-
-  <div class="meng-detail-grid">
-    <div>
-      <div class="meng-hero">
-        <img class="meng-cover" src="assets/modpack/covers/1026.jpg" alt="机械动力封面">
-        <div class="meng-hero-info">
-          <h1>机械动力</h1>
-          <div class="meng-en">Create · 科技与自动化模组</div>
-          <div class="meng-tags">
-            <span class="meng-tag">Forge</span><span class="meng-tag">Fabric</span>
-            <span class="meng-tag orange">1.21.1</span><span class="meng-tag orange">1.20.1</span>
-            <span class="meng-tag">科技</span><span class="meng-tag">自动化</span>
-          </div>
-          <div class="meng-actions">
-            <button class="meng-btn solid" data-toast="已加入收藏（演示）">收藏</button>
-            <button class="meng-btn" data-toast="下载链接（演示）">下载版本</button>
-          </div>
-        </div>
+  <div class="dt-grid">
+    <aside class="dt-left">
+      <div class="dt-cover"><img id="dtCover" src="assets/detail/cover.jpg" alt="机械动力封面"></div>
+      <div class="dt-vote" id="dtVote"></div>
+      <div class="dt-block">
+        <div class="dt-bt">模组属性评比<em id="dtRateN"></em></div>
+        <svg class="dt-radar" id="dtRadar" viewBox="0 0 240 212"></svg>
+        <div class="dt-bars" id="dtBars"></div>
+        <div class="dt-cta"><button data-toast="登录后可参与评比（演示）">登录并评比</button></div>
       </div>
-
-      <div class="meng-card meng-desc">
-        <h2>模组介绍</h2>
-        <p>机械动力（Create）是一款以齿轮、皮带、传动轴与蒸汽机为核心的科技模组，玩家可以通过旋转动力组装出粉碎机、搅拌机、冲压机与自动化流水线，把繁琐的手动劳作交给机械完成。</p>
-        <p>模组提供了丰富的多方块机械结构与可视化动力网络，配合各类附属模组，可以拓展出农业加工、物流运输与工业自动化等完整玩法，是硬核生存与整合包中常见的基础科技模组之一。</p>
-        <p>本页为课程复刻演示，模组名称、评分与介绍数据仅用于网页布局展示。</p>
-      </div>
-
-      <div class="meng-card">
-        <h2>相关推荐</h2>
-        <div class="meng-rel">
-          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1039.jpg" alt="工业先锋"><div class="rn">[IF] 工业先锋</div><div class="rp">终极好评 94.12%</div></a>
-          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1124.jpg" alt="G键合成表"><div class="rn">G键合成表</div><div class="rp">极限好评 86.33%</div></a>
-          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1145.jpg" alt="吸血鬼传说"><div class="rn">吸血鬼/血族传说</div><div class="rp">绝对好评 95.14%</div></a>
-        </div>
-      </div>
-
-      <div class="meng-card">
-        <h2>最新评论</h2>
-        <div class="meng-comment">
-          <img class="meng-cav" src="assets/review/rv1.png" alt="用户头像">
-          <div class="meng-cbody"><div class="meng-cmeta">AlexAlpha · 1 天前</div><div class="meng-ctext">管线接线教程很实用，建议补一段转速配比的说明。</div></div>
-        </div>
-        <div class="meng-comment">
-          <img class="meng-cav" src="assets/review/rv2.png" alt="用户头像">
-          <div class="meng-cbody"><div class="meng-cmeta">QQ酱375979 · 2 天前</div><div class="meng-ctext">和 AE2 联动做自动合成很舒服，就是前期齿轮材料有点肝。</div></div>
-        </div>
-      </div>
-    </div>
-
-    <aside>
-      <div class="meng-card">
-        <h2>基本信息</h2>
-        <div class="meng-info-row"><span class="k">作者</span><span>simibubi</span></div>
-        <div class="meng-info-row"><span class="k">加载器</span><span>Forge / Fabric</span></div>
-        <div class="meng-info-row"><span class="k">支持版本</span><span>1.18.2 – 1.21.1</span></div>
-        <div class="meng-info-row"><span class="k">分类</span><span>科技 / 自动化</span></div>
-        <div class="meng-info-row"><span class="k">更新时间</span><span>2026-11-20</span></div>
-        <div class="meng-info-row"><span class="k">评分</span><span style="color:var(--orange)">87.9%</span></div>
-      </div>
-      <div class="meng-card">
-        <h2>相关链接</h2>
-        <div class="meng-info-row"><a href="detail.html">附属模组列表</a></div>
-        <div class="meng-info-row"><a href="detail.html">配置说明</a></div>
-        <div class="meng-info-row"><a href="#" data-toast="教程合集（演示）">教程合集</a></div>
-      </div>
+      <div class="dt-block"><div class="dt-bt">管理组</div><div class="dt-members" id="dtAdmins"></div></div>
+      <div class="dt-block"><div class="dt-bt">编辑组<em id="dtEditN"></em></div><div class="dt-members" id="dtEditors"></div></div>
     </aside>
+
+    <section class="dt-main">
+      <div class="dt-head">
+        <div class="dt-head-l">
+          <div class="dt-badges" id="dtBadges"></div>
+          <h1 class="dt-title" id="dtTitle">机械动力 <span>Create</span></h1>
+          <div class="dt-row" id="dtRow1"></div>
+          <div class="dt-row" id="dtRow2"></div>
+          <div class="dt-tags" id="dtTags"></div>
+          <div class="dt-links" id="dtLinks"></div>
+          <div class="dt-vers" id="dtVers"></div>
+          <div class="dt-devs" id="dtDevs"></div>
+          <div class="dt-packs" id="dtPacks"></div>
+        </div>
+        <div class="dt-score">
+          <b id="dtScore">5.0</b>
+          <div class="lv">名扬天下</div>
+          <div class="dt-stars"><i>●</i><i>●</i><i>●</i><i>●</i><i>●</i></div>
+          <div class="dt-idx" id="dtIdx"></div>
+          <div class="dt-stat" id="dtStat"></div>
+          <div class="dt-acts">
+            <a href="#" data-toast="编辑模组（演示）">编辑模组</a><a href="#" data-toast="新建日志（演示）">新建日志</a>
+            <a href="#" data-toast="新建资料（演示）">新建资料</a><a href="#" data-toast="新建教程（演示）">新建教程</a>
+            <a href="#" data-toast="上传JSON（演示）">上传JSON</a><a href="#" data-toast="发起讨论（演示）">发起讨论</a>
+          </div>
+          <button class="dt-dl" data-toast="下载本模组（演示）">下载本模组</button>
+        </div>
+      </div>
+
+      <div class="dt-sec"><h2>模组介绍<em id="dtIntroN"></em></h2><div class="dt-intro" id="dtIntro"></div></div>
+      <div class="dt-sec"><h2>各版本支持情况</h2><div id="dtSupport"></div></div>
+      <div class="dt-sec"><h2>物品/方块<em id="dtItemsN"></em></h2><div class="dt-items" id="dtItems"></div></div>
+      <div class="dt-sec"><h2>合成表<em>代表性配方</em></h2><div class="dt-recs" id="dtRecipes"></div></div>
+      <div class="dt-sec"><h2>更新日志<a class="more" href="#" data-toast="更新日志列表（演示）">更多 ›</a></h2><div id="dtLogs"></div></div>
+      <div class="dt-sec"><h2>最新评论</h2><div id="dtComments"></div></div>
+      <div class="dt-sec"><h2>相关推荐</h2><div class="dt-rel" id="dtRel"></div></div>
+    </section>
   </div>
 </div>
 
@@ -510,5 +648,181 @@ msyjLoad('assets/data/detail.json').then(function(d){
   if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
 })();
 </script>
+
+<script>
+/* ===== 模组详情页渲染：mock 接口 assets/data/detail.json ===== */
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function el(id){return document.getElementById(id);}
+  function set(id,html){var e=el(id);if(e)e.innerHTML=html;}
+  function load(url){return fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  if(location.protocol==='file:'){return;}
+
+  load('assets/data/detail.json').then(function(d){
+    /* 头部 */
+    var badgeColor={'活跃':'on','开源':'on','科技':'blue','资源':'amber','能源':'amber','存储':'amber','物流':'blue','道具':'teal','红石':'red','食物':'red','模型':'purple','指南':'on','破坏':'red','建材':'brown','指令':'purple'};
+    set('dtBadges',(d.badges||[]).map(function(b){return '<span class="dt-badge '+(badgeColor[b]||'gray')+'">'+esc(b)+'</span>';}).join(''));
+    set('dtTitle','机械动力 <span>Create</span>');
+    var dates=d.dates||{};
+    set('dtRow1','<span><span class="k">支持平台:</span> '+esc(d.platform||'JAVA版 (JAVA Edition)')+'</span>'
+      +'<span><span class="k">运作方式:</span> '+esc(d.loader||'Forge, Fabric, Quilt, NeoForge')+'</span>'
+      +'<span><span class="k">运行环境:</span> '+esc(d.env||'客户端需装, 服务端需装')+'</span>');
+    set('dtRow2','<span><span class="k">收录时间:</span> '+esc(dates.collected||'')+'</span>'
+      +'<span><span class="k">编辑次数:</span> '+esc(dates.edits||'')+'</span>'
+      +'<span><span class="k">最后编辑:</span> '+esc(dates.lastEdit||'')+'</span>'
+      +'<span><span class="k">最后推荐:</span> '+esc(dates.lastRec||'')+'</span>');
+    set('dtTags',('<span class="k" style="padding-left:0">模组标签:</span>')+(d.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join(''));
+    var abbr={'官方':'官','CurseForge':'CF','Modrinth':'MR','GitHub':'GH','WIKI':'WI','Discord':'DC','Crowdin':'CR','YouTube':'YT','Patreon':'PA','MCBBS':'BS','Maven':'MV'};
+    set('dtLinks',(d.links||[]).map(function(l){
+      var tag=abbr[l.name]||l.name.slice(0,2);
+      return '<a href="#" data-toast="'+esc(l.name)+'（演示）" title="'+esc(l.name)+'"><i>'+esc(tag)+'</i>'+(l.n>1?'<em>'+l.n+'</em>':'')+'</a>';
+    }).join(''));
+    /* 支持版本 */
+    set('dtVers','<span class="k" style="color:#888">支持的MC版本:</span> '+(d.versions||[]).map(function(v){
+      return '<div class="g"><span class="ld">'+esc(v.loader)+'</span> (共 '+v.count+' 个版本): '
+        +v.list.map(function(x){return '<a class="v" href="modlist.html?mcver='+encodeURIComponent(x)+'">'+esc(x)+'</a>';}).join('')
+        +(v.more||[]).map(function(x){return '<span class="more">'+esc(x)+'</span>';}).join('')+'</div>';
+    }).join(''));
+    /* 开发者 */
+    set('dtDevs','<span class="k" style="color:#888">Mod作者/开发团队('+(d.devCount||(d.devs||[]).length)+'):</span> '
+      +(d.devs||[]).map(function(x){
+        return '<a href="#" data-toast="'+esc(x.name)+'（演示）"><img src="assets/review/rv1.png" alt=""><span>'+esc(x.name)+'</span>'+(x.role?'<i>'+esc(x.role)+'</i>':'')+'</a>';
+      }).join(''));
+    set('dtPacks','有 <b style="color:#333">'+ (d.packs||0) +'</b> 个已收录的整合包使用了 机械动力 (Create) 。 <a href="modpacks.html">整合包检索</a>');
+
+    /* 评分区 */
+    set('dtScore',(d.score||'5.0'));
+    set('dtIdx','昨日指数: '+esc((d.ext||{}).yesterday||'')+'<br>昨日平均指数: '+esc((d.ext||{}).avg||''));
+    set('dtStat','<b>'+esc(d.views||'')+'</b>总浏览<b style="margin-top:6px">'+esc(d.fillRate||'')+'</b>资料填充率');
+    set('dtRow1',el('dtRow1')?el('dtRow1').innerHTML:'');
+
+    /* 票数条 */
+    var vr=d.voteRed||{n:0,pct:0}, vb=d.voteBlack||{n:0,pct:0}, total=(vr.n+vb.n)||1;
+    var rw=Math.max(30,Math.round(vr.n/total*100));
+    set('dtVote','<div class="r" style="width:'+rw+'%"><span>红票'+vr.n+' ('+vr.pct+'%)</span></div><div class="b" style="flex:1"><span>黑票'+vb.n+' ('+vb.pct+'%)</span></div>');
+
+    /* 属性评比：雷达图 + 进度条 */
+    var rt=d.rating||[];
+    set('dtRateN',rt.length+' 项');
+    var cx=120, cy=104, maxR=64, n=rt.length||8, maxScore=5000;
+    var ring='';
+    for(var lv=1;lv<=4;lv++){
+      var pts=[];
+      for(var i=0;i<n;i++){
+        var a=-Math.PI/2+i*2*Math.PI/n, r=maxR*lv/4;
+        pts.push((cx+Math.cos(a)*r).toFixed(1)+','+(cy+Math.sin(a)*r).toFixed(1));
+      }
+      ring+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="#e0e0e0" stroke-width="1"/>';
+    }
+    var axes='', labels='', dataPts=[];
+    for(var i=0;i<n;i++){
+      var a=-Math.PI/2+i*2*Math.PI/n;
+      axes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*maxR)+'" y2="'+(cy+Math.sin(a)*maxR)+'" stroke="#e8e8e8"/>';
+      var lx=cx+Math.cos(a)*(maxR+16), ly=cy+Math.sin(a)*(maxR+16)+4;
+      labels+='<text x="'+lx+'" y="'+ly+'" font-size="11" fill="#666" text-anchor="middle">'+esc(rt[i].key)+'</text>';
+      var ratio=Math.min(1,(rt[i].score||0)/maxScore), rr=maxR*ratio;
+      dataPts.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1));
+    }
+    el('dtRadar').innerHTML=ring+axes+'<polygon points="'+dataPts.join(' ')+'" fill="rgba(90,160,90,.35)" stroke="#5a9e5a" stroke-width="1.5"/>'+labels;
+
+    set('dtBars',rt.map(function(x){
+      var neg=x.neg||0;
+      return '<div class="dt-bar"><div class="track"><div class="fill" style="width:'+x.pct+'%"></div>'
+        +'<div class="neg" style="width:'+neg+'%"></div></div><p>'+esc(x.text)+'</p></div>';
+    }).join(''));
+
+    /* 成员头像占位 */
+    function members(arr,cnt){return (arr||[]).map(function(m){
+      return '<a href="#" data-toast="'+esc(m)+'（演示）"><img src="assets/review/'+((m.charCodeAt(0)%2)?'rv2.png':'rv1.png')+'" alt=""><span>'+esc(m)+'</span></a>';
+    }).join('') || '<div style="color:#999;font-size:12px;padding:6px">暂无</div>';}
+    var devs=d.devs||[];
+    var admins=(d.adminMembers&&d.adminMembers.length)?d.adminMembers:devs.slice(0,2).map(function(x){return x.name;});
+    var editors=(d.editMembers&&d.editMembers.length)?d.editMembers:devs.slice(0,5).map(function(x){return x.name;});
+    set('dtAdmins',members(admins));
+    set('dtEditors',members(editors));
+    set('dtEditN',(editors.length||0)+' 人');
+
+    /* 模组介绍 */
+    var intro=d.intro||[];
+    set('dtIntroN','共 '+(intro.filter(function(x){return !x.h;}).length)+' 段');
+    set('dtIntro',intro.map(function(x){
+      return x.h?'<h3>'+esc(x.t)+'</h3>':'<p>'+esc(x.t)+'</p>';
+    }).join(''));
+
+    /* 各版本支持情况 */
+    function cell(t){
+      var s=String(t||'');
+      var cls='k';
+      if(s==='无支持计划'||s==='即将支持') cls='no';
+      else if(/^v?[\d.]/.test(s)) cls='ok';
+      return '<td class="'+cls+'">'+esc(s)+'</td>';
+    }
+    var sup=d.support||[];
+    var supHtml='';
+    if(sup.length){
+      supHtml='<table class="dt-tbl"><thead><tr>'+sup[0].map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'
+        +sup.slice(1).map(function(row){return '<tr><td class="k">'+esc(row[0])+'</td>'+row.slice(1).map(cell).join('')+'</tr>';}).join('')+'</tbody></table>';
+    }
+    var lat=d.latest||[];
+    if(lat.length){
+      supHtml+='<div class="dt-tbl-cap">最新版本</div><table class="dt-tbl"><thead><tr>'+lat[0].map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'
+        +lat.slice(1).map(function(row){return '<tr>'+row.map(function(c,i){return '<td'+(i===0?' class="k"':'')+'>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    }
+    set('dtSupport',supHtml);
+
+    /* 物品列表 */
+    var groups=d.groups||[], shown=0, totalItems=0;
+    var itemsHtml=groups.map(function(g){
+      var subs=(g.subs||[]).map(function(s){
+        var list=(s.items||[]).filter(function(it){return it.icon;}).slice(0,14);
+        if(!list.length) return '';
+        shown+=list.length;
+        return '<div class="dt-sub"><b>'+esc(s.name)+'</b><div class="list">'+list.map(function(it){
+          return '<a class="dt-it" href="#" data-toast="'+esc(it.name)+' 资料页（演示）" title="'+esc(it.name)+' '+esc(it.en)+'">'
+            +'<img src="'+esc(it.icon)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span>'+esc(it.name)+'</span></a>';
+        }).join('')+'</div></div>';
+      }).join('');
+      if(!subs) return '';
+      return '<div class="dt-g"><span class="cat">'+esc(g.cat)+'</span>'+subs+'</div>';
+    }).join('');
+    groups.forEach(function(g){ (g.subs||[]).forEach(function(s){ totalItems+=(s.items||[]).length; }); });
+    set('dtItems',itemsHtml);
+    set('dtItemsN','共 '+totalItems+' 条资料，本页展示 '+shown+' 条');
+
+    /* 合成表 */
+    set('dtRecipes',(d.recipes||[]).map(function(r){
+      var grid=(r.grid||[]).map(function(row){
+        return row.map(function(c){
+          if(!c||!c.icon) return '<div></div>';
+          return '<div><img src="'+esc(c.icon)+'" alt="'+esc(c.name)+'" title="'+esc(c.name)+'"></div>';
+        }).join('');
+      }).join('');
+      var mats=(r.materials||[]).map(function(m){return '<div>'+esc(m.name)+' × '+m.n+'</div>';}).join('');
+      var out=r.out?('<div class="out">'+esc(r.out.name)+(r.out.n>1?' × '+r.out.n:'')+'</div>'):'';
+      var res=r.outIcon?'<div class="res"><img src="'+esc(r.outIcon)+'" alt=""><em>'+((r.out&&r.out.n)||1)+'</em></div>':'';
+      return '<div class="dt-rec"><div class="mat"><div class="nm">'+esc(r.item)+'</div><div style="color:#999">[使用: '+esc(r.station||'工作台')+']</div>'
+        +mats+'<div class="arrow">↓</div>'+out+'</div><div class="grid">'+grid+'</div><div class="to">➜</div>'+res+'</div>';
+    }).join(''));
+
+    /* 更新日志 */
+    set('dtLogs',(d.logs||[]).map(function(l){
+      return '<div class="dt-log"><span class="v">'+esc(l.ver)+'</span><span class="mc">'+esc(l.mc)+'</span><span class="d">'+esc(l.date)+'</span><span class="go">›</span></div>';
+    }).join(''));
+
+    /* 评论 */
+    var cms=(d.comments||[]);
+    var total=d.commentTotal||4324, pages=Math.ceil(total/20);
+    set('dtComments', cms.map(function(c){
+      return '<div class="dt-cm"><img src="'+esc(c.avatar)+'" alt=""><div><div class="n">'+esc(c.author)+' · '+esc(c.time)+'</div><div class="t">'+esc(c.text)+'</div></div></div>';
+    }).join('')+'<div class="dt-pager"><i>共 '+total+' 条短评 · 第 1 页 / 共 '+pages+' 页</i><b class="cur">1</b><b>2</b><b>3</b><s>…</s><b>'+pages+'</b></div>');
+
+    /* 相关推荐 */
+    set('dtRel',(d.recommend||[]).map(function(x){
+      return '<a href="detail.html"><img src="'+esc(x.cover)+'" alt=""><div class="n">'+esc(x.name)+'</div><div class="r">'+esc(x.rate)+'</div></a>';
+    }).join(''));
+  }).catch(function(e){ console.error('detail.json 加载失败', e); });
+})();
+</script>
+
 </body>
 </html>
