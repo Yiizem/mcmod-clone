@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 5243623 */
+  src: url('iconfont.woff2') format('woff2'),
+       url('iconfont.woff') format('woff'),
+       url('iconfont.ttf') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 下导航 8 个 iconfont 图标（Font class 方式，类名含姓名缩写 msyj） */
+.icon-fangzi:before   { content: "\e8ff"; }   /* 房子 · 百科首页 */
+.icon-xinxi:before    { content: "\e763"; }   /* 信息 · 关于百科 */
+.icon-wenzhang:before { content: "\e600"; }   /* 文章 · 开发日志 */
+.icon-pinglun:before  { content: "\e8b4"; }   /* 评论 · 反馈 */
+.icon-keaide:before   { content: "\e601"; }   /* 爱心 · 勉励百科 */
+.icon-mozhang:before  { content: "\e634"; }   /* 魔杖 · 神秘研究助手 */
+.icon-jiangbei:before { content: "\e668"; }   /* 奖杯 · 成就生成器 */
+.icon-shizhong:before { content: "\e74f"; }   /* 时钟 · v2旧版 */
