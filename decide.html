@@ -40,9 +40,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   color:#D8D8D8;border-radius:0;padding:0;text-align:center;
 }
 .def-nav:hover{color:#ECECEC;background:#323A40}
-.def-nav.on{color:var(--green2)}
-.pulldown-nav.on{color:var(--green2)}
-.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.def-nav.on{color:#EEEEEE;background:#323A40;font-weight:700}
+.pulldown-nav.on{color:#EEEEEE}
+.def-nav.on::after{content:none}
 .pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
 .pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
 .pulldown-nav:hover{color:#ECECEC;background:#323A40}
@@ -223,7 +223,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* ===== 遇事不决 ===== */
 .meng-nav .def-nav:visited,.meng-nav .pulldown-nav:visited{color:#D8D8D8}
-.meng-nav .def-nav.on:visited,.meng-nav .pulldown-nav.on:visited{color:var(--green2)}
+.meng-nav .def-nav.on:visited,.meng-nav .pulldown-nav.on:visited{color:#EEEEEE}
 .intro-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
 .intro-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
 .intro-bc-home:hover{color:var(--green2)}
@@ -361,8 +361,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </a>
     <nav class="navs">
       <a class="def-nav" href="index.html">主站</a>
-      <a class="def-nav" href="community.html">社群</a>
-      <a class="def-nav" href="servers.html">找服玩</a>
       <div class="def-nav nav-mp">
       <a class="pulldown-nav" href="modpacks.html">整合包</a>
       <div class="nav-mp-panel">
@@ -391,6 +389,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
     </div>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
       <div class="def-nav nav-tools" id="toolWrap">
         <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
         <div class="nav-tools-panel" id="toolDrop">
@@ -404,8 +404,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
       <a class="def-nav" href="features.html">特性</a>
-          <a class="def-nav" href="dictionary.html">词典</a>
-</nav>
+      <a class="def-nav" href="dictionary.html">词典</a>
+    </nav>
     <div class="top-right">
       <div class="search-wrap" id="searchWrap">
         <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
