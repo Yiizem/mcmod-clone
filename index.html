@@ -556,7 +556,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .video-list li{font-size:12px;color:#444;background:#f7faf5;border-radius:6px;padding:8px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
 .video-list .thumb{width:96px;height:63px;flex:none;object-fit:cover;border-radius:4px;background:#e2ead9}
 .video-list .vtxt{flex:1;min-width:0}
-.video-list .t{color:#333;font-weight:bold;display:block}
+.video-list .t{color:#333;font-weight:bold;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis}
 .video-list .d{color:var(--dim);font-size:11px;display:block;margin-top:2px}
 @media(max-width:720px){.rank-grid{grid-template-columns:repeat(2,1fr)}}
 
