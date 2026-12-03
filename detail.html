@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模组详情 - MC百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{
+  --bg:#ffffff;--panel:#ffffff;--line:rgba(0,0,0,.10);
+  --green:#7CBD3F;--green2:#3E7B2C;--text:#333333;--dim:#9AA0A0;
+  --orange:#E8962A;--blue:#4C7FE0;--purple:#8A5AC8;--teal:#2E9A8B;--red:#E0603A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+
+/* 顶部导航 */
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:var(--green2)}
+.pulldown-nav.on{color:var(--green2)}
+.def-nav.on::after{content:"";display:block;height:2px;background:var(--green);margin-top:2px;border-radius:2px}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+
+/* 次级导航 */
+.sub-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav .inner{display:flex;align-items:center;gap:2px;height:34px;position:relative}
+.sub-nav a{font-size:13px;color:#444;padding:8px 11px;border-radius:4px;white-space:nowrap;flex:none}
+.sub-nav a:hover{color:var(--green2);background:rgba(0,0,0,.05)}
+.sub-nav a.on{color:var(--green2);font-weight:bold}
+.sub-nav a i{font-size:13px;color:var(--green);margin-right:4px}
+.sub-nav a.on i{color:var(--green2)}
+.search-form{margin-left:auto;display:flex;align-items:center;gap:6px;background:#F2F4EF;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:2px 4px 2px 10px}
+.search-form input{width:170px;background:none;border:none;outline:none;color:#333;font-size:12px;font-family:inherit}
+.search-form input::placeholder{color:#B0B6B0}
+.search-form button{width:26px;height:22px;border-radius:12px;background:var(--green);color:#10200A;display:flex;align-items:center;justify-content:center}
+
+/* 页面主体 */
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:24px;color:#2b2b2b;display:flex;align-items:center;gap:10px}
+.page-head h1 svg{color:var(--green)}
+.page-head p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:30px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.tool-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:none}
+.tool-icon.c1{background:linear-gradient(135deg,#7CBD3F,#3E7B2C)}
+.tool-icon.c2{background:linear-gradient(135deg,#8A5AC8,#5a3a9a)}
+.tool-icon.c3{background:linear-gradient(135deg,#E8962A,#c06a10)}
+.tool-icon.c4{background:linear-gradient(135deg,#E0603A,#b04020)}
+.tool-icon.c5{background:linear-gradient(135deg,#4C7FE0,#2a5ab0)}
+.tool-icon.c6{background:linear-gradient(135deg,#2E9A8B,#1a6a5e)}
+.tool-icon.c7{background:linear-gradient(135deg,#9AA0A0,#6a7070)}
+.tool-card h3{font-size:16px;color:#333}
+.tool-card p{font-size:13px;color:var(--dim);line-height:1.6;flex:1}
+.tool-card .go{font-size:13px;color:var(--green2);font-weight:bold;display:flex;align-items:center;gap:4px}
+
+/* 页脚 */
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:14px 0;margin-top:8px}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.footer a{color:#888}
+.footer a:hover{color:var(--green2)}
+.footer .foot-sub{margin-top:6px;color:#aaa}
+
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1279px){.frame{width:100%;padding:0 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 实用工具页：原站版式 ===== */
+.common-frame{background:#fff}
+.tools-bc{display:flex;align-items:center;width:1200px;height:33px;margin:20px auto 0;padding:0 10px;box-sizing:border-box;background:#F7F7F7;border:1px solid #EAEAEA;border-radius:2px}
+.tools-bc-home{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:#222;text-decoration:none}
+.tools-bc-home:hover{color:var(--green2)}
+.tools-bc-sep{display:flex;align-items:center;margin:0 13px;color:#CFCFCF}
+.tools-bc-item{font-size:12px;color:#555;text-decoration:none}
+.tools-bc-item:hover{color:var(--green2)}
+.tools-bc-item.cur{color:#555;cursor:default}
+.common-center{width:1200px;margin:0 auto;padding:14px 0 20px}
+.common-nav{height:32px;background:#F5F5F5;border:1px solid #DDD;border-radius:3px;display:flex;align-items:center;padding:0 12px}
+.common-nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;color:#333}
+.common-nav .home{color:#666;display:flex;align-items:center}
+.common-nav .home:hover{color:var(--green2)}
+.common-nav .line{color:#AAA}
+.tools-frame{margin-top:10px}
+.tools-title{font-size:16px;line-height:40px;color:#434343}
+.tools-list{margin:10px 0 0;padding:0;list-style:none;font-size:0}
+.tools-list li{width:33.33%;display:inline-block;vertical-align:top;margin:0 0 20px;font-size:14px}
+.tools-list li a{display:block;padding-left:58px;position:relative;min-height:58px}
+.tools-list li i{position:absolute;left:0;top:0;width:58px;height:58px;padding:5px;border:1px solid #DDD;border-radius:10px;box-sizing:border-box;display:block}
+.tools-list li i img{width:100%;height:100%;display:block}
+.tools-list li span.block{display:block;max-width:200px}
+.tools-list li .title{font-size:16px;font-weight:bold;color:#434343;line-height:26px;margin:0}
+.tools-list li .content{font-size:14px;color:#888;line-height:22px;margin:2px 0 0}
+.tools-list li a:hover .title{color:#000;text-decoration:underline}
+.tools-list li a:hover .content{color:#555}
+@media(min-width:1920px){.tools-list li{width:25%}}
+@media(max-width:1240px){.common-center{width:auto;padding:14px 16px 20px}.tools-bc{width:auto;margin:20px 16px 0}.footer .frame{width:auto;padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.tools-list li{width:50%}.ft-top{flex-wrap:wrap}.ft-brand{flex:none;width:100%;padding-right:0}.ft-col{width:calc(50% - 18px)}}
+@media(max-width:600px){.tools-list li{width:100%}.ft-col{width:100%}}
+.footer{background:#F7F8FA;border-top:1px solid rgba(0,0,0,.06);padding:26px 0 18px;margin-top:20px}
+.ft-top{display:flex;gap:34px;padding-bottom:20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.ft-brand{flex:1;min-width:0;padding-right:30px}
+.ft-brand img{width:190px;display:block;margin-bottom:12px}
+.ft-desc{font-size:12px;color:#8A949A;line-height:20px}
+.ft-col{width:180px;flex:none}
+.ft-col h5{font-size:13px;color:#4B6773;font-weight:bold;margin:0 0 6px}
+.ft-col a{display:block;font-size:12px;color:#8A949A;line-height:24px;text-decoration:none}
+.ft-col a::before{content:"›";margin-right:6px;color:#B6BFC4}
+.ft-col a:hover{color:#4B6773}
+.copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
+.copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
+.footer .frame{display:block}
+.footer .ft-top{display:flex}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,15,.95);border:1px solid rgba(124,189,63,.55);color:#EAF3E2;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .top-nav .inner{padding:0 10px}
+  .logo{margin-right:8px;font-size:15px;letter-spacing:0}
+  .logo svg{width:18px;height:18px}
+  .navs{padding-left:6px;min-width:0}
+  .def-nav,.pulldown-nav{width:66px;font-size:13px}
+  .pulldown-nav{gap:3px}
+  .pulldown-nav::after{width:6px;height:6px}
+}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+
+.meng-btn{font-size:13px;padding:7px 16px;border-radius:6px;border:1px solid var(--green);color:var(--green2);background:#fff;cursor:pointer;font-family:inherit}
+.meng-btn.solid{background:var(--green);color:#fff;border-color:var(--green)}
+.meng-info-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.meng-info-row:last-child{border-bottom:none}
+.meng-info-row .k{color:var(--dim)}
+
+
+/* ===== 详情页专用 ===== */
+.meng-detail{padding:18px 0 30px}
+.meng-detail-grid{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.meng-hero{display:flex;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.meng-cover{width:188px;height:116px;object-fit:cover;border-radius:8px;flex:none;background:#eee}
+.meng-hero-info{flex:1;min-width:0}
+.meng-hero-info h1{font-size:22px;margin-bottom:6px}
+.meng-en{color:var(--dim);font-size:13px;margin-bottom:10px}
+.meng-tags{display:flex;flex-wrap:wrap;gap:8px}
+.meng-tag{font-size:12px;color:var(--green2);background:#F0F7EA;border-radius:5px;padding:3px 10px}
+.meng-tag.orange{color:var(--orange);background:#FBF1E2}
+.meng-actions{display:flex;gap:10px;margin-top:14px}
+.meng-btn{font-size:13px;padding:7px 16px;border-radius:6px;border:1px solid var(--green);color:var(--green2);background:#fff}
+.meng-btn.solid{background:var(--green);color:#fff;border-color:var(--green)}
+.meng-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px}
+.meng-card h2{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.meng-desc p{font-size:13.5px;color:#444;line-height:1.9;margin-bottom:10px}
+.meng-info-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.meng-info-row:last-child{border-bottom:none}
+.meng-info-row .k{color:var(--dim)}
+.meng-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.meng-rel-item{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.meng-rel-item img{width:100%;height:72px;object-fit:cover;display:block}
+.meng-rel-item .rn{font-size:12.5px;padding:8px 10px}
+.meng-rel-item .rp{font-size:11px;color:var(--orange);padding:0 10px 8px}
+.meng-comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.meng-comment:last-child{border-bottom:none}
+.meng-cav{width:36px;height:36px;border-radius:5px;flex:none}
+.meng-cbody{flex:1;min-width:0}
+.meng-cmeta{font-size:11px;color:var(--dim);margin-bottom:3px}
+.meng-ctext{font-size:13px;color:#444}
+
+</style>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <a class="def-nav" href="index.html">主站</a>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+          <a class="def-nav" href="dictionary.html">词典</a>
+</nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login" href="profile.html">我的</a>
+    </div>
+  </div>
+</header>
+
+<div class="meng-detail frame">
+  <div class="tools-bc">
+    <a class="tools-bc-home" href="index.html" aria-label="回到首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.8 12.3h3.1V21h5.3v-5.6h3.6V21h5.3v-8.7h3.1z"/></svg></a>
+    <span class="tools-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    <a class="tools-bc-item" href="modpacks.html">整合包检索</a>
+    <span class="tools-bc-sep"><svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1.2 5.6 6 1 10.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    <span class="tools-bc-item cur">机械动力</span>
+  </div>
+
+  <div class="meng-detail-grid">
+    <div>
+      <div class="meng-hero">
+        <img class="meng-cover" src="assets/modpack/covers/1026.jpg" alt="机械动力封面">
+        <div class="meng-hero-info">
+          <h1>机械动力</h1>
+          <div class="meng-en">Create · 科技与自动化模组</div>
+          <div class="meng-tags">
+            <span class="meng-tag">Forge</span><span class="meng-tag">Fabric</span>
+            <span class="meng-tag orange">1.21.1</span><span class="meng-tag orange">1.20.1</span>
+            <span class="meng-tag">科技</span><span class="meng-tag">自动化</span>
+          </div>
+          <div class="meng-actions">
+            <button class="meng-btn solid" data-toast="已加入收藏（演示）">收藏</button>
+            <button class="meng-btn" data-toast="下载链接（演示）">下载版本</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="meng-card meng-desc">
+        <h2>模组介绍</h2>
+        <p>机械动力（Create）是一款以齿轮、皮带、传动轴与蒸汽机为核心的科技模组，玩家可以通过旋转动力组装出粉碎机、搅拌机、冲压机与自动化流水线，把繁琐的手动劳作交给机械完成。</p>
+        <p>模组提供了丰富的多方块机械结构与可视化动力网络，配合各类附属模组，可以拓展出农业加工、物流运输与工业自动化等完整玩法，是硬核生存与整合包中常见的基础科技模组之一。</p>
+        <p>本页为课程复刻演示，模组名称、评分与介绍数据仅用于网页布局展示。</p>
+      </div>
+
+      <div class="meng-card">
+        <h2>相关推荐</h2>
+        <div class="meng-rel">
+          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1039.jpg" alt="工业先锋"><div class="rn">[IF] 工业先锋</div><div class="rp">终极好评 94.12%</div></a>
+          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1124.jpg" alt="G键合成表"><div class="rn">G键合成表</div><div class="rp">极限好评 86.33%</div></a>
+          <a class="meng-rel-item" href="detail.html"><img src="assets/modpack/covers/1145.jpg" alt="吸血鬼传说"><div class="rn">吸血鬼/血族传说</div><div class="rp">绝对好评 95.14%</div></a>
+        </div>
+      </div>
+
+      <div class="meng-card">
+        <h2>最新评论</h2>
+        <div class="meng-comment">
+          <img class="meng-cav" src="assets/review/rv1.png" alt="用户头像">
+          <div class="meng-cbody"><div class="meng-cmeta">AlexAlpha · 1 天前</div><div class="meng-ctext">管线接线教程很实用，建议补一段转速配比的说明。</div></div>
+        </div>
+        <div class="meng-comment">
+          <img class="meng-cav" src="assets/review/rv2.png" alt="用户头像">
+          <div class="meng-cbody"><div class="meng-cmeta">QQ酱375979 · 2 天前</div><div class="meng-ctext">和 AE2 联动做自动合成很舒服，就是前期齿轮材料有点肝。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="meng-card">
+        <h2>基本信息</h2>
+        <div class="meng-info-row"><span class="k">作者</span><span>simibubi</span></div>
+        <div class="meng-info-row"><span class="k">加载器</span><span>Forge / Fabric</span></div>
+        <div class="meng-info-row"><span class="k">支持版本</span><span>1.18.2 – 1.21.1</span></div>
+        <div class="meng-info-row"><span class="k">分类</span><span>科技 / 自动化</span></div>
+        <div class="meng-info-row"><span class="k">更新时间</span><span>2026-11-20</span></div>
+        <div class="meng-info-row"><span class="k">评分</span><span style="color:var(--orange)">87.9%</span></div>
+      </div>
+      <div class="meng-card">
+        <h2>相关链接</h2>
+        <div class="meng-info-row"><a href="detail.html">附属模组列表</a></div>
+        <div class="meng-info-row"><a href="detail.html">配置说明</a></div>
+        <div class="meng-info-row"><a href="#" data-toast="教程合集（演示）">教程合集</a></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="frame ft-top">
+    <div class="ft-brand">
+      <img src="assets/bug/logo.png" alt="MC百科 mcmod.cn">
+      <p class="ft-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="ft-col">
+      <h5>关于百科</h5>
+      <a href="index.html">百科主站</a>
+      <a href="#" data-toast="百科帮助（演示）">百科帮助</a>
+      <a href="#" data-toast="开发日志（演示）">开发日志</a>
+      <a href="#" data-toast="捐赠百科（演示）">捐赠百科</a>
+    </div>
+    <div class="ft-col">
+      <h5>关注百科</h5>
+      <a href="#" data-toast="B站（演示）">B站</a>
+      <a href="#" data-toast="微博（演示）">微博</a>
+      <a href="community.html">百科社群</a>
+    </div>
+    <div class="ft-col">
+      <h5>联系百科</h5>
+      <a href="#" data-toast="意见反馈（演示）">意见反馈</a>
+      <a href="#" data-toast="电子邮件（演示）">电子邮件</a>
+      <a href="servers.html">找服玩</a>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="copyright">©Copyright MC百科 2013-2026 mcmod.cn&nbsp;|&nbsp;鄂ICP备11010313号-2&nbsp;&nbsp;鄂公网安备 42030302000264号</p>
+    <p class="copyleft">MC百科(mcmod.cn) 除另有声明，所有开放公共编辑的内容均使用 BY-NC-SA 3.0 协议。</p>
+    <p class="copyleft">本页为 模组详情 三级页面复刻演示，仅用于网页设计课程学习。</p>
+  </div>
+</footer>
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1600);}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-toast]');if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));}});
+  var tw=document.getElementById('toolWrap');
+  if(tw){document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+  document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});}
+  var sw=document.getElementById('searchWrap'),sd=document.getElementById('searchDrop');
+  if(sd){document.getElementById('topSearchBtn').addEventListener('click',function(e){e.stopPropagation();sd.classList.toggle('open');});
+  document.addEventListener('click',function(e){if(!sw.contains(e.target))sd.classList.remove('open');});}
+})();
+</script>
+<script>
+/* mock 数据接口：assets/data/detail.json */
+
+function msyjEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+async function msyjLoad(url){var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+(function(){ if(location.protocol==='file:'){return;} 
+msyjLoad('assets/data/detail.json').then(function(d){
+  var rel=document.querySelector('.meng-rel');
+  if(rel){rel.innerHTML=d.recommend.map(function(r){
+    return '<a class="meng-rel-item" href="detail.html"><img src="'+msyjEsc(r.cover)+'" alt="'+msyjEsc(r.name)+'"><div class="rn">'+msyjEsc(r.name)+'</div><div class="rp">'+msyjEsc(r.rate)+'</div></a>';
+  }).join('');}
+  var cards=document.querySelectorAll('.meng-card'),ccard=null;
+  cards.forEach(function(c){var h=c.querySelector('h2');if(h&&h.textContent.trim()==='最新评论')ccard=c;});
+  if(ccard){
+    ccard.querySelectorAll('.meng-comment').forEach(function(x){x.remove();});
+    d.comments.forEach(function(c){
+      var el=document.createElement('div');el.className='meng-comment';
+      el.innerHTML='<img class="meng-cav" src="'+msyjEsc(c.avatar)+'" alt="用户头像"><div class="meng-cbody"><div class="meng-cmeta">'+msyjEsc(c.author)+' · '+msyjEsc(c.time)+'</div><div class="meng-ctext">'+msyjEsc(c.text)+'</div></div>';
+      ccard.appendChild(el);
+    });
+  }
+}).catch(function(){});
+ })();
+
+</script>
+</body>
+</html>
