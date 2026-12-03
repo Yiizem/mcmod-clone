@@ -155,18 +155,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .mp-pg span:last-child{border-radius:0 4px 4px 0}
 .mp-pg span.on{background:#5A6268;border-color:#545B62;color:#FFF}
 .mp-pg-note{font-size:13px;color:#555}
-.mp-grid{display:grid;grid-template-columns:repeat(6,172px);gap:12px;justify-content:center}
-.mp-card{position:relative;width:172px;border:1px solid #DDD;border-radius:10px;box-shadow:1px 1px 1px #DDD;background:#fff;transition:transform .075s ease-in;overflow:hidden}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mp-card{position:relative;width:auto;border:1px solid #DDD;border-radius:10px;box-shadow:1px 1px 1px #DDD;background:#fff;transition:transform .075s ease-in;overflow:hidden}
 .mp-card:hover{transform:scale(1.03);box-shadow:1px 2px 6px rgba(0,0,0,.12)}
 .mp-cover{height:115px;border-bottom:1px solid #EEE;border-radius:10px 10px 0 0;overflow:hidden}
-.mp-cover img{width:170px;height:115px;display:block}
-.mp-ctitle{height:68px;padding:0 5px 8px}
-.mp-name,.mp-ename{width:160px;line-height:30px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-cover img{width:100%;height:115px;object-fit:cover;display:block}
+.mp-ctitle{height:68px;padding:0 6px 8px}
+.mp-name,.mp-ename{width:auto;max-width:100%;line-height:30px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-name{color:#222}
 .mp-ename{color:#888}
 .mp-i{position:absolute;right:5px;top:5px;z-index:2;width:16px;height:16px;line-height:0;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .mp-i svg{display:block}
-.mp-tip{position:absolute;left:0;top:0;width:170px;height:170px;padding:0 6px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:19px;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .12s;z-index:1}
+.mp-tip{position:absolute;left:0;top:0;right:0;height:170px;padding:0 8px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:19px;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .12s;z-index:1}
 .mp-card:hover .mp-tip{opacity:1;visibility:visible}
 /* footer */
 .footer .frame{display:block;font-size:12px;color:#8A949A}
@@ -184,7 +184,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .copyright{margin-top:14px;font-size:12px;color:#8A949A;line-height:24px}
 .copyleft{margin-top:3px;font-size:12px;color:#A6B0B6;line-height:22px}
 @media (max-width:1279px){
-  .mp-grid{grid-template-columns:repeat(3,172px)}
+  .mp-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
   .ft-top{flex-wrap:wrap;gap:22px}
   .ft-brand{max-width:100%}
 }
@@ -195,7 +195,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .top-right{gap:4px}
 }
 @media (max-width:720px){
-  .mp-grid{grid-template-columns:repeat(2,172px)}
+  .mp-grid{grid-template-columns:repeat(2,1fr)}
   .mp-title{line-height:34px}
   .mp-ad img{max-height:none}
 }
@@ -259,6 +259,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .footer .brand-logo img{margin-bottom:18px}
   .footer .foot-links{flex-wrap:wrap;gap:40px}
 }
+
+/* 整合包检索：筛选结果态 */
+.mp-empty{width:100%;margin:18px 0 30px;padding:46px 20px;text-align:center;color:#888;font-size:14px;
+  border:1px dashed #ddd;border-radius:8px;background:#fafafa}
+.mp-pg-btn.nav{min-width:auto;padding-left:10px;padding-right:10px}
+.mp-ver .v.act{background:#444;color:#FFF;border-color:#DDD}
 </style>
 </head>
 <body>
@@ -385,9 +391,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
   </div>
   <div class="mp-ad"><a href="https://link.mcmod.cn/target/service-ad-vat-modpack" target="_blank" rel="nofollow"><img src="assets/modpack/ad.png" alt="广告"></a></div>
-  <div class="mp-pages"><div class="mp-pg"><span class="mp-pg-btn on">1</span><span class="mp-pg-btn">2</span><span class="mp-pg-btn">3</span><span class="mp-pg-btn">4</span><span class="mp-pg-btn">5</span><span class="mp-pg-btn">后页</span><span class="mp-pg-btn">尾页</span></div><span class="mp-pg-note">当前 1 / 48 页，共计 1520 条。</span></div>
+  <div class="mp-pages" id="mpPagerTop"></div>
 
-  <div class="mp-grid">
+  <div class="mp-grid" id="mpGrid">
     <a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">重铸宝可梦整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1491.jpg" alt="[PJA] 宝可梦：轻快之旅 Pokémon: Journey of Agility"></div><div class="mp-ctitle"><p class="mp-name">[PJA] 宝可梦：轻快之旅</p><p class="mp-ename">Pokémon: Journey of Agility</p></div></a>
 <a class="mp-card" href="detail.html"><div class="mp-cover"><img src="assets/modpack/covers/1548.jpg" alt="[TCG] TCG卡牌店模拟器 TCG shop Sim"></div><div class="mp-ctitle"><p class="mp-name">[TCG] TCG卡牌店模拟器</p><p class="mp-ename">TCG shop Sim</p></div></a>
 <a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">一款拔刀剑为核心的整合包</div><div class="mp-cover"><img src="assets/modpack/covers/1026.jpg" alt="破劫之刃 Break Disaster"></div><div class="mp-ctitle"><p class="mp-name">破劫之刃</p><p class="mp-ename">Break Disaster</p></div></a>
@@ -421,7 +427,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">《侏罗纪重生之旅》旨在Minecraft中重现史前荣光,这个整合包将竭尽所能给大家提供最好的游玩体验！！！</div><div class="mp-cover"><img src="assets/modpack/covers/1540.jpg" alt="侏罗纪重生之旅 Jurassic Reborn"></div><div class="mp-ctitle"><p class="mp-name">侏罗纪重生之旅</p><p class="mp-ename">Jurassic Reborn</p></div></a>
 <a class="mp-card" href="detail.html"><span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">在此，魔法不再演绎装饰般的“娱乐道具”，而会成为你艰难旅途中最大的助力。 无限的机遇与危机并存，各类建筑与地牢..</div><div class="mp-cover"><img src="assets/modpack/covers/1511.jpg" alt="[TD] 幻梦境 The Dreamlands"></div><div class="mp-ctitle"><p class="mp-name">[TD] 幻梦境</p><p class="mp-ename">The Dreamlands</p></div></a>
   </div>
-  <div class="mp-pages"><div class="mp-pg"><span class="mp-pg-btn on">1</span><span class="mp-pg-btn">2</span><span class="mp-pg-btn">3</span><span class="mp-pg-btn">4</span><span class="mp-pg-btn">5</span><span class="mp-pg-btn">后页</span><span class="mp-pg-btn">尾页</span></div><span class="mp-pg-note">当前 1 / 48 页，共计 1520 条。</span></div>
+  <div class="mp-pages" id="mpPagerBottom"></div>
 
 </div>
 <footer class="footer">
@@ -454,20 +460,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-toast]');
     if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));return;}
-    var o=e.target.closest('.mp-opt');
-    if(o){
-      var ul=o.parentNode, all=ul.querySelectorAll('.mp-opt');
-      for(var i=0;i<all.length;i++)all[i].classList.remove('on');
-      o.classList.add('on');
-      toast('演示页面：已选择「'+o.textContent.trim()+'」，筛选未接入真实数据');
-      return;
-    }
-    var v=e.target.closest('.mp-ver .v');
-    if(v&&!v.parentNode.querySelector('.mp-subs')){toast('演示页面：版本 '+v.textContent.trim());return;}
-    var sub=e.target.closest('.mp-subs li');
-    if(sub){toast('演示页面：已选择版本 '+sub.textContent.trim());return;}
-    var pg=e.target.closest('.mp-pg-btn');
-    if(pg){toast('演示页面：翻到「'+pg.textContent.trim()+'」');return;}
   });
   var tw=document.getElementById('toolWrap');
   if(tw){document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
@@ -480,21 +472,157 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 })();
 </script>
 <script>
-/* mock 数据接口：assets/data/modpacks.json */
+/* mock 数据接口：assets/data/modpacks.json ｜ 真实筛选 / 排序 / 分页 */
+(function(){
+  if(location.protocol==='file:'){return;}
+  var PAGE=16, data=[];
+  var cur={cat:null,ver:null,type:null,api:null,pack:null,sort:'默认排序',page:1};
+  var grid=document.getElementById('mpGrid');
 
-function msyjEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-async function msyjLoad(url){var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
-(function(){ if(location.protocol==='file:'){return;} 
-msyjLoad('assets/data/modpacks.json').then(function(list){
-  var g=document.querySelector('.mp-grid');if(!g)return;
-  g.innerHTML=list.map(function(m){
-    var head='';
-    if(m.tip){head='<span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span><div class="mp-tip">'+msyjEsc(m.tip)+'</div>';}
-    return '<a class="mp-card" href="detail.html">'+head+'<div class="mp-cover"><img src="'+msyjEsc(m.cover)+'" alt="'+msyjEsc(m.alt)+'"></div><div class="mp-ctitle"><p class="mp-name">'+msyjEsc(m.name)+'</p><p class="mp-ename">'+msyjEsc(m.ename)+'</p></div></a>';
-  }).join('');
-}).catch(function(){});
- })();
-
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function verList(m){var o=[];(m.versions||[]).forEach(function(v){(v.list||[]).forEach(function(x){o.push(x);});});return o;}
+  function matchVer(m,v){
+    if(!v){return true;}
+    var all=verList(m);
+    if(v==='earlier'){return all.some(function(x){return parseFloat(x)<1.9;});}
+    if(/\.x$/.test(v)){
+      var b=v.replace(/\.x$/,'');
+      return all.some(function(x){return x===b||x.indexOf(b+'.')===0;});
+    }
+    return all.indexOf(v)>=0;
+  }
+  function match(m){
+    if(cur.cat&&!(m.cats||[]).some(function(c){return c.name===cur.cat;})){return false;}
+    if(cur.ver&&!matchVer(m,cur.ver)){return false;}
+    if(cur.type&&m.type!==cur.type){return false;}
+    if(cur.api&&m.loader!==cur.api){return false;}
+    if(cur.pack&&m.pack!==cur.pack){return false;}
+    return true;
+  }
+  function sorted(){
+    var r=data.filter(match);
+    if(cur.sort==='按收录时间'){r.sort(function(a,b){return String(b.collected||'').localeCompare(String(a.collected||''));});}
+    else if(cur.sort==='按最后编辑时间'){r.sort(function(a,b){return String(b.lastEdit||'').localeCompare(String(a.lastEdit||''));});}
+    return r;
+  }
+  function card(m){
+    var svg='<span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span>';
+    var head=m.tip?(svg+'<div class="mp-tip">'+esc(m.tip)+'</div>'):'';
+    return '<a class="mp-card" href="detail.html" data-id="'+esc(m.id||'')+'">'+head+
+      '<div class="mp-cover"><img src="'+esc(m.cover)+'" alt="'+esc(m.alt||m.name)+'"></div>'+
+      '<div class="mp-ctitle"><p class="mp-name">'+esc(m.name)+'</p><p class="mp-ename">'+esc(m.ename)+'</p></div></a>';
+  }
+  function pager(total){
+    var pages=Math.max(1,Math.ceil(total/PAGE));
+    var h='<div class="mp-pg"><span class="mp-pg-btn nav" data-p="1">首页</span>';
+    for(var i=1;i<=pages;i++){
+      if(pages>8&&i>3&&i<pages&&Math.abs(i-cur.page)>1){if(i===4){h+='<span class="mp-pg-btn">…</span>';}continue;}
+      h+='<span class="mp-pg-btn'+(i===cur.page?' on':'')+'" data-p="'+i+'">'+i+'</span>';
+    }
+    h+='<span class="mp-pg-btn nav" data-p="'+pages+'">尾页</span></div>';
+    h+='<span class="mp-pg-note">当前 '+cur.page+' / '+pages+' 页，共计 '+total+' 条。</span>';
+    return h;
+  }
+  function render(){
+    var r=sorted();
+    var pages=Math.max(1,Math.ceil(r.length/PAGE));
+    if(cur.page>pages){cur.page=pages;}
+    if(!r.length){
+      grid.innerHTML='<div class="mp-empty">没有符合当前筛选条件的整合包，试试放宽筛选条件。</div>';
+    }else{
+      grid.innerHTML=r.slice((cur.page-1)*PAGE,cur.page*PAGE).map(card).join('');
+    }
+    var h=pager(r.length);
+    ['mpPagerTop','mpPagerBottom'].forEach(function(id){var e=document.getElementById(id);if(e){e.innerHTML=h;}});
+    syncUrl();
+  }
+  function syncUrl(){
+    var q=[];
+    if(cur.cat)q.push('cat='+encodeURIComponent(cur.cat));
+    if(cur.ver)q.push('ver='+encodeURIComponent(cur.ver));
+    if(cur.type)q.push('type='+encodeURIComponent(cur.type));
+    if(cur.api)q.push('api='+encodeURIComponent(cur.api));
+    if(cur.pack)q.push('pack='+encodeURIComponent(cur.pack));
+    if(cur.sort!=='默认排序')q.push('sort='+encodeURIComponent(cur.sort));
+    if(cur.page>1)q.push('page='+cur.page);
+    var url=location.pathname+(q.length?'?'+q.join('&'):'');
+    history.replaceState(null,'',url);
+  }
+  function readUrl(){
+    var sp=new URLSearchParams(location.search);
+    cur.cat=sp.get('cat'); cur.ver=sp.get('ver'); cur.type=sp.get('type');
+    cur.api=sp.get('api'); cur.pack=sp.get('pack');
+    cur.sort=sp.get('sort')||'默认排序';
+    cur.page=Math.max(1,parseInt(sp.get('page')||'1',10)||1);
+    paint();
+  }
+  function paint(){
+    document.querySelectorAll('.mp-opt').forEach(function(el){
+      var g=el.closest('.mp-group'), title=g?g.querySelector('.mp-title'):null;
+      var name=title?title.textContent.replace(/[:：]/g,''):'';
+      var v=el.textContent.trim(), on=false;
+      if(name==='整合包元素'){on=cur.cat? v===cur.cat : v==='全部';}
+      else if(name==='整合包类型'){on=cur.type? v===cur.type : v==='全部';}
+      else if(name==='运作方式'){on=cur.api? v===cur.api : v==='全部';}
+      else if(name==='打包方式'){on=cur.pack? v===cur.pack : v==='全部';}
+      else if(name==='排序方式'){on=v===cur.sort;}
+      el.classList.toggle('on',!!on);
+    });
+    document.querySelectorAll('.mp-ver').forEach(function(w){
+      var vv=w.querySelector('.v'); if(!vv){return;}
+      var txt=vv.textContent.replace(/[▾▸]/g,'').trim();
+      var on = cur.ver ? (txt===cur.ver || (txt.indexOf('.x')>-1 && cur.ver.replace(/\.[0-9]+$/,'.x')===txt)) : txt==='全部';
+      w.classList.toggle('on',!!on);
+    });
+  }
+  function pick(dim,val,el){
+    var group=el.closest('.mp-group');
+    if(group){group.querySelectorAll('.mp-opt').forEach(function(x){x.classList.remove('on');});el.classList.add('on');}
+    cur[dim]= (val==='全部'||val==='默认排序')? (dim==='sort'?'默认排序':null) : val;
+    cur.page=1; render();
+  }
+  document.addEventListener('click',function(e){
+    var pg=e.target.closest('.mp-pg-btn');
+    if(pg&&pg.getAttribute('data-p')){cur.page=parseInt(pg.getAttribute('data-p'),10)||1;render();
+      var top=document.getElementById('mpPagerTop'); if(top){window.scrollTo({top:top.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});}
+      return;}
+    var sub=e.target.closest('.mp-subs li');
+    if(sub){
+      var w=sub.closest('.mp-ver'); w.querySelector('li');
+      document.querySelectorAll('.mp-ver').forEach(function(x){x.classList.remove('on');});
+      w.classList.add('on');
+      var lab=sub.textContent.trim();
+      var vv=w.querySelector('.v');
+      if(vv){var tri=vv.querySelector('.tri'); vv.textContent=lab; if(tri){vv.appendChild(tri);}}
+      cur.ver=lab; cur.page=1; render(); e.preventDefault(); return;
+    }
+    var v=e.target.closest('.mp-ver .v');
+    if(v){
+      var wrap=v.closest('.mp-ver');
+      if(!wrap.querySelector('.mp-subs')){
+        document.querySelectorAll('.mp-ver').forEach(function(x){x.classList.remove('on');});
+        wrap.classList.add('on'); cur.ver=null; cur.page=1; render();
+      }else{
+        document.querySelectorAll('.mp-ver').forEach(function(x){x.classList.remove('on');});
+        wrap.classList.add('on'); cur.ver=v.textContent.replace(/[▾▸]/g,'').trim(); cur.page=1; render();
+      }
+      e.preventDefault(); return;
+    }
+    var opt=e.target.closest('.mp-opt');
+    if(opt){
+      var g=opt.closest('.mp-group'), title=g?g.querySelector('.mp-title'):null;
+      var name=title?title.textContent.replace(/[:：]/g,''):'';
+      var dim = name==='整合包元素'?'cat' : name==='整合包类型'?'type' : name==='运作方式'?'api' : name==='打包方式'?'pack' : name==='排序方式'?'sort' : null;
+      if(dim){pick(dim,opt.textContent.trim(),opt);e.preventDefault();}
+      return;
+    }
+  });
+  fetch('assets/data/modpacks.json').then(function(r){
+    if(!r.ok){throw new Error('HTTP '+r.status);} return r.json();
+  }).then(function(list){
+    data=list||[]; readUrl(); render();
+  }).catch(function(err){ console.error('modpacks.json 加载失败',err); });
+})();
 </script>
 
 <script>
