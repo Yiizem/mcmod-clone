@@ -1,0 +1,24 @@
+# 开发过程归档（原站残留、脚本、日志、截图、备份），不纳入交付与提交
+_dev/
+
+# 日志与本地产物
+*.log
+*.tmp
+*.bak
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 敏感文件（密钥与私钥）
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+id_rsa*
+id_ed25519*
+.ssh/
