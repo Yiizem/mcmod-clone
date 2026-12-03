@@ -480,10 +480,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .pyin-head .mode{margin-left:auto;display:flex;gap:0;border:none;border-radius:6px;overflow:hidden}
 .pyin-head .mode a{font-size:12px;color:var(--dim);padding:3px 14px;background:#fff;text-decoration:none}
 .pyin-head .mode a.on{color:#fff;background:var(--green2)}
-.pinyin{display:flex;flex-wrap:wrap;gap:0;padding:10px 0 2px;border-top:none}
-.pinyin a{display:inline-flex;min-width:30px;height:26px;align-items:center;justify-content:center;background:#f2f6ee;color:#3E7B2C;border-radius:4px;font-size:12px;text-decoration:none;padding:0 6px}
-.pinyin a:hover{background:var(--green2);color:#fff}
-.pinyin a.on{background:#3E7B2C;color:#fff;font-weight:bold}
+.pinyin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0;padding:10px 0 8px;border-top:none}
+.pinyin a{display:inline-flex;min-width:32px;height:32px;align-items:center;justify-content:center;background:transparent;color:#1E3A6B;border-radius:0;font-size:14px;text-decoration:none;padding:0 2px;position:relative}
+.pinyin a:hover{color:#1E73BE}
+.pinyin a.on{background:#1E73BE;color:#fff;font-weight:bold}
+.pinyin a.on::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#1E73BE;border-bottom:0}
 .pyin-list{list-style:none;margin:12px 0 0;padding:0;border-top:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px}
 .pyin-list li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:none;font-size:12px;color:#444;min-width:0;overflow:hidden}
 .pyin-list li .py{color:var(--orange);flex:none;font-size:11px;width:52px}
