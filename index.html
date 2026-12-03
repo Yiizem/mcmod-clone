@@ -626,6 +626,31 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
 .np-grid a:hover{text-decoration:underline;color:#0066CC}
 
+
+/* 全站页脚品牌区：动态史莱姆 Logo（原站 logo_dynamic.gif），布局对齐原站 */
+.footer{background:#F4F8FB;padding:70px 0 14px;margin-top:10px;border-top:1px solid rgba(0,0,0,.06)}
+.footer .frame{display:flex;justify-content:space-between;font-size:12px;color:#888}
+.footer .foot-main{display:flex;align-items:flex-start;gap:40px}
+.footer .foot-brand{flex:0 0 485px;max-width:485px}
+.footer .brand-logo{display:block;width:265px}
+.footer .brand-logo img{display:block;width:265px;height:172px;margin-bottom:30px}
+.footer .brand-desc{margin:0;max-width:485px;font-size:14px;line-height:26px;color:#6F8BA4;text-align:left}
+.footer .foot-links{flex:1;display:flex;gap:30px;padding-bottom:0;border-bottom:0;margin-bottom:0}
+.footer .foot-links dl{font-size:16px;color:#6F8BA4}
+.footer .foot-links dl dt{font-size:16px;font-weight:400;color:#3B566E;line-height:30px;margin:15px 0}
+.footer .foot-links dl dd{line-height:32px;margin:0}
+.footer .foot-links a{color:#0066CC;font-size:16px}
+.footer .foot-links a:hover{color:var(--green2)}
+.footer .frame:not(.foot-main){margin-top:26px;font-size:13px;color:#6F8BA4}
+.footer .copy-line{flex:1}
+.footer .foot-sub{display:block;margin-top:6px;color:#7D8790}
+.footer a{color:inherit}
+@media (max-width:1279px){
+  .footer .foot-main{flex-direction:column;gap:18px}
+  .footer .foot-brand{flex:none;max-width:100%}
+  .footer .brand-logo img{margin-bottom:18px}
+  .footer .foot-links{flex-wrap:wrap;gap:40px}
+}
 </style>
 </head>
 <body>
@@ -1521,13 +1546,24 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   </nav>
 </div></div>
 <footer class="footer">
+  <div class="frame foot-main">
+    <div class="foot-brand">
+      <a href="index.html" class="brand-logo"><img src="assets/logreg/logo_dynamic.gif" alt="mcmod-logo"></a>
+      <p class="brand-desc">MC百科 (mcmod.cn) 的目标是为玩家提供更好的环境进行MOD学习和研究，并接纳、培养更多硬核玩家。提供Minecraft(我的世界)MOD(模组)物品资料介绍、教程攻略与MOD下载，致力于提高玩家的游戏体验。</p>
+    </div>
+    <div class="foot-links">
+      <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+    </div>
+  </div>
   <div class="frame">
-    <span>© 2012-2026 MC百科 · 最大的Minecraft中文MOD百科</span>
-    <span><a href="https://link.mcmod.cn/target/aHR0cHM6Ly9zcGFjZS5iaWxpYmlsaS5jb20vNDM4MTQ3MzExL2R5bmFtaWM=" target="_blank">关于百科</a>　<a href="#" data-toast="联系方式（演示）">联系方式</a>　<a href="#" data-toast="免责声明（演示）">免责声明</a>　<a href="#" data-toast="友情链接（演示）">友情链接</a></span>
+    <span class="copy-line">©Copyright MC百科 2013-2026 mcmod.cn | 鄂ICP备11010313号-2</span>
+    <span>鄂公网安备 42030302000264号</span>
   </div>
   <div class="frame foot-sub">
     <span>本站为 MC百科 首页的复刻演示，仅用于网页设计学习。</span>
-    <span><a href="#" data-toast="备案信息（演示）">沪ICP备XXXXXX号</a></span>
   </div>
 </footer>
 
