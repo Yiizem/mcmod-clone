@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 学号：24001010430 姓名：孟思颐佳 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - MC百科|最大的Minecraft中文MOD百科</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%236B4E2E'/%3E%3Crect x='1' y='1' width='14' height='5' fill='%237CBD3F'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%238FD04F'/%3E%3Crect x='4' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23573E22'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23482F15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/iconfont/iconfont.css">
+<style>
+:root{--bg:#fff;--panel:#fff;--line:rgba(0,0,0,.10);--green:#7CBD3F;--green2:#3E7B2C;--text:#333;--dim:#9AA0A0;--orange:#E8962A;--blue:#4C7FE0;--red:#E0603A;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--green2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.frame{width:1200px;margin:0 auto;position:relative}
+.top-nav{
+  position:sticky;top:0;z-index:40;
+  background:#3D454C;
+  border-bottom:none;
+}
+.top-nav .inner{display:flex;align-items:center;height:49px}
+.logo{
+  display:flex;align-items:center;gap:7px;margin-right:22px;
+  font-weight:bold;font-size:18px;letter-spacing:1px;color:#ffffff;
+}
+.logo svg{flex:none}
+.navs{display:flex;align-items:center;gap:0;flex:1;padding-left:25px}
+.def-nav{
+  display:flex;align-items:center;justify-content:center;width:100px;height:48px;
+  font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+  color:#D8D8D8;border-radius:0;padding:0;text-align:center;
+}
+.def-nav:hover{color:#ECECEC;background:#323A40}
+.def-nav.on{color:#EEEEEE;background:#323A40;font-weight:700}
+.pulldown-nav.on{color:#EEEEEE}
+.def-nav.on::after{content:none}
+.pulldown-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;height:48px;font-size:16px;font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;color:#D8D8D8;border-radius:0;padding:0;cursor:pointer;text-decoration:none}
+.pulldown-nav::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(135deg);transition:transform .15s}
+.pulldown-nav:hover{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav{color:#ECECEC;background:#323A40}
+.dropdown-wrap.open .pulldown-nav::after,.pulldown-nav:hover::after{transform:rotate(-45deg)}
+.dropdown-wrap{position:relative}
+.dropdown{
+  display:none;position:absolute;left:0;top:100%;width:624px;z-index:50;
+  background:#ffffff;border:none;border-radius:8px;padding:14px 12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  flex-direction:row;justify-content:center;align-items:flex-start;gap:0;
+}
+.dropdown-wrap:hover .dropdown{display:flex}
+.dropdown-wrap.open .dropdown{display:flex}
+.dropdown a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:6px;font-size:13px;text-decoration:none;color:#333;white-space:nowrap;width:150px;flex:none}
+.dropdown a:hover{background:rgba(124,189,63,.14);color:var(--green2)}
+.dropdown a img{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:#CFD6C9;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-dropdown{
+  display:none;position:absolute;right:0;top:100%;margin-top:8px;
+  background:#242939;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;
+}
+.search-dropdown.open{display:flex;gap:8px;align-items:center}
+.search-dropdown input{
+  width:240px;height:36px;border:none;border-radius:6px;padding:0 12px;
+  font-size:14px;background:#fff;color:#333;outline:none;
+}
+.search-dropdown button{
+  height:36px;padding:0 16px;border:none;border-radius:6px;
+  background:var(--green2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.search-dropdown button:hover{background:var(--green)}
+.login{color:var(--green2);font-size:14px;padding:6px 4px}
+.login:hover{color:var(--green2)}
+.play-hero{--bx:0px;position:relative;height:204px;overflow:hidden;background:#3a4a2c}
+.play-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:translate3d(var(--bx),0,0) scale(1.06);transition:transform .2s ease-out}
+.play-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.26));pointer-events:none}
+.hero-in{position:relative;z-index:2;text-align:center;padding-top:50px}
+.hero-in .slogan{position:absolute;left:150px;top:22px;font-family:"STKaiti","KaiTi","楷体",serif;font-size:24px;font-weight:bold;color:#FFD43B;transform:rotate(-12deg);text-shadow:2px 2px 0 #6E4E00,0 0 8px rgba(0,0,0,.45);letter-spacing:2px;white-space:nowrap}
+.hero-in h1{font-size:36px;color:#fff;font-weight:bold;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.hero-sub{margin-top:14px;font-size:14px;color:#F7F8FF;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.hero-sub a{color:#F7F8FF;margin-left:16px}
+.hero-sub a:hover{color:#FFD43B}
+.play-body{padding:24px 0 8px}
+.top-flex{display:flex;gap:20px;align-items:flex-start}
+.play-main{flex:1;min-width:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.blk{margin-bottom:26px}
+.blk-hd{display:flex;align-items:center;gap:7px;height:40px;margin-bottom:8px}
+.blk-hd h2{font-size:22px;color:#222;font-weight:bold;display:flex;align-items:center;gap:7px;line-height:1}
+.bh-ico{width:21px;height:21px;flex:none}
+.blk-hd .more{margin-left:auto;font-size:12px;color:#9AA0A0}
+.blk-hd .more:hover{color:var(--green2)}
+.srv-list{list-style:none}
+.srv-list li{display:flex;align-items:center;height:25px;font-size:14px;color:#333}
+.srv-list li .row{display:flex;align-items:center;min-width:0;flex:1;color:#333}
+.srv-list li .row:hover .nm{color:var(--green2)}
+.fi{width:20px;height:20px;border-radius:3px;object-fit:cover;flex:none;margin-right:5px;background:#f0f0f0}
+.fi-ph{display:inline-block;background:#f0f0f0}
+.flag{display:inline-block;width:16px;height:11px;flex:none;margin-right:7px;background:url("assets/play/cn.svg") center/cover no-repeat}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:245px;padding-right:6px}
+.num{margin-left:auto;flex:none;font-size:13px;color:#666;padding-left:8px;white-space:nowrap}
+.num-l{order:-1;margin:0 8px 0 0;color:#888}
+.num-l + .row{flex:1}
+.hot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hot-card{display:flex;align-items:center;gap:10px;padding:5px;border-radius:8px;transition:background .15s;min-width:0}
+.hot-card:hover{background:#F4F7EF}
+.hot-card img{width:62px;height:62px;border-radius:8px;object-fit:cover;flex:none;background:#f0f0f0}
+.hc-t{min-width:0}
+.hc-n{font-size:14px;color:#222;font-weight:bold;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:36px}
+.pill{display:inline-block;margin-top:3px;background:#53545A;color:#fff;font-size:12px;line-height:1.5;padding:0 8px;border-radius:10px;white-space:nowrap}
+.free-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.free-card{display:flex;align-items:center;gap:7px;padding:4px;border-radius:8px;min-width:0}
+.free-card:hover{background:#F4F7EF}
+.free-card img{width:46px;height:46px;border-radius:7px;object-fit:cover;flex:none;background:#f0f0f0}
+.free-card .hc-n{font-size:12px;max-height:32px;-webkit-line-clamp:2}
+.free-card .pill{font-size:11px;padding:0 6px}
+.ver-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ver-col{min-width:0}
+.sub{font-size:14px;color:#666;text-align:center;padding:8px 0 6px;border-bottom:1px solid #eee;margin-bottom:8px}
+.ver-list{list-style:none}
+.ver-list{list-style:none}
+.ver-item{display:flex;align-items:center;gap:12px;padding:7px 4px;border-radius:8px;min-width:0}
+.ver-item:hover{background:#F4F7EF}
+.ver-item img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#f0f0f0}
+.vi-t{display:flex;flex-direction:column;gap:5px;min-width:0;padding-bottom:2px}
+.vi-n{font-size:15px;color:#222;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-t .pill{align-self:flex-start;margin-top:0;background:#3E4247;padding:1px 10px;font-size:12px}
+.ver-list .row{display:flex;align-items:center;min-width:0;flex:1}
+.ver-list .row:hover .nm{color:var(--green2)}
+.ver-list .nm{max-width:200px}
+.ver-list .num{font-size:12px}
+.mod-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mod-col{min-width:0}
+.mod-list{list-style:none}
+.mod-item{display:flex;gap:8px;align-items:flex-start;padding:3px 0;border-radius:6px}
+.mod-item:hover{background:#F4F7EF}
+.mod-item img{width:70px;height:46px;border-radius:4px;object-fit:cover;flex:none;background:#f0f0f0}
+.mi-t{display:flex;flex-direction:column;min-width:0;padding-top:1px}
+.mi-n{font-size:12px;color:#222;font-weight:bold;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi-r{font-size:11px;color:#999;margin-top:2px;white-space:nowrap}
+.play-side{width:240px;flex:none}
+.state-box{background:#F5F5F5;border-radius:8px;padding:16px 15px 14px;font-size:13px;color:#333;line-height:2.05}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px;padding:18px 0 6px}
+.tool-grid a{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#555;white-space:nowrap}
+.tool-grid a:hover{color:var(--green2)}
+.tool-grid svg{width:26px;height:26px;color:#3F3F3F}
+.tool-grid a:hover svg{color:var(--green2)}
+.adbox{margin-top:12px;position:relative;display:block;border-radius:6px;overflow:hidden}
+.adbox img{width:100%;display:block}
+.adbox .tag{position:absolute;left:5px;top:5px;background:rgba(255,255,255,.78);color:#222;font-size:11px;line-height:1.5;padding:0 5px;border-radius:2px}
+@media(max-width:1279px){
+  .frame{width:100%;padding:0 12px}
+  .play-hero{height:170px}
+  .hero-in{padding-top:34px}
+  .hero-in h1{font-size:28px}
+  .top-flex{flex-direction:column}
+  .play-side{width:100%}
+  .two-col{grid-template-columns:1fr}
+  .hot-grid{grid-template-columns:repeat(3,1fr)}
+  .free-grid{grid-template-columns:repeat(4,1fr)}
+  .ver-cols{grid-template-columns:1fr}
+  .mod-cols{grid-template-columns:repeat(3,1fr)}
+  .foot-links{flex-wrap:wrap;gap:24px}
+}
+@media(max-width:700px){
+  .hot-grid{grid-template-columns:repeat(2,1fr)}
+  .free-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-cols{grid-template-columns:repeat(2,1fr)}
+  .hero-sub{font-size:12px}
+}
+.footer{border-top:1px solid rgba(0,0,0,.10);background:#F4F6F1;padding:18px 0 14px;margin-top:8px}
+.foot-links{display:flex;gap:70px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:12px}
+.foot-links dl{font-size:12px;color:#999}.foot-links dl dt{color:#777;font-weight:bold;margin-bottom:5px}.foot-links dl dd{line-height:1.9}.foot-links a{color:#888}.foot-links a:hover{color:var(--green2)}
+.footer .frame{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}.footer .copy-line{flex:1}.footer a{color:#888}.footer .foot-sub{margin-top:6px;color:#aaa}
+
+/* ===== 导航：整合包大下拉 ===== */
+.nav-mp{position:relative}
+.nav-mp-panel{display:none;position:absolute;left:-48px;top:48px;width:880px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 26px 22px;z-index:60;text-align:left;gap:26px}
+.nav-mp:hover .nav-mp-panel{display:flex}
+.nav-mp:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.np-col{flex:none}
+.np-col.c1{width:258px}
+.np-col.c2{width:300px}
+.np-col.c3{width:268px}
+.np-h{font-size:16px;color:#222;line-height:30px;margin-bottom:8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.np-line{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:30px;color:#0066CC}
+.np-line:hover{text-decoration:underline;color:#0066CC}
+.np-line span.np-t{color:#0066CC}
+.np-s{color:#999;font-size:12px}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-grid a{display:block;font-size:14px;color:#0066CC;line-height:30px}
+.np-grid a:hover{text-decoration:underline;color:#0066CC}
+
+
+/* ===== 找服玩页：主站 / 实用工具 大下拉 ===== */
+.nav-mp-panel.main{width:930px}
+
+/* ==== nav-tools-panel v2 ==== */
+.nav-tools{position:relative}
+.nav-tools-panel{display:none;position:absolute;left:-48px;top:48px;width:560px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.16);padding:18px 24px 22px;z-index:60;text-align:left}
+.nav-tools:hover .nav-tools-panel,.nav-tools.open .nav-tools-panel{display:block}
+.nav-tools:hover .pulldown-nav::after{transform:rotate(-45deg)}
+.nav-tools-panel .np-h{font-size:18px;line-height:36px;margin-bottom:14px;color:#222}
+.nav-tools .np-line{gap:12px;line-height:38px}
+.nav-tools .np-t{font-size:16px;color:#0066CC}
+.nav-tools .np-s{font-size:14px;color:#999;white-space:nowrap}
+/* ==== /nav-tools-panel v2 ==== */
+
+/* ===== 入驻页：登录 / 注册 ===== */
+body{background:#fff url("assets/logreg/bg-login.jpg") center bottom/cover no-repeat}
+.login.on{color:#fff;background:#7CBD3F;border-radius:4px;padding:4px 9px}
+.login.on:hover{color:#fff;background:#6DAF33}
+.logreg-bg{position:relative;height:721px;background:transparent}
+.logreg-frame{height:100%;position:relative}
+.logreg-suggest{position:absolute;left:50px;top:86px;width:666px;background:rgba(255,255,255,.75);border-radius:5px;padding:0 0 5px 15px}
+.logreg-suggest h5{font-size:24px;font-weight:400;color:#333;line-height:29px;margin-top:15px}
+.lg-b{font-size:18px;font-weight:700;color:#212529;line-height:30px;margin-top:15px}
+.lg-stat{font-size:14px;color:#777;line-height:20px}
+.lg-stat.first{margin-top:10px}
+.member{margin-top:20px;width:650px}
+.member ul{display:flex;flex-wrap:wrap;gap:10px}
+.member li{width:82px;height:82px;border:1px solid #DDD;border-radius:8px;overflow:hidden;list-style:none;background:#fff}
+.member li a{display:block;width:100%;height:100%}
+.member img{width:80px;height:80px;display:block;object-fit:cover}
+.logreg-panel{position:absolute;right:50px;top:86px;width:380px;background:rgba(255,255,255,.75);border-radius:5px;padding:15px}
+.lg-form{list-style:none}
+.lg-form li{margin-bottom:10px}
+.lg-field{display:flex;height:44px;background:#fff;border:1px solid #CED4DA;border-radius:4px;overflow:hidden}
+.lg-field:focus-within{border-color:#80BDFB;box-shadow:0 0 0 3px rgba(0,123,255,.12)}
+.lg-ico{width:40px;flex:none;display:flex;align-items:center;justify-content:center;border-right:1px solid #CED4DA;color:#6C757D}
+.lg-ico svg{width:16px;height:16px}
+.lg-field input{flex:1;min-width:0;border:0;outline:none;padding:6px 12px;font-size:20px;font-family:inherit;color:#495057;background:#fff}
+.lg-field input::placeholder{color:#ADB5BD}
+.lg-check{font-size:14px;color:#212529;display:flex;align-items:center;gap:7px;margin-bottom:0}
+.lg-check input{width:14px;height:14px;margin:0}
+.lg-sep{border-top:1px solid #D9D9D9;margin:14px 0 16px}
+.lg-actions{display:flex;align-items:center;justify-content:center;gap:12px;padding-bottom:4px}
+.lg-btn{height:38px;min-width:90px;padding:0 16px;background:#28A745;border:1px solid #28A745;border-radius:4px;color:#fff;font-size:16px;font-family:inherit;cursor:pointer}
+.lg-btn:hover{background:#218838;border-color:#1E7E34}
+.lg-link{font-size:14px;color:#4C7FE0}
+.lg-link:hover{color:#2E62C4;text-decoration:underline}
+.lg-msg{margin-top:10px;font-size:13px;line-height:1.6;color:#D93025;display:none}
+.lg-msg.show{display:block}
+.lg-msg.ok{color:#1E7E34}
+/* 注册表单：紧凑字段 */
+.lg-sp{list-style:none}
+.lg-sp li{margin-bottom:10px}
+.lg-field.sm{height:44px}
+.lg-field.sm input{font-size:16px;padding:5px 10px}
+.lg-field.sm .lg-ico{width:38px}
+.lg-mail-verify{flex:none;padding:0 11px;font-size:14px;font-family:inherit;color:#495057;background:#F8F9FA;border:0;border-left:1px solid #CED4DA;cursor:pointer;white-space:nowrap}
+.lg-mail-verify:hover{background:#EDEFF1}
+.lg-tip{font-size:12px;color:#9A9A9A;line-height:18px;margin-top:4px}
+.lg-cap{display:flex;gap:8px;align-items:center}
+.lg-cap canvas{flex:none;width:92px;height:40px;border:1px solid #CED4DA;border-radius:4px;cursor:pointer;background:#fff}
+.lg-cap .lg-field{flex:1}
+@media(max-width:1279px){
+  .logreg-bg{height:auto;padding:24px 0 34px;background-size:cover}
+  .logreg-frame{height:auto}
+  .logreg-suggest,.logreg-panel{position:static;width:100%;max-width:666px;margin:0 auto 16px}
+  .member{width:100%;max-width:650px}
+  .logreg-panel{max-width:666px}
+}
+</style>
+</head>
+<body>
+<header class="top-nav meng-nav">
+  <div class="frame inner">
+    <a class="logo" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
+        <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
+        <rect x="1" y="1" width="14" height="2" fill="#8FD04F"/>
+        <rect x="4" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="9" y="8" width="3" height="3" fill="#573E22"/>
+        <rect x="6" y="12" width="4" height="2" fill="#482F15"/>
+      </svg>
+      MC百科
+    </a>
+    <nav class="navs">
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="index.html">主站</a>
+      <div class="nav-mp-panel main">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="index.html"><span class="np-t">最新收录</span><span class="np-s">今日收录模组： 30 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">有新动态</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">审核状态</span><span class="np-s">今日审核量： 170 个</span></a>
+          <a class="np-line" href="index.html"><span class="np-t">历史编辑</span><span class="np-s">今日编辑量： 254 次</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="index.html">Forge 模组</a><a href="index.html">Fabric 模组</a>
+            <a href="index.html">1.21.1 模组</a><a href="index.html">1.20.1 模组</a>
+            <a href="index.html">1.18.2 模组</a><a href="index.html">1.16.5 模组</a>
+            <a href="index.html">1.12.2 模组</a><a href="index.html">1.7.10 模组</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="index.html">科技模组</a><a href="index.html">魔法模组</a>
+            <a href="index.html">实用模组</a><a href="index.html">冒险模组</a>
+            <a href="index.html">农业模组</a><a href="index.html">装饰模组</a>
+            <a href="index.html">辅助模组</a><a href="index.html">魔改模组</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="def-nav nav-mp">
+      <a class="pulldown-nav" href="modpacks.html">整合包</a>
+      <div class="nav-mp-panel">
+        <div class="np-col c1">
+          <div class="np-h">常用地址</div>
+          <a class="np-line" href="modpacks.html"><span class="np-t">最新收录</span><span class="np-s">今日收录整合包： 0 个</span></a>
+          <a class="np-line" href="modpacks.html"><span class="np-t">有新动态</span></a>
+        </div>
+        <div class="np-col c2">
+          <div class="np-h">版本检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">Forge 整合包</a><a href="modpacks.html">Fabric 整合包</a>
+            <a href="modpacks.html">1.21.1 整合包</a><a href="modpacks.html">1.20.1 整合包</a>
+            <a href="modpacks.html">1.18.2 整合包</a><a href="modpacks.html">1.16.5 整合包</a>
+            <a href="modpacks.html">1.12.2 整合包</a><a href="modpacks.html">1.7.10 整合包</a>
+          </div>
+        </div>
+        <div class="np-col c3">
+          <div class="np-h">元素检索</div>
+          <div class="np-grid">
+            <a href="modpacks.html">科技整合包</a><a href="modpacks.html">魔法整合包</a>
+            <a href="modpacks.html">任务整合包</a><a href="modpacks.html">剧情整合包</a>
+            <a href="modpacks.html">硬核整合包</a><a href="modpacks.html">休闲整合包</a>
+            <a href="modpacks.html">大型整合包</a><a href="modpacks.html">轻量整合包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <a class="def-nav" href="community.html">社群</a>
+      <a class="def-nav" href="servers.html">找服玩</a>
+      <div class="def-nav nav-tools" id="toolWrap">
+        <a class="pulldown-nav" href="tools.html" id="toolBtn">实用工具</a>
+        <div class="nav-tools-panel" id="toolDrop">
+          <div class="np-h">实用工具</div>
+          <a class="np-line" href="https://www.mcmod.cn/tools/cbcreator/" target="_blank" rel="noopener"><span class="np-t">命令方块指令生成器</span><span class="np-s">快速生成自定义命令方块指令</span></a>
+          <a class="np-line" href="thaumcraft-helper.html"><span class="np-t">神秘时代研究助手</span><span class="np-s">快速查找神秘时代研究笔记连线</span></a>
+          <a class="np-line" href="achievement-generator.html"><span class="np-t">进度/成就生成器</span><span class="np-s">Minecraft 进度/成就生成器工具</span></a>
+          <a class="np-line" href="calendar.html"><span class="np-t">我的世界黄历</span><span class="np-s">中国黄历 MineCraft 版</span></a>
+          <a class="np-line" href="mystic-code.html"><span class="np-t">神秘代码</span><span class="np-s">将一串内容压缩成一把钥匙</span></a>
+          <a class="np-line" href="decide.html"><span class="np-t">遇事不决</span><span class="np-s">在进退两难的情况下抛硬币或投骰子</span></a>
+        </div>
+      </div>
+      <a class="def-nav" href="features.html">特性</a>
+      <a class="def-nav" href="dictionary.html">词典</a>
+    </nav>
+    <div class="top-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" id="topSearchBtn" title="打开/关闭搜索框" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDrop">
+          <input type="text" placeholder="搜索MOD/资料/教程.." aria-label="搜索关键词">
+          <button type="button" data-toast="搜索（演示）">搜索</button>
+        </div>
+      </div>
+      <a class="login on" href="login.html">[入驻]</a>
+    </div>
+  </div>
+</header>
+
+<div class="logreg-bg">
+  <div class="frame logreg-frame">
+    <div class="logreg-suggest">
+      <h5>登录MC百科</h5>
+      <p class="lg-b">与众多 Minecraft 模组玩家交流互动</p>
+      <p class="lg-stat first">12 年总积累 1,452,884 次编辑与 149,206,860 字节。</p>
+      <p class="lg-stat">共收录 33,039 个模组，1,542 个整合包，977,634 个资料，6,782 篇教程。</p>
+      <div class="member"><ul>
+          <li><a href="#" title="金帝GOLDER"><img src="assets/logreg/members/m01.png" alt="金帝GOLDER"></a></li>
+          <li><a href="#" title="xiao_qi_zi"><img src="assets/logreg/members/m02.png" alt="xiao_qi_zi"></a></li>
+          <li><a href="#" title="DevilDante001"><img src="assets/logreg/members/m03.png" alt="DevilDante001"></a></li>
+          <li><a href="#" title="芥麦"><img src="assets/logreg/members/m04.png" alt="芥麦"></a></li>
+          <li><a href="#" title="X64RM"><img src="assets/logreg/members/m05.png" alt="X64RM"></a></li>
+          <li><a href="#" title="平心"><img src="assets/logreg/members/m06.png" alt="平心"></a></li>
+          <li><a href="#" title="Korica"><img src="assets/logreg/members/m07.png" alt="Korica"></a></li>
+          <li><a href="#" title="冰焰-龙冰"><img src="assets/logreg/members/m08.png" alt="冰焰-龙冰"></a></li>
+          <li><a href="#" title="Hileb"><img src="assets/logreg/members/m09.png" alt="Hileb"></a></li>
+          <li><a href="#" title="星落辰"><img src="assets/logreg/members/m10.png" alt="星落辰"></a></li>
+          <li><a href="#" title="一剪梅"><img src="assets/logreg/members/m11.png" alt="一剪梅"></a></li>
+          <li><a href="#" title="HfSr"><img src="assets/logreg/members/m12.png" alt="HfSr"></a></li>
+          <li><a href="#" title="路过的驱逐舰"><img src="assets/logreg/members/m13.png" alt="路过的驱逐舰"></a></li>
+          <li><a href="#" title="Surbenii"><img src="assets/logreg/members/m14.png" alt="Surbenii"></a></li>
+          <li><a href="#" title="mc开始下雪"><img src="assets/logreg/members/m15.png" alt="mc开始下雪"></a></li>
+          <li><a href="#" title="Cryghast"><img src="assets/logreg/members/m16.png" alt="Cryghast"></a></li>
+          <li><a href="#" title="Meme_K114514d"><img src="assets/logreg/members/m17.png" alt="Meme_K114514d"></a></li>
+          <li><a href="#" title="天利普贝当"><img src="assets/logreg/members/m18.png" alt="天利普贝当"></a></li>
+          <li><a href="#" title="标杆Hyucen"><img src="assets/logreg/members/m19.png" alt="标杆Hyucen"></a></li>
+          <li><a href="#" title="ein_Name"><img src="assets/logreg/members/m20.png" alt="ein_Name"></a></li>
+          <li><a href="#" title="子兰"><img src="assets/logreg/members/m21.png" alt="子兰"></a></li>
+      </ul></div>
+    </div>
+    <div class="logreg-panel">
+      <form id="loginForm" novalidate>
+        <ul class="lg-form">
+          <li>
+            <div class="lg-field">
+              <span class="lg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.9 3.4-6 7.5-6s7.5 2.1 7.5 6"/></svg></span>
+              <input type="text" id="lgUser" placeholder="初始用户名/邮箱.." autocomplete="username">
+            </div>
+          </li>
+          <li>
+            <div class="lg-field">
+              <span class="lg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="3.2"/><path d="M10.4 12.8 18 5.2M15.5 7.7l2 2M17.8 5.4l2 2"/></svg></span>
+              <input type="password" id="lgPwd" placeholder="密码.." autocomplete="current-password">
+            </div>
+          </li>
+          <li class="lg-check"><input type="checkbox" id="lgRemember"><label for="lgRemember">30天内保持登录</label></li>
+        </ul>
+        <div class="lg-sep"></div>
+        <div class="lg-actions">
+          <button class="lg-btn" type="submit">登录百科</button>
+          <a class="lg-link" href="register.html">注册</a>
+          <a class="lg-link" href="#" data-toast="忘记密码（演示）">忘记密码</a>
+        </div>
+        <p class="lg-msg" id="lgMsg"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="frame">
+    <div class="foot-links">
+      <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+    </div>
+  </div>
+  <div class="frame">
+    <span class="copy-line">©Copyright MC百科 2013-2026 mcmod.cn | 鄂ICP备11010313号-2</span>
+    <span>鄂公网安备 42030302000264号</span>
+  </div>
+  <div class="frame foot-sub">
+    <span>本站为 MC百科 登录页复刻演示，仅用于网页设计学习。</span>
+  </div>
+</footer>
+<div id="toast"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1800);}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-toast]');if(a&&a.getAttribute('data-toast')){e.preventDefault();toast(a.getAttribute('data-toast'));}});
+  var tw=document.getElementById('toolWrap');
+  document.getElementById('toolBtn').addEventListener('click',function(e){tw.classList.remove('open');});
+  document.addEventListener('click',function(e){if(!tw.contains(e.target))tw.classList.remove('open');});
+  var sw=document.getElementById('searchWrap'),sd=document.getElementById('searchDrop');
+  document.getElementById('topSearchBtn').addEventListener('click',function(e){e.stopPropagation();sd.classList.toggle('open');});
+  document.addEventListener('click',function(e){if(!sw.contains(e.target))sd.classList.remove('open');});
+
+  var form=document.getElementById('loginForm'),U=document.getElementById('lgUser'),
+      P=document.getElementById('lgPwd'),M=document.getElementById('lgMsg');
+  var preset=new URLSearchParams(location.search).get('user');
+  if(preset){U.value=preset;P.focus();}
+  function say(m,ok){M.textContent=m;M.className='lg-msg show'+(ok?' ok':'');}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var errs=[];
+    if(!U.value.trim()) errs.push('请输入用户名或邮箱。');
+    if(!P.value.trim()) errs.push('请输入密码。');
+    else if(P.value.length<6) errs.push('密码长度不能少于 6 位。');
+    if(errs.length){say(errs.join(' '),false);return;}
+    say('登录成功，正在进入个人中心…',true);
+    setTimeout(function(){location.href='profile.html';},900);
+    return;
+  });
+})();
+</script>
+
+</body>
+</html>
