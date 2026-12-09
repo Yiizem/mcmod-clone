@@ -23,7 +23,7 @@
 
 ### 发布链接
 
-- 仓库地址：**https://github.com/Yiizem/mcmod-clone**（公开，`main` 分支，44 次提交）
+- 仓库地址：**https://github.com/Yiizem/mcmod-clone**（公开，`main` 分支，提交粒度与功能一一对应）
 - 提交物清单：源码包 `24001010430-孟思颐佳.zip`；`README.md` + `agents.md`；提示词记录 `-prompt.md`（15 条）；接口文档 `-interface.md`（28 个接口）；数据库文档 `-database.md`；数据库导出 `.sql` / `.json`；演示视频；项目报告 `.docx` / `.pdf`。
 
 ## 三、技术架构
