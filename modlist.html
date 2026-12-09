@@ -617,14 +617,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   })();
 
   function bootstrap(list){ ALL=(list&&list.length)?list:FALLBACK; render(false); }
-  if(location.protocol==='file:'){ bootstrap(FALLBACK); }
-  else{
+  /* 数据源：优先本地 SQLite 接口（/api/mods），后端未启动时回落 assets/data/modlist.json */
+  function fromJson(){
     fetch('assets/data/modlist.json').then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
     }).then(bootstrap).catch(function(err){
       console.error('modlist.json 加载失败',err);
       bootstrap(FALLBACK);
     });
+  }
+  if(location.protocol==='file:'){ bootstrap(FALLBACK); }
+  else{
+    fetch('http://127.0.0.1:5000/api/mods?size=500').then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
+    }).then(function(j){
+      if(j&&j.code===0&&j.data&&j.data.items&&j.data.items.length) bootstrap(j.data.items);
+      else fromJson();
+    }).catch(fromJson);
   }
 })();
 </script>

@@ -190,7 +190,7 @@ def me():
 # ---------------- 模组 ----------------
 @app.get('/api/mods')
 def list_mods():
-    page, size = page_params(24)
+    page, size = page_params(24, 1000)   # modlist 列表页需要一次取全量做前端分页
     cat = request.args.get('cat', '').strip()
     mcver = request.args.get('mcver', '').strip()
     key = request.args.get('key', '').strip().lower()
