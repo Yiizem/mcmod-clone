@@ -680,12 +680,29 @@ msyjLoad('assets/data/detail.json').then(function(d){
       if((t+=50)>2500)return cb([]);
       setTimeout(tick,50);
     })();}
+    /* 优先走后端接口（SQLite 真实数据），后端不可用时回落站内索引 */
+    function loadMod(cb){
+      function local(){
+        waitMods(function(mods){
+          var m=null;
+          for(var i=0;i<mods.length;i++){if(String(mods[i].id)===String(id)){m=mods[i];break;}}
+          cb(m);
+        });
+      }
+      if(!window.fetch) return local();
+      fetch('http://127.0.0.1:5000/api/mods/'+encodeURIComponent(id))
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(j){
+          if(j&&j.data){
+            var d=j.data;
+            cb({id:d.id,n:d.name,e:d.ename,i:d.intro,c:d.cats||[],v:d.vers||[],api:true});
+          }else{ local(); }
+        }).catch(local);
+    }
     function E(k){return document.getElementById(k);}
     function S(k,h){var e=E(k);if(e)e.innerHTML=h;}
     function hide(sel){document.querySelectorAll(sel).forEach(function(x){x.style.display='none';});}
-    waitMods(function(mods){
-      var m=null;
-      for(var i=0;i<mods.length;i++){if(String(mods[i].id)===String(id)){m=mods[i];break;}}
+    loadMod(function(m){
       if(!m){
         document.title='条目未找到 - MC百科';
         S('dtTitle','条目未找到 <span>404</span>');
@@ -703,7 +720,7 @@ msyjLoad('assets/data/detail.json').then(function(d){
       S('dtBadges',(m.c||[]).map(function(c){return '<span class="dt-badge blue">'+esc(c)+'</span>';}).join(''));
       S('dtRow1','<span><span class="k">支持平台:</span> JAVA版 (JAVA Edition)</span>'
         +'<span><span class="k">模组元素:</span> '+esc((m.c||[]).join(' / ')||'未分类')+'</span>'
-        +'<span><span class="k">收录来源:</span> 站内模组库</span>');
+        +'<span><span class="k">收录来源:</span> '+(m.api?'SQLite 数据库':'站内索引')+'</span>');
       S('dtRow2','<span><span class="k">条目编号:</span> '+esc(m.id)+'</span>'
         +'<span><span class="k">支持版本:</span> '+esc((m.v||[]).slice(0,6).join('、')||'暂无')+'</span>');
       S('dtTags','');

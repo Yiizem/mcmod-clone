@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   var D = window.MC_AI;
+  var hist = [];   // 多轮对话历史，交给 /api/chat 拼接上下文
   if (!D || !D.mods || window.__mcAiReady) return;
   window.__mcAiReady = 1;
 
@@ -508,9 +509,39 @@
       if (!text) return;
       addUser(text);
       input.value = '';
-      var r;
-      try { r = reply(text); } catch (e) { r = { text: '我这边出了点小问题，换个问法再试试。' }; }
-      addBot(r.text, r.items, r.chips, r.more);
+
+      var tip = typingBubble(), done = false;
+      function finish(r) {
+        if (done) return;
+        done = true;
+        if (tip && tip.parentNode) tip.parentNode.removeChild(tip);
+        addBot(r.text, r.items, r.chips, r.more);
+      }
+      function local() {
+        var r;
+        try { r = reply(text); } catch (e) { r = { text: '我这边出了点小问题，换个问法再试试。' }; }
+        finish(r);
+      }
+
+      /* 先问后端大模型；后端没起或没配 Key 时回落本地规则引擎 */
+      if (!window.fetch) { local(); return; }
+      var timer = setTimeout(local, 15000);
+      try {
+        fetch('http://127.0.0.1:5000/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: hist.slice(-6) })
+        }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            clearTimeout(timer);
+            var d = j && j.data;
+            if (d && d.reply) {
+              hist.push({ role: 'user', content: text });
+              hist.push({ role: 'assistant', content: d.reply });
+              finish({ text: d.reply, items: [], chips: [], more: null });
+            } else { local(); }
+          }).catch(function () { clearTimeout(timer); local(); });
+      } catch (e) { clearTimeout(timer); local(); }
     }
 
     form.addEventListener('submit', function (e) {

@@ -101,6 +101,7 @@
   }
 
   function paginate(table, key) {
+    if (table.hasAttribute('data-remote')) return;  // 后端分页的表由 admin-dash.js 负责
     var cells = cellsOf(table), cols = colsOf(table);
     var rows = Math.ceil(cells.length / cols);
     var total = Math.max(1, Math.ceil(rows / PER_PAGE));

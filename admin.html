@@ -272,6 +272,28 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .meng-gate-box .acts{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .meng-gate-box .acts .meng-btn{display:inline-block;line-height:32px;padding:0 16px;text-decoration:none;border-radius:6px;font-size:13px}
 
+/* 数据看板 */
+.dash-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.dash-head h2{margin:0;font-size:16px;color:#2b2f33;font-weight:600}
+.dash-src{font-size:12px;color:#9aa1ab}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dash-box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
+.dash-box.wide{grid-column:1 / -1}
+.dash-box h3{margin:0 0 12px;font-size:13px;color:#6b7280;font-weight:500}
+.dash-empty{color:#b0b5bd;font-size:12px;margin:20px 0;text-align:center}
+.dash-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.dash-bar .lb{width:52px;color:#5a6570;flex:none;text-align:right}
+.dash-bar .track{display:block;flex:1;height:14px;background:#f2f4f7;border-radius:7px;overflow:hidden}
+.dash-bar .fill{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#8fc96a,#5f9f2e);transition:width .5s}
+.dash-bar .vl{width:34px;color:#4a4f57;flex:none}
+.dash-col{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:6px}
+.dash-col .item{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.dash-col .bar{width:100%;max-width:42px;background:linear-gradient(180deg,#8fc96a,#5f9f2e);border-radius:4px 4px 0 0;transition:height .5s}
+.dash-col .v{font-size:11px;color:#4a4f57;margin-bottom:3px}
+.dash-col .k{font-size:11px;color:#8a8f99;margin-top:6px;white-space:nowrap}
+.dash-trend svg{display:block;width:100%;height:180px}
+.dash-legend{display:flex;justify-content:space-between;font-size:11px;color:#8a8f99;margin-top:4px}
+
 
 /* 全站页脚品牌区：动态史莱姆 Logo（原站 logo_dynamic.gif），布局对齐原站 */
 .footer{background:#F4F8FB;padding:70px 0 14px;margin-top:10px;border-top:1px solid rgba(0,0,0,.06)}
@@ -383,10 +405,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div class="meng-admin frame">
   <div class="meng-stat-row">
-    <div class="meng-stat"><div class="num">1,206</div><div class="lb">收录内容总数</div></div>
-    <div class="meng-stat"><div class="num">17</div><div class="lb">待审核内容</div></div>
-    <div class="meng-stat"><div class="num">318</div><div class="lb">注册用户</div></div>
-    <div class="meng-stat"><div class="num">26</div><div class="lb">今日新增</div></div>
+    <div class="meng-stat"><div class="num" id="kpiMods">1,206</div><div class="lb">收录模组总数</div></div>
+    <div class="meng-stat"><div class="num" id="kpiPending">17</div><div class="lb">待审核内容</div></div>
+    <div class="meng-stat"><div class="num" id="kpiUsers">318</div><div class="lb">注册用户</div></div>
+    <div class="meng-stat"><div class="num" id="kpiCats">26</div><div class="lb">分类数量</div></div>
   </div>
 
   <div class="meng-admin-grid">
@@ -396,8 +418,21 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <a href="javascript:void(0)" data-ptab data-panel="user">用户管理</a>
       <a href="javascript:void(0)" data-ptab data-panel="comment">评论管理</a>
       <a href="javascript:void(0)" data-ptab data-panel="cat">分类管理</a>
+      <a href="javascript:void(0)" data-ptab data-panel="dash">数据看板</a>
       <a href="javascript:void(0)" data-ptab data-panel="setting">系统设置</a>
     </nav>
+
+    <div class="meng-card" data-panel-card="dash" hidden>
+      <div class="dash-head">
+        <h2>运营数据看板</h2>
+        <span class="dash-src" id="dashSrc">数据源：本地 SQLite 数据库（/api/stats）</span>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-box"><h3>模组分类分布</h3><div id="dashCats" class="dash-chart"><p class="dash-empty">加载中…</p></div></div>
+        <div class="dash-box"><h3>游戏版本覆盖</h3><div id="dashVers" class="dash-chart"><p class="dash-empty">加载中…</p></div></div>
+        <div class="dash-box wide"><h3>近 6 个月评论量趋势</h3><div id="dashTrend" class="dash-chart"><p class="dash-empty">加载中…</p></div></div>
+      </div>
+    </div>
 
     <div class="meng-card" data-panel-card="content">
       <div class="meng-toolbar">
@@ -829,6 +864,7 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
 
 <!--mc-admin-pro-->
 <script src="assets/js/admin-pro.js"></script>
+<script src="assets/js/admin-dash.js"></script>
 <!--mc-ai-->
 <script src="assets/js/ai-index.js"></script>
 <script src="assets/js/ai-assistant.js"></script>
