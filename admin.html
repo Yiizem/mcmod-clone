@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!DOCTYPE html>
-<html lang="zh-CN">
 <head>
 <!-- 学号：24001010430 姓名：孟思颐佳 -->
 <meta charset="UTF-8">
@@ -285,6 +283,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .meng-set label{width:120px;flex:none;font-size:13px;color:#666}
 .meng-set input,.meng-set select{width:280px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font-size:13px;font-family:inherit;color:#333;background:#fff}
 .meng-set .tip{font-size:12px;color:var(--green2)}
+.meng-edit{width:100%;padding:5px 8px;border:1px solid var(--green);border-radius:4px;font-size:13px;font-family:inherit;color:#333}
 </style>
 <body>
 <header class="top-nav meng-nav">
@@ -590,16 +589,60 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
     var b = e.target.closest('.meng-table button[data-act]');
     if(!b) return;
     var op = b.closest('.meng-op'), td = op.parentNode, act = b.getAttribute('data-act');
+    // 收集本行前 4 个单元格（表格为扁平 td 结构）
+    var cells = [], prev = td;
+    for(var i = 0; i < 4; i++){
+      prev = prev.previousElementSibling;
+      if(!prev || prev.classList.contains('th')) break;
+      cells.unshift(prev);
+    }
     if(act === 'del'){
-      var row = td.parentNode, cells = [];
-      var prev = td;
-      for(var i = 0; i < 4; i++){ prev = prev.previousElementSibling; if(!prev || prev.classList.contains('th')) break; cells.push(prev); }
       cells.forEach(function(c){ c.remove(); });
       td.remove();
       return;
     }
-    td.innerHTML = '<span class="meng-status ' + (act === 'pass' ? 'ok' : 'no') + '">' +
-                   (act === 'pass' ? '已通过' : '已驳回') + '</span>';
+    // 行内已有状态列就改状态列，否则把操作列变为状态
+    var statusCell = null;
+    cells.forEach(function(c){ if(c.querySelector('.meng-status')) statusCell = c; });
+
+    if(act === 'pass' || act === 'reject'){
+      var pass = act === 'pass';
+      var html = '<span class="meng-status ' + (pass ? 'ok' : 'no') + '">' +
+                 (pass ? '已通过' : '已驳回') + '</span>';
+      if(statusCell) statusCell.innerHTML = html;
+      td.innerHTML = html;
+      return;
+    }
+
+    if(act === 'mute' || act === 'unmute'){
+      var muting = act === 'mute';
+      if(statusCell) statusCell.innerHTML = '<span class="meng-status ' + (muting ? 'no' : 'ok') + '">' +
+                                            (muting ? '已禁言' : '正常') + '</span>';
+      td.innerHTML = '<div class="meng-op"><button class="' + (muting ? 'pass' : '') + '" data-act="' +
+                     (muting ? 'unmute' : 'mute') + '">' + (muting ? '解封' : '禁言') + '</button></div>';
+      return;
+    }
+
+    if(act === 'edit'){
+      var nameCell = cells[0];
+      if(!nameCell) return;
+      if(b.textContent.trim() === '保存'){
+        var inp = nameCell.querySelector('input');
+        var v = inp ? inp.value.trim() : '';
+        nameCell.textContent = v || b.getAttribute('data-old') || nameCell.textContent;
+        b.textContent = '编辑';
+        b.classList.remove('pass');
+      }else{
+        var old = nameCell.textContent.trim();
+        b.setAttribute('data-old', old);
+        nameCell.innerHTML = '<input class="meng-edit" value="' + old.replace(/"/g, '&quot;') + '">';
+        b.textContent = '保存';
+        b.classList.add('pass');
+        var ip = nameCell.querySelector('input');
+        if(ip){ ip.focus(); ip.select(); }
+      }
+      return;
+    }
   });
 
   document.addEventListener('click', function(e){
