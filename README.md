@@ -203,7 +203,8 @@ http://127.0.0.1:8765/index.html
 
 ## 八、命名规范
 
-- **布局选择器**：个人自定义的 `id` / `class` 以姓的拼音前缀 `meng-` 开头（如 `meng-rel`、`meng-rel-item`、`meng-comment`、`meng-table`）；页面沿用原站通用的业务缩写类名保持不变。
+- **布局选择器**：个人自定义的 `id` / `class` 以姓的拼音前缀 `meng-` 开头。全站骨架容器已统一加前缀，覆盖 18 页共享的头部、主体、页脚共 26 个类：`meng-top-nav`、`meng-frame`、`meng-inner`、`meng-navs`、`meng-top-right`、`meng-search-wrap`、`meng-search-dropdown`、`meng-pulldown-nav`、`meng-def-nav`、`meng-nav-tools`、`meng-nav-tools-panel`、`meng-nav-mp`、`meng-nav-mp-panel`、`meng-logo`、`meng-dropdown-wrap`、`meng-dropdown`、`meng-main`、`meng-main-col`、`meng-content`、`meng-content-main`、`meng-footer`、`meng-foot-main`、`meng-foot-brand`、`meng-brand-logo`、`meng-brand-desc`、`meng-foot-links`、`meng-copy-line`、`meng-foot-sub`。业务类（卡片、列表项、状态类）沿用原站缩写的短类名，便于与原站结构对照。
+- **改名方式**：`_dev/scripts/prefix_layout.py` 一次性同步 HTML 属性、`<style>` 选择器、`<script>` 选择器字符串三处，幂等可重复执行；改后 `_dev/check_layout.py` 校验容器宽度 1200、导航高 49、下拉与页脚交互均正常。
 - **变量与函数**：使用有意义的驼峰命名（如 `msyjLoad`、`msyjEsc`、`switchTab`），避免无意义的单字母或拼音缩写堆砌。
 - **文件与目录**：页面文件使用英文名，图片等资源按模块放入独立目录，不使用中文目录名与中文文件名。
 - **实名标注**：每页标题或文件注释中含完整学号 `24001010430` 与姓名 `孟思颐佳`。
