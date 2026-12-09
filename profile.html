@@ -382,15 +382,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="frow"><label>邮箱</label><input type="email" value="student@example.edu.cn"></div>
           <div class="frow"><label>性别</label><select><option>保密</option><option>女</option><option>男</option></select></div>
           <div class="frow"><label>地区</label><input type="text" value="辽宁 · 大连"></div>
-          <button class="meng-btn solid meng-submit" data-toast="资料已保存（演示）">保存资料</button>
+          <button class="meng-btn solid meng-submit" data-toast="资料已保存">保存资料</button>
         </div>
       </div>
 
       <div class="meng-card">
         <div class="meng-tabs">
-          <a href="#" class="on" data-toast="收藏（演示）">我的收藏</a>
-          <a href="#" data-toast="帖子（演示）">我的帖子</a>
-          <a href="#" data-toast="评论（演示）">我的评论</a>
+          <a href="javascript:void(0)" class="on" data-ptab>我的收藏</a>
+          <a href="javascript:void(0)" data-ptab>我的帖子</a>
+          <a href="javascript:void(0)" data-ptab>我的评论</a>
         </div>
         <div class="meng-myitem">
           <img src="assets/modpack/covers/1039.jpg" alt="工业先锋">
@@ -438,9 +438,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
     <div class="foot-links">
       <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
-      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
-      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
-      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="https://mcmod.readthedocs.io/zh/latest/" target="_blank" rel="noopener">百科帮助</a></dd><dd><a href="https://www.mcmod.cn/log/" target="_blank" rel="noopener">开发日志</a></dd><dd><a href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="https://link.mcmod.cn/target/bilibili" target="_blank" rel="noopener">B站</a></dd><dd><a href="https://link.mcmod.cn/target/weibo" target="_blank" rel="noopener">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="https://bbs.mcmod.cn/forum.php?mod=forumdisplay&fid=52" target="_blank" rel="noopener">意见反馈</a></dd><dd><a href="mailto:admin@mcmod.cn" target="_blank" rel="noopener">电子邮件</a></dd><dd><a href="https://www.mcmod.cn/about/" target="_blank" rel="noopener">友链申请</a></dd></dl>
     </div>
   </div>
   <div class="frame">
@@ -475,6 +475,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   if(nb) nb.addEventListener('click', go);
   if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
 })();
+</script>
+
+<script>
+/* 个人中心 tab：切换高亮 */
+document.addEventListener('click',function(e){
+  var p=e.target.closest('[data-ptab]');
+  if(!p)return;
+  e.preventDefault();
+  var box=p.parentNode;
+  Array.prototype.forEach.call(box.children,function(x){
+    if(x.hasAttribute&&x.hasAttribute('data-ptab'))x.classList.remove('on');
+  });
+  p.classList.add('on');
+});
 </script>
 </body>
 </html>

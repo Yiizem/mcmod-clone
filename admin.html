@@ -367,11 +367,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   <div class="meng-admin-grid">
     <nav class="meng-menu">
       <a href="profile.html">返回个人中心</a>
-      <a href="#" class="on" data-toast="内容管理（演示）">内容管理</a>
-      <a href="#" data-toast="用户管理（演示）">用户管理</a>
-      <a href="#" data-toast="评论管理（演示）">评论管理</a>
-      <a href="#" data-toast="分类管理（演示）">分类管理</a>
-      <a href="#" data-toast="系统设置（演示）">系统设置</a>
+      <a href="javascript:void(0)" class="on" data-ptab>内容管理</a>
+      <a href="javascript:void(0)" data-ptab>用户管理</a>
+      <a href="javascript:void(0)" data-ptab>评论管理</a>
+      <a href="javascript:void(0)" data-ptab>分类管理</a>
+      <a href="javascript:void(0)" data-ptab>系统设置</a>
     </nav>
 
     <div class="meng-card">
@@ -381,20 +381,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <option>全部状态</option><option>已通过</option><option>待审核</option><option>已驳回</option>
         </select>
         <span class="spacer"></span>
-        <button class="meng-btn" data-toast="导出列表（演示）">导出</button>
+        <button class="meng-btn" id="mengExport">导出</button>
       </div>
 
       <div class="meng-table">
         <div class="th">标题</div><div class="th">类型</div><div class="th">作者</div><div class="th">提交时间</div><div class="th">操作</div>
 
         <div class="td">机械动力使用心得与自动化流水线分享</div><div class="td">帖子</div><div class="td">AlexAlpha</div><div class="td">2026-11-23</div>
-        <div class="td"><div class="meng-op"><button class="pass" data-toast="已通过（演示）">通过</button><button data-toast="已驳回（演示）">驳回</button></div></div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="reject">驳回</button></div></div>
 
         <div class="td">[IF] 工业先锋 附属兼容性补充</div><div class="td">模组</div><div class="td">QQ酱375979</div><div class="td">2026-11-22</div>
         <div class="td"><span class="meng-status wait">待审核</span></div>
 
         <div class="td">森罗物语：厨房汤锅配方表</div><div class="td">教程</div><div class="td">QQ酱375979</div><div class="td">2026-11-22</div>
-        <div class="td"><div class="meng-op"><button class="pass" data-toast="已通过（演示）">通过</button><button data-toast="已驳回（演示）">驳回</button></div></div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="reject">驳回</button></div></div>
 
         <div class="td">神秘时代研究笔记连线勘误</div><div class="td">教程</div><div class="td">fightbt</div><div class="td">2026-11-21</div>
         <div class="td"><span class="meng-status ok">已通过</span></div>
@@ -403,7 +403,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <div class="td"><span class="meng-status no">已驳回</span></div>
 
         <div class="td">G键合成表 快捷键说明更新</div><div class="td">模组</div><div class="td">Hardy20151226</div><div class="td">2026-11-19</div>
-        <div class="td"><div class="meng-op"><button class="pass" data-toast="已通过（演示）">通过</button><button data-toast="删除（演示）">删除</button></div></div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="del">删除</button></div></div>
       </div>
     </div>
   </div>
@@ -417,9 +417,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
     <div class="foot-links">
       <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
-      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
-      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
-      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="https://mcmod.readthedocs.io/zh/latest/" target="_blank" rel="noopener">百科帮助</a></dd><dd><a href="https://www.mcmod.cn/log/" target="_blank" rel="noopener">开发日志</a></dd><dd><a href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="https://link.mcmod.cn/target/bilibili" target="_blank" rel="noopener">B站</a></dd><dd><a href="https://link.mcmod.cn/target/weibo" target="_blank" rel="noopener">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="https://bbs.mcmod.cn/forum.php?mod=forumdisplay&fid=52" target="_blank" rel="noopener">意见反馈</a></dd><dd><a href="mailto:admin@mcmod.cn" target="_blank" rel="noopener">电子邮件</a></dd><dd><a href="https://www.mcmod.cn/about/" target="_blank" rel="noopener">友链申请</a></dd></dl>
     </div>
   </div>
   <div class="frame">
@@ -456,7 +456,7 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
   list.forEach(function(p){
     var act;
     if(p.actions&&p.actions.length){
-      act='<div class="meng-op">'+p.actions.map(function(a,i){var cls=i===0?'pass':'';return '<button class="'+cls+'" data-toast="'+msyjEsc(a)+'（演示）">'+msyjEsc(a)+'</button>';}).join('')+'</div>';
+      act='<div class="meng-op">'+p.actions.map(function(a,i){var cls=i===0?'pass':'';var k=(a==='通过')?'pass':((a==='驳回')?'reject':'del');return '<button class="'+cls+'" data-act="'+k+'">'+msyjEsc(a)+'</button>';}).join('')+'</div>';
     }else{act='<span class="meng-status '+p.status+'">'+msyjEsc(p.statusText)+'</span>';}
     ['<div class="td">'+msyjEsc(p.title)+'</div>','<div class="td">'+msyjEsc(p.type)+'</div>','<div class="td">'+msyjEsc(p.author)+'</div>','<div class="td">'+msyjEsc(p.date)+'</div>','<div class="td">'+act+'</div>']
       .forEach(function(c){t.insertAdjacentHTML('beforeend',c);});
@@ -474,6 +474,56 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
   function go(){ var v=ni?ni.value.trim():''; location.href='modlist.html'+(v?'?key='+encodeURIComponent(v):''); }
   if(nb) nb.addEventListener('click', go);
   if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+})();
+</script>
+
+<script>
+/* 后台：导出 CSV / 审核操作 / 菜单切换 */
+(function(){
+  var btn = document.getElementById('mengExport');
+  if(btn) btn.addEventListener('click', function(){
+    var table = document.querySelector('.meng-table');
+    if(!table) return;
+    var heads = [].map.call(table.querySelectorAll('.th'), function(x){ return x.textContent.trim(); });
+    var rows = [], cur = [];
+    [].forEach.call(table.children, function(el){
+      if(el.classList.contains('th')) return;
+      cur.push('"' + el.textContent.trim().replace(/"/g, '""') + '"');
+      if(cur.length === heads.length){ rows.push(cur.join(',')); cur = []; }
+    });
+    var csv = '\ufeff' + heads.join(',') + '\n' + rows.join('\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = '内容列表.csv';
+    a.click();
+  });
+
+  document.querySelector('.meng-table').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-act]');
+    if(!b) return;
+    var op = b.closest('.meng-op'), td = op.parentNode, act = b.getAttribute('data-act');
+    if(act === 'del'){
+      var row = td.parentNode, cells = [];
+      var prev = td;
+      for(var i = 0; i < 4; i++){ prev = prev.previousElementSibling; if(!prev || prev.classList.contains('th')) break; cells.push(prev); }
+      cells.forEach(function(c){ c.remove(); });
+      td.remove();
+      return;
+    }
+    td.innerHTML = '<span class="meng-status ' + (act === 'pass' ? 'ok' : 'no') + '">' +
+                   (act === 'pass' ? '已通过' : '已驳回') + '</span>';
+  });
+
+  document.addEventListener('click', function(e){
+    var p = e.target.closest('[data-ptab]');
+    if(!p) return;
+    e.preventDefault();
+    var box = p.parentNode;
+    [].forEach.call(box.children, function(x){
+      if(x.hasAttribute && x.hasAttribute('data-ptab')) x.classList.remove('on');
+    });
+    p.classList.add('on');
+  });
 })();
 </script>
 </body>

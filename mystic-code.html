@@ -325,7 +325,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <body>
 <header class="top-nav meng-nav">
   <div class="frame inner">
-    <a class="logo" href="#" title="回到页面顶部" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
+    <a class="logo"href="javascript:void(0)" title="回到页面顶部" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
       <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
         <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
         <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
@@ -409,16 +409,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <div class="sc-wrap">
   <div class="sc-tags">
     <span class="cap">深入探索</span>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">预购主机游戏</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">报名数学课程</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">咨询网络安全</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">挑选数码产品</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">选购电动工具</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">查阅在线词典</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习计算机课</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习外语课程</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">学习编程课程</a>
-    <a class="sc-tag" href="#" data-toast="外链标签仅作展示（演示）">比较宽带套餐</a>
+    <span class="sc-tag" title="仅作展示">预购主机游戏</span>
+    <span class="sc-tag" title="仅作展示">报名数学课程</span>
+    <span class="sc-tag" title="仅作展示">咨询网络安全</span>
+    <span class="sc-tag" title="仅作展示">挑选数码产品</span>
+    <span class="sc-tag" title="仅作展示">选购电动工具</span>
+    <span class="sc-tag" title="仅作展示">查阅在线词典</span>
+    <span class="sc-tag" title="仅作展示">学习计算机课</span>
+    <span class="sc-tag" title="仅作展示">学习外语课程</span>
+    <span class="sc-tag" title="仅作展示">学习编程课程</span>
+    <span class="sc-tag" title="仅作展示">比较宽带套餐</span>
   </div>
 
   <div class="sc-tabbar">
@@ -482,17 +482,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <div class="sc-t-title">工具短评：</div>
     <div class="sc-chan">
       <span>选择频道:</span>
-      <a class="sc-chan-a on" href="#" data-chan="1">[ 喷泉广场 ]</a>
-      <a class="sc-chan-a" href="#" data-chan="2">冒险者公会</a>
-      <a class="sc-chan-a" href="#" data-chan="3">丛林神庙</a>
+      <a class="sc-chan-a on"href="javascript:void(0)" data-chan="1">[ 喷泉广场 ]</a>
+      <a class="sc-chan-a"href="javascript:void(0)" data-chan="2">冒险者公会</a>
+      <a class="sc-chan-a"href="javascript:void(0)" data-chan="3">丛林神庙</a>
     </div>
     <div class="sc-tipbar">小贴士：MC百科官方不会在短评回复中发布MOD下载，非官方MOD下载中可能包含魔改包或木马文件！请支持 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[官方正版下载]</a> 与 <a href="https://www.mcmod.cn/download/" target="_blank" rel="noopener">[MC百科正版下载]</a> 。</div>
       <div class="sc-pager">
-        <a class="sc-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
-        <a class="sc-pg" href="#" data-toast="第 2 页（演示）">2</a>
-        <a class="sc-pg" href="#" data-toast="第 3 页（演示）">3</a>
-        <a class="sc-pg" href="#" data-toast="下一页（演示）">下一页</a>
-        <a class="sc-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <a class="sc-pg on disabled" href="javascript:void(0)" data-pg>1</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>2</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>3</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>下一页</a>
+        <a class="sc-pg disabled" href="javascript:void(0)" data-pg>尾页</a>
         <span class="sc-pgstat">当前 1 / 24 页　共有 478 条</span>
       </div>
     <ul class="sc-cms">
@@ -501,7 +501,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">焚燒冬天·墨白言靈</span><span class="sc-ctime">2年前</span></div>
             <div class="sc-say"><p>[ 回复 压缩咸鱼 的短评： 唯一就是没法删评（ ]</p><p>怪不得很多本该删掉的短评居然还活着）</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -509,7 +509,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">焚燒冬天·墨白言靈</span><span class="sc-ctime">2年前</span></div>
             <div class="sc-say"><p>[ 回复 成分不明者 的短评： nya~ ]</p><p>喵呜（）</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -517,7 +517,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">成分不明者</span><span class="sc-ctime">3年前</span></div>
             <div class="sc-say"><p>nya~</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -525,7 +525,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">压缩咸鱼</span><span class="sc-ctime">3年前</span></div>
             <div class="sc-say"><p>[ 回复 3.14159265358979 的短评： 测试测试 ]</p><p>唯一就是没法删评（</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -533,7 +533,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
             <div class="sc-say"><p>测试测试</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -541,7 +541,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
             <div class="sc-say"><p>[ 回复 Shining Cube 的短评： #eIfpzvG无提取码（有好康的） ]</p><p>azzz，回错人了</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -549,7 +549,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">3.14159265358979</span><span class="sc-ctime">3年前</span></div>
             <div class="sc-say"><p>[ 回复 Shining Cube 的短评： #eIfpzvG无提取码（有好康的） ]</p><p>这是什么</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
         <li class="sc-cm">
@@ -557,16 +557,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="sc-body">
             <div class="sc-meta"><span class="sc-name">Shining Cube</span><span class="sc-ctime">4年前</span></div>
             <div class="sc-say"><p>#eIfpzvG</p><p>无提取码（有好康的）</p></div>
-            <a class="sc-reply" href="#" data-toast="回复功能为演示占位">回复此楼</a>
+            <a class="sc-reply" href="login.html" title="登录后可回复">回复此楼</a>
           </div>
         </li>
     </ul>
       <div class="sc-pager">
-        <a class="sc-pg on" href="#" data-toast="已经是第一页了（演示）">1</a>
-        <a class="sc-pg" href="#" data-toast="第 2 页（演示）">2</a>
-        <a class="sc-pg" href="#" data-toast="第 3 页（演示）">3</a>
-        <a class="sc-pg" href="#" data-toast="下一页（演示）">下一页</a>
-        <a class="sc-pg" href="#" data-toast="尾页（演示）">尾页</a>
+        <a class="sc-pg on disabled" href="javascript:void(0)" data-pg>1</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>2</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>3</a>
+        <a class="sc-pg" href="javascript:void(0)" data-pg>下一页</a>
+        <a class="sc-pg disabled" href="javascript:void(0)" data-pg>尾页</a>
         <span class="sc-pgstat">当前 1 / 24 页　共有 478 条</span>
       </div>
   </div>
@@ -581,9 +581,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
     <div class="foot-links">
       <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
-      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
-      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
-      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="https://mcmod.readthedocs.io/zh/latest/" target="_blank" rel="noopener">百科帮助</a></dd><dd><a href="https://www.mcmod.cn/log/" target="_blank" rel="noopener">开发日志</a></dd><dd><a href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="https://link.mcmod.cn/target/bilibili" target="_blank" rel="noopener">B站</a></dd><dd><a href="https://link.mcmod.cn/target/weibo" target="_blank" rel="noopener">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="https://bbs.mcmod.cn/forum.php?mod=forumdisplay&fid=52" target="_blank" rel="noopener">意见反馈</a></dd><dd><a href="mailto:admin@mcmod.cn" target="_blank" rel="noopener">电子邮件</a></dd><dd><a href="https://www.mcmod.cn/about/" target="_blank" rel="noopener">友链申请</a></dd></dl>
     </div>
   </div>
   <div class="frame">
@@ -726,6 +726,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   if(nb) nb.addEventListener('click', go);
   if(ni) ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
 })();
+</script>
+
+<script>
+/* 分页按钮：仅切换高亮（列表数据为静态演示，不换页） */
+document.addEventListener('click',function(e){
+  var p=e.target.closest('[data-pg]');
+  if(!p||p.classList.contains('disabled'))return;
+  e.preventDefault();
+  var box=p.parentNode;
+  Array.prototype.forEach.call(box.children,function(x){
+    if(x.hasAttribute&&x.hasAttribute('data-pg'))x.classList.remove('on');
+  });
+  p.classList.add('on');
+});
 </script>
 </body>
 </html>

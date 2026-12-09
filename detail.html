@@ -442,7 +442,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <body>
 <header class="top-nav meng-nav">
   <div class="frame inner">
-    <a class="logo" href="#" title="回到页面顶部" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
+    <a class="logo"href="javascript:void(0)" title="回到页面顶部" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
       <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
         <rect x="1" y="1" width="14" height="14" fill="#6B4E2E"/>
         <rect x="1" y="1" width="14" height="5" fill="#7CBD3F"/>
@@ -532,7 +532,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <div class="dt-bt">模组属性评比<em id="dtRateN"></em></div>
         <svg class="dt-radar" id="dtRadar" viewBox="0 0 240 212"></svg>
         <div class="dt-bars" id="dtBars"></div>
-        <div class="dt-cta"><button data-toast="登录后可参与评比（演示）">登录并评比</button></div>
+        <div class="dt-cta"><button onclick="location.href='login.html'">登录并评比</button></div>
       </div>
       <div class="dt-block"><div class="dt-bt">管理组</div><div class="dt-members" id="dtAdmins"></div></div>
       <div class="dt-block"><div class="dt-bt">编辑组<em id="dtEditN"></em></div><div class="dt-members" id="dtEditors"></div></div>
@@ -558,11 +558,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <div class="dt-idx" id="dtIdx"></div>
           <div class="dt-stat" id="dtStat"></div>
           <div class="dt-acts">
-            <a href="#" data-toast="编辑模组（演示）">编辑模组</a><a href="#" data-toast="新建日志（演示）">新建日志</a>
-            <a href="#" data-toast="新建资料（演示）">新建资料</a><a href="#" data-toast="新建教程（演示）">新建教程</a>
-            <a href="#" data-toast="上传JSON（演示）">上传JSON</a><a href="#" data-toast="发起讨论（演示）">发起讨论</a>
+            <a href="login.html" >编辑模组</a><a href="login.html" >新建日志</a>
+            <a href="login.html" >新建资料</a><a href="login.html" >新建教程</a>
+            <a href="login.html" >上传JSON</a><a href="https://bbs.mcmod.cn/forum.php?mod=forumdisplay&fid=31" target="_blank" rel="noopener" >发起讨论</a>
           </div>
-          <button class="dt-dl" data-toast="下载本模组（演示）">下载本模组</button>
+          <button class="dt-dl" onclick="window.open('https://www.mcmod.cn/class/2021.html#download','_blank')">下载本模组</button>
         </div>
       </div>
 
@@ -570,7 +570,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="dt-sec"><h2>各版本支持情况</h2><div id="dtSupport"></div></div>
       <div class="dt-sec"><h2>物品/方块<em id="dtItemsN"></em></h2><div class="dt-items" id="dtItems"></div></div>
       <div class="dt-sec"><h2>合成表<em>代表性配方</em></h2><div class="dt-recs" id="dtRecipes"></div></div>
-      <div class="dt-sec"><h2>更新日志<a class="more" href="#" data-toast="更新日志列表（演示）">更多 ›</a></h2><div id="dtLogs"></div></div>
+      <div class="dt-sec"><h2>更新日志<a class="more" href="https://www.mcmod.cn/class/2021.html" target="_blank" rel="noopener" >更多 ›</a></h2><div id="dtLogs"></div></div>
       <div class="dt-sec"><h2>最新评论</h2><div id="dtComments"></div></div>
       <div class="dt-sec"><h2>相关推荐</h2><div class="dt-rel" id="dtRel"></div></div>
     </section>
@@ -585,9 +585,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
     <div class="foot-links">
       <dl><dt>百科导航</dt><dd><a href="index.html">百科主站</a></dd><dd><a href="community.html">百科社群</a></dd><dd><a href="servers.html">找服玩</a></dd></dl>
-      <dl><dt>关于百科</dt><dd><a href="#" data-toast="百科帮助（演示）">百科帮助</a></dd><dd><a href="#" data-toast="开发日志（演示）">开发日志</a></dd><dd><a href="#" data-toast="捐赠百科（演示）">捐赠百科</a></dd></dl>
-      <dl><dt>关注百科</dt><dd><a href="#" data-toast="B站（演示）">B站</a></dd><dd><a href="#" data-toast="微博（演示）">微博</a></dd></dl>
-      <dl><dt>联系百科</dt><dd><a href="#" data-toast="意见反馈（演示）">意见反馈</a></dd><dd><a href="#" data-toast="电子邮件（演示）">电子邮件</a></dd><dd><a href="#" data-toast="友链申请（演示）">友链申请</a></dd></dl>
+      <dl><dt>关于百科</dt><dd><a href="https://mcmod.readthedocs.io/zh/latest/" target="_blank" rel="noopener">百科帮助</a></dd><dd><a href="https://www.mcmod.cn/log/" target="_blank" rel="noopener">开发日志</a></dd><dd><a href="https://www.mcmod.cn/donate/" target="_blank" rel="noopener">捐赠百科</a></dd></dl>
+      <dl><dt>关注百科</dt><dd><a href="https://link.mcmod.cn/target/bilibili" target="_blank" rel="noopener">B站</a></dd><dd><a href="https://link.mcmod.cn/target/weibo" target="_blank" rel="noopener">微博</a></dd></dl>
+      <dl><dt>联系百科</dt><dd><a href="https://bbs.mcmod.cn/forum.php?mod=forumdisplay&fid=52" target="_blank" rel="noopener">意见反馈</a></dd><dd><a href="mailto:admin@mcmod.cn" target="_blank" rel="noopener">电子邮件</a></dd><dd><a href="https://www.mcmod.cn/about/" target="_blank" rel="noopener">友链申请</a></dd></dl>
     </div>
   </div>
   <div class="frame">
@@ -675,7 +675,7 @@ msyjLoad('assets/data/detail.json').then(function(d){
     var abbr={'官方':'官','CurseForge':'CF','Modrinth':'MR','GitHub':'GH','WIKI':'WI','Discord':'DC','Crowdin':'CR','YouTube':'YT','Patreon':'PA','MCBBS':'BS','Maven':'MV'};
     set('dtLinks',(d.links||[]).map(function(l){
       var tag=abbr[l.name]||l.name.slice(0,2);
-      return '<a href="#" data-toast="'+esc(l.name)+'（演示）" title="'+esc(l.name)+'"><i>'+esc(tag)+'</i>'+(l.n>1?'<em>'+l.n+'</em>':'')+'</a>';
+      return '<a href="https://www.mcmod.cn/class/'+(d.id||2021)+'.html" target="_blank" rel="noopener" title="'+esc(l.name)+'"><i>'+esc(tag)+'</i>'+(l.n>1?'<em>'+l.n+'</em>':'')+'</a>';
     }).join(''));
     /* 支持版本 */
     set('dtVers','<span class="k" style="color:#888">支持的MC版本:</span> '+(d.versions||[]).map(function(v){
@@ -686,7 +686,7 @@ msyjLoad('assets/data/detail.json').then(function(d){
     /* 开发者 */
     set('dtDevs','<span class="k" style="color:#888">Mod作者/开发团队('+(d.devCount||(d.devs||[]).length)+'):</span> '
       +(d.devs||[]).map(function(x){
-        return '<a href="#" data-toast="'+esc(x.name)+'（演示）"><img src="assets/review/rv1.png" alt=""><span>'+esc(x.name)+'</span>'+(x.role?'<i>'+esc(x.role)+'</i>':'')+'</a>';
+        return '<a href="https://bbs.mcmod.cn/home.php?mod=space&username='+encodeURIComponent(x.name)+'" target="_blank" rel="noopener"><img src="assets/review/rv1.png" alt=""><span>'+esc(x.name)+'</span>'+(x.role?'<i>'+esc(x.role)+'</i>':'')+'</a>';
       }).join(''));
     set('dtPacks','有 <b style="color:#333">'+ (d.packs||0) +'</b> 个已收录的整合包使用了 机械动力 (Create) 。 <a href="modpacks.html">整合包检索</a>');
 
@@ -733,7 +733,7 @@ msyjLoad('assets/data/detail.json').then(function(d){
 
     /* 成员头像占位 */
     function members(arr,cnt){return (arr||[]).map(function(m){
-      return '<a href="#" data-toast="'+esc(m)+'（演示）"><img src="assets/review/'+((m.charCodeAt(0)%2)?'rv2.png':'rv1.png')+'" alt=""><span>'+esc(m)+'</span></a>';
+      return '<a href="https://bbs.mcmod.cn/home.php?mod=space&username='+encodeURIComponent(m)+'" target="_blank" rel="noopener"><img src="assets/review/'+((m.charCodeAt(0)%2)?'rv2.png':'rv1.png')+'" alt=""><span>'+esc(m)+'</span></a>';
     }).join('') || '<div style="color:#999;font-size:12px;padding:6px">暂无</div>';}
     var devs=d.devs||[];
     var admins=(d.adminMembers&&d.adminMembers.length)?d.adminMembers:devs.slice(0,2).map(function(x){return x.name;});
@@ -778,7 +778,7 @@ msyjLoad('assets/data/detail.json').then(function(d){
         if(!list.length) return '';
         shown+=list.length;
         return '<div class="dt-sub"><b>'+esc(s.name)+'</b><div class="list">'+list.map(function(it){
-          return '<a class="dt-it" href="#" data-toast="'+esc(it.name)+' 资料页（演示）" title="'+esc(it.name)+' '+esc(it.en)+'">'
+          return '<a class="dt-it" href="https://search.mcmod.cn/s?key='+encodeURIComponent(it.name||'')+'" target="_blank" rel="noopener" title="'+esc(it.name)+' '+esc(it.en)+'">'
             +'<img src="'+esc(it.icon)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span>'+esc(it.name)+'</span></a>';
         }).join('')+'</div></div>';
       }).join('');
