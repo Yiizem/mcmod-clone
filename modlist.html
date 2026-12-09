@@ -416,7 +416,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   <div class="ml-filter">
     <div class="ml-group">
       <div class="ml-title">模组元素:</div>
-      <div class="ml-opts" id="catOpts"><span class="ml-opt on" data-cat="">全部</span><span class="ml-opt ml-cat" data-cat="科技"><img src="assets/cat/icon_cat_科技.png" alt="">科技</span><span class="ml-opt ml-cat" data-cat="魔法"><img src="assets/cat/icon_cat_魔法.png" alt="">魔法</span><span class="ml-opt ml-cat" data-cat="冒险"><img src="assets/cat/icon_cat_冒险.png" alt="">冒险</span><span class="ml-opt ml-cat" data-cat="农业"><img src="assets/cat/icon_cat_农业.png" alt="">农业</span><span class="ml-opt ml-cat" data-cat="装饰"><img src="assets/cat/icon_cat_装饰.png" alt="">装饰</span><span class="ml-opt ml-cat" data-cat="实用"><img src="assets/cat/icon_cat_实用.png" alt="">实用</span><span class="ml-opt ml-cat" data-cat="辅助"><img src="assets/cat/icon_cat_辅助.png" alt="">辅助</span><span class="ml-opt ml-cat" data-cat="LIB"><img src="assets/cat/icon_cat_LIB.png" alt="">LIB</span></div>
+      <div class="ml-opts" id="catOpts"><span class="ml-opt on" data-cat="">全部</span><span class="ml-opt ml-cat" data-cat="科技"><img src="assets/cat/icon_cat_tech.png" alt="">科技</span><span class="ml-opt ml-cat" data-cat="魔法"><img src="assets/cat/icon_cat_magic.png" alt="">魔法</span><span class="ml-opt ml-cat" data-cat="冒险"><img src="assets/cat/icon_cat_adventure.png" alt="">冒险</span><span class="ml-opt ml-cat" data-cat="农业"><img src="assets/cat/icon_cat_agriculture.png" alt="">农业</span><span class="ml-opt ml-cat" data-cat="装饰"><img src="assets/cat/icon_cat_decor.png" alt="">装饰</span><span class="ml-opt ml-cat" data-cat="实用"><img src="assets/cat/icon_cat_utility.png" alt="">实用</span><span class="ml-opt ml-cat" data-cat="辅助"><img src="assets/cat/icon_cat_assist.png" alt="">辅助</span><span class="ml-opt ml-cat" data-cat="LIB"><img src="assets/cat/icon_cat_LIB.png" alt="">LIB</span></div>
     </div>
     <div class="ml-group">
       <div class="ml-title">模组版本:</div>
@@ -497,7 +497,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       return '<img src="assets/modlist/item/'+id+'.png" width="32" height="32" alt="'+esc(it.t)+'" loading="lazy">';
     }).join('');
     var title=m.name+(m.ename?' '+m.ename:'');
-    return '<a class="mp-card" href="https://www.mcmod.cn/class/'+m.id+'.html" target="_blank" rel="noopener" title="'+esc(title)+'">'
+    return '<a class="mp-card" href="detail.html?id='+m.id+'" title="'+esc(title)+'">'
       + '<span class="mp-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="16.5" x2="12" y2="11"/><circle cx="12" cy="7.6" r="1.15" fill="#fff" stroke="none"/></svg></span>'
       + '<div class="mp-tip">'+esc(m.intro||'暂无简介')+'</div>'
       + '<div class="mp-cover"><img src="'+cover+'" alt="'+esc(title)+'" loading="lazy"></div>'

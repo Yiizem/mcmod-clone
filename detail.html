@@ -436,9 +436,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .dt-rel img{width:100%;height:104px;object-fit:cover;border-radius:3px;border:1px solid #eee;display:block}
 .dt-rel .n{margin-top:5px;line-height:1.4;height:34px;overflow:hidden}
 .dt-rel .r{color:#888;font-size:11px}
-@media(max-width:1280px){.dt{width:100%}.dt-grid{flex-direction:column}.dt-left{width:100%;display:flex;flex-wrap:wrap;gap:12px}.dt-block{width:100%}.dt-score{width:100%;border-left:0;border-top:1px solid #f0f0f0;padding-top:10px}}
+@media(max-width:1280px){.dt{width:100%}.dt-grid{flex-direction:column}.dt-left{width:100%;display:flex;flex-wrap:wrap;gap:12px}.dt-block{width:100%}.dt-score{width:100%;border-left:0;border-top:1px solid #f0f0f0;padding-top:10px}.dt-head{flex-direction:column}}
 
 </style>
+<style>
+/* 详情页 ?id= 传参简版补充样式 */
+.dt-tip{background:#f7faf4;border-left:3px solid #7ac142;padding:10px 14px;color:#5d6b55;font-size:13px;border-radius:0 6px 6px 0;margin-top:12px;line-height:1.7}
+.dt-back{display:inline-block;margin-top:12px;color:#4f8c26;font-size:13px}
+.dt-back:hover{text-decoration:underline}
+.dt-vers b.dt-ver{display:inline-block;margin:0 6px 6px 0;padding:2px 8px;border-radius:4px;background:#f0f6ea;color:#4f7a33;font-size:12px;font-weight:400}
+.dt-tags a.dt-tagx{background:#f2f4f7;border-radius:12px;padding:3px 10px;color:#5a6570;font-size:12px;line-height:18px}
+.dt-tags a.dt-tagx:hover{background:#e8f3dd;color:#4f7a33}
+.dt-links a.dt-linkx{width:auto;height:26px;line-height:26px;padding:0 12px;border-radius:13px;font-size:12px}
+</style>
+</head>
 <body>
 <header class="top-nav meng-nav">
   <div class="frame inner">
@@ -658,6 +669,70 @@ msyjLoad('assets/data/detail.json').then(function(d){
   function set(id,html){var e=el(id);if(e)e.innerHTML=html;}
   function load(url){if(location.protocol==='file:'){return Promise.resolve(window.DETAIL_FALLBACK);}return fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
 
+
+  /* ===== URL 传参：?id= 决定渲染哪个条目（无参默认 2021 机械动力）===== */
+  var MENG_QID=(function(){try{var v=new URLSearchParams(location.search).get('id');return v?String(v).replace(/\D/g,''):'';}catch(e){return '';}})();
+
+  /* 简版渲染：非 2021 的条目用站内 index 数据渲染，深数据（物品/合成/日志）仅机械动力完整收录 */
+  function mengRenderSimple(id){
+    function waitMods(cb){var t=0;(function tick(){
+      if(window.MC_AI&&window.MC_AI.mods)return cb(window.MC_AI.mods);
+      if((t+=50)>2500)return cb([]);
+      setTimeout(tick,50);
+    })();}
+    function E(k){return document.getElementById(k);}
+    function S(k,h){var e=E(k);if(e)e.innerHTML=h;}
+    function hide(sel){document.querySelectorAll(sel).forEach(function(x){x.style.display='none';});}
+    waitMods(function(mods){
+      var m=null;
+      for(var i=0;i<mods.length;i++){if(String(mods[i].id)===String(id)){m=mods[i];break;}}
+      if(!m){
+        document.title='条目未找到 - MC百科';
+        S('dtTitle','条目未找到 <span>404</span>');
+        S('dtBadges','');
+        S('dtRow1','');S('dtRow2','');S('dtTags','');S('dtLinks','');S('dtVers','');
+        S('dtIntro','<p>站内没有编号为 '+esc(id)+' 的模组条目，可能是链接写错了，或者这条资料尚未收录。</p>'
+          +'<p><a class="dt-back" href="modlist.html">返回模组列表 ›</a></p>');
+        hide('.dt-vote');hide('.dt-devs');hide('.dt-packs');hide('#dtIdx');hide('#dtStat');
+        hide('.dt-radar');hide('.dt-bars');hide('.dt-score');
+        document.querySelectorAll('.dt-sec').forEach(function(sec,i){if(i>0)sec.style.display='none';});
+        return;
+      }
+      document.title=m.n+(m.e?' ('+m.e+')':'')+' - MC百科';
+      S('dtTitle',esc(m.n)+(m.e?' <span>'+esc(m.e)+'</span>':''));
+      S('dtBadges',(m.c||[]).map(function(c){return '<span class="dt-badge blue">'+esc(c)+'</span>';}).join(''));
+      S('dtRow1','<span><span class="k">支持平台:</span> JAVA版 (JAVA Edition)</span>'
+        +'<span><span class="k">模组元素:</span> '+esc((m.c||[]).join(' / ')||'未分类')+'</span>'
+        +'<span><span class="k">收录来源:</span> 站内模组库</span>');
+      S('dtRow2','<span><span class="k">条目编号:</span> '+esc(m.id)+'</span>'
+        +'<span><span class="k">支持版本:</span> '+esc((m.v||[]).slice(0,6).join('、')||'暂无')+'</span>');
+      S('dtTags','');
+      S('dtLinks','<a class="dt-linkx" href="https://www.mcmod.cn/class/'+encodeURIComponent(m.id)+'.html" target="_blank" rel="noopener">前往原站条目 ↗</a>');
+      var bcCat=document.querySelectorAll('.dt-bc a')[1], bcCur=document.querySelector('.dt-bc .cur');
+      if(bcCat){
+        var cn=(m.c&&m.c[0])?m.c[0]:'';
+        bcCat.textContent=(cn?cn+'Mod':'模组列表');
+        bcCat.href='modlist.html'+(cn?'?cat='+encodeURIComponent(cn):'');
+      }
+      if(bcCur)bcCur.textContent=m.n+(m.e?' ('+m.e+')':'');
+      S('dtVers',(m.v||[]).map(function(v){return '<b class="dt-ver">'+esc(v)+'</b>';}).join('')||'<b class="dt-ver">暂无</b>');
+      S('dtIntro','<p>'+esc(m.i||'该模组暂无简介。')+'</p>'
+        +'<p class="dt-tip">本站为课程复刻演示：机械动力条目收录了完整的物品、合成表与更新日志，'
+        +'其它条目仅保留列表级简要信息。完整资料请前往原站条目查看。</p>'
+        +'<p><a class="dt-back" href="modlist.html">‹ 返回模组列表</a></p>');
+      S('dtScore','—');
+      hide('.dt-vote');hide('.dt-devs');hide('.dt-packs');
+      hide('.dt-radar');hide('.dt-bars');
+      hide('.dt-left');hide('.dt-score');
+      document.querySelectorAll('.dt-sec').forEach(function(sec,i){if(i>0)sec.style.display='none';});
+      var cv=document.querySelector('.dt-cover img');
+      if(cv){cv.src='assets/detail/cover.jpg';cv.alt=m.n+' 封面';}
+      var dl=document.querySelector('.dt-dl');
+      if(dl)dl.onclick=function(){window.open('https://www.mcmod.cn/class/'+m.id+'.html','_blank');};
+    });
+  }
+
+  if(MENG_QID && MENG_QID!=='2021'){ mengRenderSimple(MENG_QID); return; }
   load('assets/data/detail.json').then(function(d){
     /* 头部 */
     var badgeColor={'活跃':'on','开源':'on','科技':'blue','资源':'amber','能源':'amber','存储':'amber','物流':'blue','道具':'teal','红石':'red','食物':'red','模型':'purple','指南':'on','破坏':'red','建材':'brown','指令':'purple'};
