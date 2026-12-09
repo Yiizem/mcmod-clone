@@ -672,8 +672,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   function clear(){
     try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(e){}
   }
-  function save(name,keep){
-    var d=JSON.stringify({name:name,keep:!!keep,ts:Date.now()});
+  function save(name,keep,extra){
+    var rec={name:name,keep:!!keep,ts:Date.now()};
+    if(extra){for(var k in extra){rec[k]=extra[k];}}
+    var d=JSON.stringify(rec);
     try{
       if(keep){ localStorage.setItem(KEY,d); sessionStorage.removeItem(KEY); }
       else{ sessionStorage.setItem(KEY,d); localStorage.removeItem(KEY); }

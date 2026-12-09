@@ -240,7 +240,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .meng-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .meng-toolbar input{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit}
 .meng-toolbar .spacer{flex:1}
-.meng-table{display:grid;grid-template-columns:1.6fr .8fr .9fr .9fr .8fr;gap:0}
+.meng-table{display:grid;grid-template-columns:1.6fr .8fr .9fr .9fr .8fr;gap:0;min-height:196px;align-content:start}
 .meng-table .th,.meng-table .td{padding:11px 10px;font-size:13px;border-bottom:1px solid var(--line)}
 .meng-table .th{color:var(--dim);font-size:12px;border-bottom:1px solid var(--line)}
 .meng-table .td{color:#444}
@@ -251,6 +251,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .meng-op{display:flex;gap:8px}
 .meng-op button{font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid var(--line);background:#fff;color:#555}
 .meng-op .pass{color:var(--green2);border-color:var(--green)}
+
+/* 表格分页条 */
+.meng-pager{display:flex;align-items:center;gap:6px;padding:14px 2px 2px;flex-wrap:wrap}
+.meng-pager .pg-info{font-size:12px;color:#8a8f99;margin-right:auto}
+.meng-pager .pg-btn{min-width:30px;height:28px;padding:0 9px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12px;color:#4a4f57;cursor:pointer;font-family:inherit;transition:all .15s}
+.meng-pager .pg-btn:hover:not(:disabled){border-color:var(--green);color:var(--green2)}
+.meng-pager .pg-btn.cur{background:var(--green);border-color:var(--green);color:#fff}
+.meng-pager .pg-btn:disabled{opacity:.4;cursor:not-allowed}
+.meng-pager .pg-gap{color:#b0b5bd;font-size:12px;padding:0 2px}
+.meng-admin-user{font-size:12px;color:var(--dim)}
+
+/* 未登录 / 无权限遮罩 */
+.meng-gate{position:fixed;inset:0;background:rgba(24,30,24,.55);display:flex;align-items:center;justify-content:center;z-index:9999}
+.meng-gate-box{background:#fff;border-radius:14px;padding:30px 34px;max-width:410px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.meng-gate-box .gi{width:52px;height:52px;border-radius:50%;background:#F0F7EA;color:var(--green2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.meng-gate-box h2{margin:0 0 8px;font-size:18px;color:#2b2f33}
+.meng-gate-box p{margin:0 0 6px;font-size:13px;line-height:1.7;color:#6b7280}
+.meng-gate-box p.sub{color:#9aa1ab;font-size:12px}
+.meng-gate-box .acts{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.meng-gate-box .acts .meng-btn{display:inline-block;line-height:32px;padding:0 16px;text-decoration:none;border-radius:6px;font-size:13px}
 
 
 /* 全站页脚品牌区：动态史莱姆 Logo（原站 logo_dynamic.gif），布局对齐原站 */
@@ -764,8 +784,10 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
   function clear(){
     try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(e){}
   }
-  function save(name,keep){
-    var d=JSON.stringify({name:name,keep:!!keep,ts:Date.now()});
+  function save(name,keep,extra){
+    var rec={name:name,keep:!!keep,ts:Date.now()};
+    if(extra){for(var k in extra){rec[k]=extra[k];}}
+    var d=JSON.stringify(rec);
     try{
       if(keep){ localStorage.setItem(KEY,d); sessionStorage.removeItem(KEY); }
       else{ sessionStorage.setItem(KEY,d); localStorage.removeItem(KEY); }
@@ -805,6 +827,8 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
 })();
 </script>
 
+<!--mc-admin-pro-->
+<script src="assets/js/admin-pro.js"></script>
 <!--mc-ai-->
 <script src="assets/js/ai-index.js"></script>
 <script src="assets/js/ai-assistant.js"></script>

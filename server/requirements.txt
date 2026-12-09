@@ -1,0 +1,4 @@
+# 后端依赖（仅 Flask + requests，数据库用 Python 标准库 sqlite3）
+# 安装：pip install -r server/requirements.txt
+Flask>=3.0
+requests>=2.31

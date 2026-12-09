@@ -16,9 +16,15 @@ desktop.ini
 # 敏感文件（密钥与私钥）
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.pfx
 id_rsa*
 id_ed25519*
 .ssh/
+
+# 后端运行时产物（本地数据库由 server/db.py 首次启动自动生成并灌入种子）
+server/data/
+__pycache__/
+*.pyc

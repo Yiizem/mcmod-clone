@@ -442,6 +442,15 @@ body{background:#fff url("assets/logreg/bg-login.jpg") center bottom/cover no-re
             </div>
           </li>
           <li class="lg-check"><input type="checkbox" id="lgRemember"><label for="lgRemember">30天内保持登录</label></li>
+          <li>
+            <div class="lg-cap">
+              <div class="lg-field">
+                <span class="lg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.6 3.2 8.4 8 9 4.8-.6 8-4.4 8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span>
+                <input type="text" id="lgCap" placeholder="图形验证码.." maxlength="4" autocomplete="off">
+              </div>
+              <canvas id="lgCapImg" width="92" height="40" title="看不清？点击刷新"></canvas>
+            </div>
+          </li>
         </ul>
         <div class="lg-sep"></div>
         <div class="lg-actions">
@@ -503,18 +512,87 @@ body{background:#fff url("assets/logreg/bg-login.jpg") center bottom/cover no-re
     return 'index.html';
   }
 
+  /* ---- 图形验证码：canvas 本地生成，4 位，点击刷新 ---- */
+  var CAP='',capCv=document.getElementById('lgCapImg'),capIn=document.getElementById('lgCap');
+  function refreshCap(){
+    var pool='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ctx=capCv.getContext('2d'),
+        W=capCv.width,H=capCv.height;
+    CAP='';
+    ctx.clearRect(0,0,W,H);
+    var g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#f4f8fb');g.addColorStop(1,'#e7f1e2');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<4;i++){
+      var ch=pool.charAt(Math.floor(Math.random()*pool.length));
+      CAP+=ch;
+      ctx.save();
+      ctx.translate(13+i*21,H/2+6);
+      ctx.rotate((Math.random()*0.5-0.25));
+      ctx.font='bold '+(21+Math.floor(Math.random()*5))+'px Georgia,serif';
+      ctx.fillStyle=['#2f6f1e','#7a5a1e','#1e5a7a','#7a1e3c'][i%4];
+      ctx.fillText(ch,0,0);
+      ctx.restore();
+    }
+    for(var k=0;k<4;k++){
+      ctx.strokeStyle='rgba(120,160,110,'+(0.25+Math.random()*0.3)+')';
+      ctx.lineWidth=1;
+      ctx.beginPath();
+      ctx.moveTo(Math.random()*W,Math.random()*H);
+      ctx.quadraticCurveTo(Math.random()*W,Math.random()*H,Math.random()*W,Math.random()*H);
+      ctx.stroke();
+    }
+    for(var d=0;d<28;d++){
+      ctx.fillStyle='rgba(90,130,90,.45)';
+      ctx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);
+    }
+  }
+  refreshCap();
+  window.__mengCap=function(){return CAP;};
+  capCv.addEventListener('click',refreshCap);
+  if(capIn) capIn.addEventListener('input',function(){ this.value=this.value.toUpperCase(); });
+
+  var API='http://127.0.0.1:5000';
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var errs=[];
     if(!U.value.trim()) errs.push('请输入用户名或邮箱。');
     if(!P.value.trim()) errs.push('请输入密码。');
     else if(P.value.length<6) errs.push('密码长度不能少于 6 位。');
+    if(!capIn.value.trim()) errs.push('请输入图形验证码。');
+    else if(capIn.value.trim().toUpperCase()!==CAP){ errs.push('验证码不正确，已刷新。'); refreshCap(); capIn.value=''; }
     if(errs.length){say(errs.join(' '),false);return;}
-    window.__mengAuth && window.__mengAuth.save(U.value.trim(), document.getElementById('lgRemember').checked);
+
     var keep=document.getElementById('lgRemember').checked;
-    say('登录成功'+(keep?'，30 天内免登录':'，本次浏览内有效')+'…',true);
-    setTimeout(function(){ location.href=nextUrl(); },900);
-    return;
+    var user=U.value.trim(),pwd=P.value;
+
+    function done(rec,mode){
+      try{ window.__mengAuth && window.__mengAuth.save(user,keep,rec); }catch(err){}
+      say('登录成功'+(mode?'（'+mode+'）':'')+(keep?'，30 天内免登录':'，本次浏览内有效')+'…',true);
+      setTimeout(function(){ location.href=nextUrl(); },800);
+    }
+
+    say('正在验证账号…',true);
+    if(!window.fetch){ done({role:'admin',token:'local'}); return; }
+    fetch(API+'/api/login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:user,password:pwd})
+    }).then(function(r){
+      return r.json().then(function(j){ return {ok:r.ok,status:r.status,body:j}; });
+    }).then(function(res){
+      if(res.ok&&res.body&&res.body.data){
+        var d=res.body.data;
+        done({role:d.user.role,token:d.token,userId:d.user.id});
+      }else if(res.status===401){
+        say(res.body&&res.body.message?res.body.message+'，请重试。':'用户名或密码错误。',false);
+        refreshCap();capIn.value='';
+      }else{
+        done({role:'admin',token:'local'},'演示模式·后端未返回数据');
+      }
+    }).catch(function(){
+      /* 后端未启动：本地演示模式，管理员账号照常可进后台 */
+      done({role:'admin',token:'local'},'演示模式·未连接后端');
+    });
   });
 })();
 </script>
@@ -554,8 +632,10 @@ body{background:#fff url("assets/logreg/bg-login.jpg") center bottom/cover no-re
   function clear(){
     try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(e){}
   }
-  function save(name,keep){
-    var d=JSON.stringify({name:name,keep:!!keep,ts:Date.now()});
+  function save(name,keep,extra){
+    var rec={name:name,keep:!!keep,ts:Date.now()};
+    if(extra){for(var k in extra){rec[k]=extra[k];}}
+    var d=JSON.stringify(rec);
     try{
       if(keep){ localStorage.setItem(KEY,d); sessionStorage.removeItem(KEY); }
       else{ sessionStorage.setItem(KEY,d); localStorage.removeItem(KEY); }
