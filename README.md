@@ -9,7 +9,7 @@
 - **选题**：PC 网站模仿与设计（非手机 APP / 小程序）
 - **页面数量**：18 个交付页面
 - **开发方式**：原生 HTML5 + CSS3 + 原生 JavaScript（ES6），未使用 Bootstrap、jQuery、Vue、React、Tailwind 等第三方框架或 UI 库
-- **后端**：Flask 3.1 + 本地 SQLite 3（`server/`），提供 27 个 REST 接口
+- **后端**：Flask 3.1 + 本地 SQLite 3（`server/`），提供 28 个 REST 接口
 
 ## 二、学生信息
 
@@ -20,6 +20,11 @@
 | 课程 | 高级网页设计 I |
 
 每个页面的网页标题或文件注释中均包含完整的学号与姓名。
+
+### 发布链接
+
+- 仓库地址：**https://github.com/Yiizem/mcmod-clone**（公开，`main` 分支，44 次提交）
+- 提交物清单：源码包 `24001010430-孟思颐佳.zip`；`README.md` + `agents.md`；提示词记录 `-prompt.md`（15 条）；接口文档 `-interface.md`（28 个接口）；数据库文档 `-database.md`；数据库导出 `.sql` / `.json`；演示视频；项目报告 `.docx` / `.pdf`。
 
 ## 三、技术架构
 
@@ -74,7 +79,7 @@
 │   ├── intro/                 # 介绍页素材与用户头像
 │   └── …（其余分类图片目录）
 ├── server/                     # 后端：Flask + SQLite（见第七节）
-│   ├── app.py                  # 27 个 REST 接口
+│   ├── app.py                  # 28 个 REST 接口
 │   ├── db.py                   # 建表、种子导入、密码哈希
 │   ├── llm.py                  # 大模型调用与站内检索回落
 │   ├── schema.sql              # 建表语句
@@ -282,3 +287,4 @@ http://127.0.0.1:8765/index.html
 - 读项目根 `.env` 的 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`，调 OpenAI 兼容的 `/chat/completions`；系统提示词约束"简体中文、150 字内、优先给站内相对链接、不确定就直说没收录"。
 - 无 Key 时用 SQLite 做站内检索（按名称、英文名、简介匹配），响应 `source` 字段标明来源，便于评分时确认调用链真实存在。
 - 公开仓库只提交 `.env.example`，`.env` 已加入 `.gitignore`，密钥不入库。
+
