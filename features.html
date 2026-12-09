@@ -416,5 +416,70 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   }
 })();
 </script>
+<!--meng-auth-->
+<style>
+.top-right a.login.is-user{font-weight:600;color:#fff}
+.top-right a.login.is-user:hover{color:#a8e08f}
+.top-right a.login.logout{margin-left:10px;font-size:12px;color:rgba(255,255,255,.5)}
+.top-right a.login.logout:hover{color:#ff9c8c}
+</style>
+<script>
+/* 登录态：记住 30 天存 localStorage，否则存 sessionStorage（关浏览器即失效） */
+(function(){
+  var KEY='mcmod_auth';
+  function read(){
+    try{
+      var v=localStorage.getItem(KEY)||sessionStorage.getItem(KEY);
+      if(!v) return null;
+      var o=JSON.parse(v);
+      if(!o||!o.name) return null;
+      if(o.keep&&o.ts&&(Date.now()-o.ts)>30*24*3600*1000){ clear(); return null; }
+      return o;
+    }catch(e){ return null; }
+  }
+  function clear(){
+    try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(e){}
+  }
+  function save(name,keep){
+    var d=JSON.stringify({name:name,keep:!!keep,ts:Date.now()});
+    try{
+      if(keep){ localStorage.setItem(KEY,d); sessionStorage.removeItem(KEY); }
+      else{ sessionStorage.setItem(KEY,d); localStorage.removeItem(KEY); }
+    }catch(e){}
+  }
+  window.__mengAuth={read:read,save:save,clear:clear};
+
+  var u=read();
+  var a=document.querySelector('header .top-right a.login');
+  if(a){
+    if(u){
+      a.textContent=u.name;
+      a.href='profile.html';
+      a.title='进入个人中心';
+      a.classList.add('is-user');
+      if(!a.parentNode.querySelector('a.login.logout')){
+        var out=document.createElement('a');
+        out.className='login logout';
+        out.href='javascript:void(0)';
+        out.textContent='退出';
+        out.title='退出登录';
+        out.addEventListener('click',function(){ clear(); location.reload(); });
+        a.parentNode.insertBefore(out,a.nextSibling);
+      }
+    }else if(a.textContent.trim()==='我的'){
+      a.textContent='[入驻]';
+      a.href='login.html?next=profile.html';
+    }
+  }
+
+  var h=document.querySelector('.meng-pinfo h1');
+  var n=document.querySelector('.meng-form .frow input[type=text]');
+  if(u){
+    if(h) h.textContent=u.name;
+    if(n) n.value=u.name;
+  }
+})();
+</script>
+
 </body>
 </html>
