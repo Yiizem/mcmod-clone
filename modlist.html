@@ -509,7 +509,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     var kw=state.key.trim().toLowerCase();
     var list=ALL.filter(function(m){
       if(state.cat && (m.cats||[]).indexOf(state.cat)<0) return false;
-      if(state.ver && (m.vers||[]).indexOf(state.ver)<0) return false;
+      if(state.ver){
+        // 版本支持前缀匹配：「1.20」可匹配 1.20.1 / 1.20.x
+        var sv=state.ver, short=sv.split('.').slice(0,2).join('.');
+        var okVer=(m.vers||[]).some(function(v){
+          return v===sv || v===short || v.indexOf(short+'.')===0;
+        });
+        if(!okVer) return false;
+      }
       if(kw){
         var fuzzy=document.getElementById('mlFuzzy').checked;
         var hay=((m.name||'')+' '+(m.ename||'')+(fuzzy?' '+(m.intro||''):'')).toLowerCase();
@@ -686,5 +693,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 })();
 </script>
 
+<!--mc-ai-->
+<script src="assets/js/ai-index.js"></script>
+<script src="assets/js/ai-assistant.js"></script>
 </body>
 </html>
