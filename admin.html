@@ -279,6 +279,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .footer .brand-logo img{margin-bottom:18px}
   .footer .foot-links{flex-wrap:wrap;gap:40px}
 }
+
+.meng-set{padding:18px 20px 8px}
+.meng-set .row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.meng-set label{width:120px;flex:none;font-size:13px;color:#666}
+.meng-set input,.meng-set select{width:280px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font-size:13px;font-family:inherit;color:#333;background:#fff}
+.meng-set .tip{font-size:12px;color:var(--green2)}
 </style>
 <body>
 <header class="top-nav meng-nav">
@@ -367,14 +373,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   <div class="meng-admin-grid">
     <nav class="meng-menu">
       <a href="profile.html">返回个人中心</a>
-      <a href="javascript:void(0)" class="on" data-ptab>内容管理</a>
-      <a href="javascript:void(0)" data-ptab>用户管理</a>
-      <a href="javascript:void(0)" data-ptab>评论管理</a>
-      <a href="javascript:void(0)" data-ptab>分类管理</a>
-      <a href="javascript:void(0)" data-ptab>系统设置</a>
+      <a href="javascript:void(0)" class="on" data-ptab data-panel="content">内容管理</a>
+      <a href="javascript:void(0)" data-ptab data-panel="user">用户管理</a>
+      <a href="javascript:void(0)" data-ptab data-panel="comment">评论管理</a>
+      <a href="javascript:void(0)" data-ptab data-panel="cat">分类管理</a>
+      <a href="javascript:void(0)" data-ptab data-panel="setting">系统设置</a>
     </nav>
 
-    <div class="meng-card">
+    <div class="meng-card" data-panel-card="content">
       <div class="meng-toolbar">
         <input type="text" placeholder="搜索标题 / 作者..">
         <select style="border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit">
@@ -404,6 +410,88 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
         <div class="td">G键合成表 快捷键说明更新</div><div class="td">模组</div><div class="td">Hardy20151226</div><div class="td">2026-11-19</div>
         <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="del">删除</button></div></div>
+      </div>
+    </div>
+    <div class="meng-card" data-panel-card="user" hidden>
+      <div class="meng-toolbar">
+        <input type="text" placeholder="搜索用户名 / 角色..">
+        <select style="border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit">
+          <option>全部角色</option><option>管理员</option><option>编辑</option><option>普通用户</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="meng-btn">新增用户</button>
+      </div>
+      <div class="meng-table">
+        <div class="th">用户</div><div class="th">角色</div><div class="th">注册时间</div><div class="th">状态</div><div class="th">操作</div>
+        <div class="td">重生是希望</div><div class="td">管理员</div><div class="td">2023-08-01</div><div class="td"><span class="meng-status ok">正常</span></div>
+        <div class="td"><div class="meng-op"><button data-act="mute">禁言</button></div></div>
+        <div class="td">AlexAlpha</div><div class="td">编辑</div><div class="td">2024-03-12</div><div class="td"><span class="meng-status ok">正常</span></div>
+        <div class="td"><div class="meng-op"><button data-act="mute">禁言</button></div></div>
+        <div class="td">Meow J</div><div class="td">编辑</div><div class="td">2024-06-18</div><div class="td"><span class="meng-status ok">正常</span></div>
+        <div class="td"><div class="meng-op"><button data-act="mute">禁言</button></div></div>
+        <div class="td">QQ酱158632</div><div class="td">普通用户</div><div class="td">2025-11-02</div><div class="td"><span class="meng-status ok">正常</span></div>
+        <div class="td"><div class="meng-op"><button data-act="mute">禁言</button></div></div>
+        <div class="td">Hardy20151226</div><div class="td">普通用户</div><div class="td">2025-05-21</div><div class="td"><span class="meng-status ok">正常</span></div>
+        <div class="td"><div class="meng-op"><button data-act="mute">禁言</button></div></div>
+        <div class="td">fightbt</div><div class="td">普通用户</div><div class="td">2026-01-09</div><div class="td"><span class="meng-status no">已禁言</span></div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="unmute">解封</button></div></div>
+      </div>
+    </div>
+
+    <div class="meng-card" data-panel-card="comment" hidden>
+      <div class="meng-toolbar">
+        <input type="text" placeholder="搜索评论内容..">
+        <span class="spacer"></span>
+        <button class="meng-btn">批量删除</button>
+      </div>
+      <div class="meng-table">
+        <div class="th">评论内容</div><div class="th">作者</div><div class="th">所在页面</div><div class="th">时间</div><div class="th">操作</div>
+        <div class="td">这条合成表公式还是老版本的，建议更新</div><div class="td">pclurisee</div><div class="td">机械动力详情</div><div class="td">2026-11-23</div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="del">删除</button></div></div>
+        <div class="td">求一个 1.21 可用的整合包，最好带任务书</div><div class="td">QQ酱209760</div><div class="td">求荐整合包</div><div class="td">2026-11-22</div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="del">删除</button></div></div>
+        <div class="td">工厂仪表的红石信号怎么接？</div><div class="td">LIN_K</div><div class="td">机械动力详情</div><div class="td">2026-11-21</div>
+        <div class="td"><div class="meng-op"><button class="pass" data-act="pass">通过</button><button data-act="del">删除</button></div></div>
+        <div class="td">广告：低价出售游戏账号</div><div class="td">匿名</div><div class="td">百科社群</div><div class="td">2026-11-20</div>
+        <div class="td"><div class="meng-op"><button data-act="del">删除</button></div></div>
+      </div>
+    </div>
+
+    <div class="meng-card" data-panel-card="cat" hidden>
+      <div class="meng-toolbar">
+        <input type="text" placeholder="搜索分类..">
+        <span class="spacer"></span>
+        <button class="meng-btn">新增分类</button>
+      </div>
+      <div class="meng-table">
+        <div class="th">分类</div><div class="th">条目数</div><div class="th">排序</div><div class="th">状态</div><div class="th">操作</div>
+        <div class="td">装饰</div><div class="td">60</div><div class="td">1</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">农业</div><div class="td">60</div><div class="td">2</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">冒险</div><div class="td">59</div><div class="td">3</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">实用</div><div class="td">55</div><div class="td">4</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">科技</div><div class="td">47</div><div class="td">5</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">魔法</div><div class="td">38</div><div class="td">6</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">辅助</div><div class="td">32</div><div class="td">7</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+        <div class="td">LIB</div><div class="td">32</div><div class="td">8</div><div class="td"><span class="meng-status ok">启用</span></div>
+        <div class="td"><div class="meng-op"><button data-act="edit">编辑</button></div></div>
+      </div>
+    </div>
+
+    <div class="meng-card" data-panel-card="setting" hidden>
+      <div class="meng-set">
+        <div class="row"><label>站点名称</label><input type="text" value="MC百科"></div>
+        <div class="row"><label>首页每页条数</label><input type="number" value="20" min="5" max="100"></div>
+        <div class="row"><label>待审内容提醒</label><select><option>开启</option><option>关闭</option></select></div>
+        <div class="row"><label>允许匿名评论</label><select><option>关闭</option><option>开启</option></select></div>
+        <div class="row"><label>默认收录审核</label><select><option>需要审核</option><option>免审核</option></select></div>
+        <div class="row"><label></label><button class="meng-btn solid" data-save>保存设置</button><span class="tip" id="mengSaveTip"></span></div>
       </div>
     </div>
   </div>
@@ -498,8 +586,8 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
     a.click();
   });
 
-  document.querySelector('.meng-table').addEventListener('click', function(e){
-    var b = e.target.closest('button[data-act]');
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.meng-table button[data-act]');
     if(!b) return;
     var op = b.closest('.meng-op'), td = op.parentNode, act = b.getAttribute('data-act');
     if(act === 'del'){
@@ -523,6 +611,30 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
       if(x.hasAttribute && x.hasAttribute('data-ptab')) x.classList.remove('on');
     });
     p.classList.add('on');
+  });
+})();
+</script>
+
+<script>
+/* 后台：侧栏菜单切换面板 */
+(function(){
+  var menu = document.querySelector('.meng-menu');
+  if(!menu) return;
+  menu.addEventListener('click', function(e){
+    var a = e.target.closest('[data-panel]');
+    if(!a) return;
+    e.preventDefault();
+    [].forEach.call(menu.querySelectorAll('[data-panel]'), function(x){ x.classList.remove('on'); });
+    a.classList.add('on');
+    var key = a.getAttribute('data-panel');
+    [].forEach.call(document.querySelectorAll('[data-panel-card]'), function(c){
+      c.hidden = c.getAttribute('data-panel-card') !== key;
+    });
+  });
+  var save = document.querySelector('[data-save]');
+  if(save) save.addEventListener('click', function(){
+    var tip = document.getElementById('mengSaveTip');
+    if(tip){ tip.textContent = '设置已保存'; setTimeout(function(){ tip.textContent = ''; }, 1800); }
   });
 })();
 </script>
