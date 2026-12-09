@@ -490,7 +490,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <div class="row"><label>待审内容提醒</label><select><option>开启</option><option>关闭</option></select></div>
         <div class="row"><label>允许匿名评论</label><select><option>关闭</option><option>开启</option></select></div>
         <div class="row"><label>默认收录审核</label><select><option>需要审核</option><option>免审核</option></select></div>
-        <div class="row"><label></label><button class="meng-btn solid" data-save>保存设置</button><span class="tip" id="mengSaveTip"></span></div>
+        <div class="row"><label></label><button class="meng-btn solid" data-save>保存设置</button><button class="meng-btn" data-reset>恢复默认数据</button><span class="tip" id="mengSaveTip"></span></div>
       </div>
     </div>
   </div>
@@ -548,6 +548,7 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
     ['<div class="td">'+msyjEsc(p.title)+'</div>','<div class="td">'+msyjEsc(p.type)+'</div>','<div class="td">'+msyjEsc(p.author)+'</div>','<div class="td">'+msyjEsc(p.date)+'</div>','<div class="td">'+act+'</div>']
       .forEach(function(c){t.insertAdjacentHTML('beforeend',c);});
   });
+  if(window.__mengRestore) window.__mengRestore('content');
 }).catch(function(){});
  })();
 
@@ -564,6 +565,59 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
 })();
 </script>
 
+
+<script>
+/* 后台表格持久化：localStorage 存取（content / user / comment / cat） */
+(function(){
+  var KEY = 'mcmod_admin_tables_v1';
+
+  function tableOf(kind){
+    var card = document.querySelector('[data-panel-card="' + kind + '"]');
+    return card ? card.querySelector('.meng-table') : null;
+  }
+
+  function store(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : {};
+      ['content', 'user', 'comment', 'cat'].forEach(function(k){
+        var t = tableOf(k);
+        if(!t) return;
+        if(t.querySelector('.meng-edit')) return;   // 编辑中不覆盖旧快照
+        data[k] = t.innerHTML;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+
+  function restore(kind){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data[kind]) return false;
+      var t = tableOf(kind);
+      if(!t) return false;
+      t.innerHTML = data[kind];
+      return true;
+    }catch(e){ return false; }
+  }
+
+  window.__mengStore = store;
+  window.__mengRestore = restore;
+
+  // 用户 / 评论 / 分类：静态结构，直接恢复
+  ['user', 'comment', 'cat'].forEach(restore);
+
+  // 内容表由 admin_posts.json 渲染，等渲染脚本跑完再恢复
+  window.addEventListener('load', function(){ setTimeout(function(){ restore('content'); }, 300); });
+
+  // 任何行操作后写入快照
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.meng-table button[data-act]')) setTimeout(store, 0);
+  });
+})();
+</script>
 <script>
 /* 后台：导出 CSV / 审核操作 / 菜单切换 */
 (function(){
@@ -673,6 +727,11 @@ msyjLoad('assets/data/admin_posts.json').then(function(list){
     [].forEach.call(document.querySelectorAll('[data-panel-card]'), function(c){
       c.hidden = c.getAttribute('data-panel-card') !== key;
     });
+  });
+  var reset = document.querySelector('[data-reset]');
+  if(reset) reset.addEventListener('click', function(){
+    try{ localStorage.removeItem('mcmod_admin_tables_v1'); }catch(e){}
+    location.reload();
   });
   var save = document.querySelector('[data-save]');
   if(save) save.addEventListener('click', function(){
