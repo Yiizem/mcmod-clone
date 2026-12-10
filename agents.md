@@ -21,7 +21,7 @@
 | `assets/js/ai-index.js` | 由脚本生成的模组索引（`window.MC_AI`），不用 fetch |
 | `assets/js/admin-pro.js` | 后台鉴权门 + 静态表前端分页 |
 | `assets/js/admin-dash.js` | 后台数据看板图表 + 四张远程表渲染与接口操作 |
-| `server/app.py` | Flask 应用，28 个 REST 接口，统一 `{code,data}` 返回 |
+| `server/app.py` | Flask 应用，29 个 REST 接口，统一 `{code,data}` 返回 |
 | `server/db.py` | 建表、种子导入、PBKDF2 密码哈希 |
 | `server/llm.py` | 调用 OpenAI 兼容接口；无 Key 时回落 SQLite 检索 |
 | `server/schema.sql` | 建表语句（唯一权威结构定义） |

@@ -2,6 +2,7 @@
  * 百科小助手 —— 站内检索式问答（纯前端，无外部请求）
  * 数据：assets/js/ai-index.js（由 _dev/scripts/build_ai_index.py 生成）
  * 能力：分类/版本筛选 · 模组检索问答 · 页面导航 · 兜底搜索
+ * 学号：24001010430  姓名：孟思颐佳  日期：2026-12-10
  */
 (function () {
   'use strict';

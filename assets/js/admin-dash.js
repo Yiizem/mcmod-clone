@@ -1,11 +1,12 @@
 /* 后台数据看板 + 四个管理面板接入真实接口
-   学号：24001010430  姓名：孟思颐佳
+   学号：24001010430  姓名：孟思颐佳  日期：2026-12-10
    —— 数据源：Flask + SQLite（server/app.py）；接口异常时保持原有静态示例，页面不报错 */
 (function () {
   var API = (window.__mengApi && window.__mengApi.base) || 'http://127.0.0.1:5000';
   var TOKEN = (window.__mengApi && window.__mengApi.token) || 'local';
   var SIZE = 8;
   var state = { content: 1, user: 1, comment: 1, cat: 1 };
+  var kw = { cat: '' };
   var cache = {};
 
   function esc(s) {
@@ -165,6 +166,7 @@
       '<div class="td">' + (r.sort || 0) + '</div>' +
       '<div class="td"><span class="meng-status ok">启用</span></div>' +
       '<div class="td"><div class="meng-op">' +
+      '<button data-act="api-edit" data-kind="cat" data-id="' + esc(r.name) + '">编辑</button>' +
       '<button data-act="api-del" data-kind="cat" data-id="' + esc(r.name) + '">删除</button></div></div>';
   }
 
@@ -214,8 +216,8 @@
     if (!m) return;
     state[kind] = page || 1;
     var url = m.url + '?page=' + state[kind] + '&size=' + SIZE;
+    if (kind === 'cat' && kw.cat) url += '&key=' + encodeURIComponent(kw.cat);
     var p = get(url, kind === 'user');
-    if (kind === 'cat') p = get('/api/cats');
     p.then(function (d) { cache[kind] = d; renderTable(kind, d); }).catch(function () { /* 后端未启动：保留静态表 */ });
   }
 
@@ -232,7 +234,18 @@
     var act = a.getAttribute('data-act').slice(4), kind = a.getAttribute('data-kind'), id = a.getAttribute('data-id');
     a.disabled = true;
     var req;
-    if (kind === 'cat') req = send('DELETE', '/api/cats/' + encodeURIComponent(id));
+    if (kind === 'cat' && act === 'edit') {
+      var cur = ((cache.cat && cache.cat.items) || []).filter(function (x) { return x.name === id; })[0] || {};
+      var nn = prompt('分类名称', id);
+      if (nn === null) { a.disabled = false; return; }
+      var ns = prompt('排序（数字越小越靠前）', cur.sort != null ? cur.sort : 99);
+      if (ns === null) { a.disabled = false; return; }
+      req = send('PUT', '/api/cats/' + encodeURIComponent(id), {
+        name: (nn || '').trim() || id,
+        sort: parseInt(ns, 10) || 0
+      });
+    }
+    else if (kind === 'cat') req = send('DELETE', '/api/cats/' + encodeURIComponent(id));
     else if (act === 'pass') req = send('PUT', '/api/' + (kind === 'content' ? 'posts' : 'comments') + '/' + id, { status: 'ok' });
     else if (act === 'reject') req = send('PUT', '/api/posts/' + id, { status: 'reject' });
     else req = send('DELETE', '/api/' + (kind === 'content' ? 'posts' : kind === 'user' ? 'users' : 'comments') + '/' + id);
@@ -245,6 +258,29 @@
       a.disabled = false;
       alert('后端未启动，无法执行该操作。请先运行 python server/app.py');
     });
+  });
+
+  /* 分类工具栏：关键词搜索 + 新增 */
+  document.addEventListener('input', function (e) {
+    var s = e.target.closest('[data-search="cat"]');
+    if (!s) return;
+    kw.cat = s.value.trim();
+    clearTimeout(kw._t);
+    kw._t = setTimeout(function () { loadTable('cat', 1); }, 300);
+  });
+
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add="cat"]');
+    if (!add) return;
+    var nn = prompt('新增分类名称');
+    if (nn === null) return;
+    nn = nn.trim();
+    if (!nn) return;
+    var ns = prompt('排序（数字越小越靠前）', 99);
+    send('POST', '/api/cats', { name: nn, sort: parseInt(ns, 10) || 0 }).then(function (res) {
+      if (!res.ok) { alert((res.j && res.j.message) || '新增失败'); return; }
+      loadTable('cat', 1);
+    }).catch(function () { alert('后端未启动，无法新增分类。'); });
   });
 
   /* 切到面板时按需加载 */

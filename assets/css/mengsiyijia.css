@@ -1,0 +1,66 @@
+@charset "utf-8";
+/* ==========================================================================
+   MC百科复刻站 · 全站公共样式
+   学号：24001010430  姓名：孟思颐佳  日期：2026-12-10
+   说明：本文件被 18 个页面共同引用，只放全站一致的基座规则（重置、变量、
+        表单与图片规范、滚动条）。各页专属样式仍保留在页面内联 <style> 中，
+        内联样式位于本文件之后，同名规则以内联为准，保证页面观感不变。
+   ========================================================================== */
+
+/* ---------- 1. 设计变量（配色 / 版心） ---------- */
+:root{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --panel-solid:#ffffff;
+  --line:rgba(0,0,0,.10);
+  --green:#7CBD3F;
+  --green2:#3E7B2C;
+  --text:#333333;
+  --dim:#9AA0A0;
+  --orange:#E8962A;
+  --blue:#4C7FE0;
+  --purple:#8A5AC8;
+  --teal:#2E9A8B;
+  --red:#E0603A;
+  --w:1200px;
+  --radius:6px;
+}
+
+/* ---------- 2. 盒模型重置 ---------- */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+/* ---------- 3. 基础排版 ---------- */
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--text);
+  background:var(--bg);
+}
+
+/* ---------- 4. 链接与焦点 ---------- */
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* ---------- 5. 图片与媒体 ---------- */
+img{border:0;vertical-align:middle}
+img,svg{max-width:100%}
+
+/* ---------- 6. 表单控件继承字体 ---------- */
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* ---------- 7. 文本选中 ---------- */
+::selection{background:var(--green);color:#fff}
+
+/* ---------- 8. 滚动条（WebKit） ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#F2F4F2}
+::-webkit-scrollbar-thumb{background:#C9D2C9;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#AEBAAE}
+
+/* ---------- 9. 通用工具类 ---------- */
+.meng-hidden{display:none !important}
+.meng-nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

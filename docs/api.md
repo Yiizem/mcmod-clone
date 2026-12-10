@@ -207,9 +207,40 @@ curl "http://127.0.0.1:5000/api/posts?size=6"
 { "code": 0, "data": { "items": [ { "id": 1, "name": "科技", "sort": 1, "count": 47 } ], "total": 9 } }
 ```
 
+可选参数：
+
+| 参数 | 说明 |
+| --- | --- |
+| `key` | 名称模糊匹配，如 `?key=科` |
+| `page` | 页码，从 1 开始；不传则返回全量（前台筛选栏依赖全量） |
+| `size` | 每页条数，默认 9 |
+
+传 `page` 时响应追加 `page` / `size` / `pages`：
+
+```json
+{ "code": 0, "data": { "items": [ ... ], "total": 9, "page": 1, "size": 4, "pages": 3 } }
+```
+
 ### POST /api/cats（管理员）
 
 `{"name":"冒险","sort":10}` → 201 `{"code":0,"data":{"id":10,"name":"冒险"}}`；重名返回 409。
+
+### PUT /api/cats/{name}（管理员）
+
+路径中分类名需 URL 编码。请求体 `name`（改后名称）、`sort` 均可选，至少传一项：
+
+```
+PUT /api/cats/%E7%A7%91%E6%8A%80
+{"name":"科技类","sort":3}
+```
+
+响应返回改后的分类，并用 `modsUpdated` 告知随之同步的模组条数（改名时会遍历 `mods.cats` 数组替换旧名）：
+
+```json
+{ "code": 0, "data": { "name": "科技类", "sort": 3, "modsUpdated": 47 } }
+```
+
+分类不存在返回 404，改后名称与已有分类重复返回 409，未登录返回 401。
 
 ### DELETE /api/cats/{name}（管理员）
 

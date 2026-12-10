@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """MC百科复刻站 · Flask + SQLite 后端
 
-学号：24001010430  姓名：孟思颐佳
+学号：24001010430  姓名：孟思颐佳  日期：2026-12-10
 
 启动：
     python server/app.py            # 默认 http://127.0.0.1:5000
@@ -29,8 +29,9 @@
     POST   /api/users                    新增用户
     PUT    /api/users/<id>               修改角色 / 密码
     DELETE /api/users/<id>               删除用户
-    GET    /api/cats                     分类列表
+    GET    /api/cats                     分类列表（key / page / size 可选）
     POST   /api/cats                     新增分类
+    PUT    /api/cats/<name>              修改分类（改名 / 排序）
     DELETE /api/cats/<name>              删除分类
     GET    /api/stats/overview           仪表盘概览
     GET    /api/stats/cats               分类分布
@@ -456,14 +457,68 @@ def delete_user(uid):
 # ---------------- 分类 ----------------
 @app.get('/api/cats')
 def list_cats():
+    """分类列表。带 page 参数时分页（后台），不带时返回全量（前台筛选栏）。"""
     conn = get_db()
+    key = (request.args.get('key') or '').strip()
+    sql = 'SELECT * FROM categories'
+    args = []
+    if key:
+        sql += ' WHERE name LIKE ?'
+        args.append('%' + key + '%')
+    sql += ' ORDER BY sort,id'
+
     items = []
-    for r in conn.execute('SELECT * FROM categories ORDER BY sort,id'):
+    for r in conn.execute(sql, args):
         c = dict(r)
         c['count'] = conn.execute("SELECT COUNT(*) c FROM mods WHERE cats LIKE ?",
                                   ('%%%s%%' % c['name'],)).fetchone()['c']
         items.append(c)
-    return ok({'items': items, 'total': len(items)})
+
+    total = len(items)
+    if request.args.get('page'):
+        page, size = page_params(9, 100)
+        start = (page - 1) * size
+        return ok({'items': items[start:start + size], 'total': total,
+                   'page': page, 'size': size,
+                   'pages': max(1, -(-total // size))})
+    return ok({'items': items, 'total': total})
+
+
+@app.put('/api/cats/<name>')
+@require_admin
+def update_cat(name):
+    """修改分类：改名或调整排序；改名时同步改写模组上的分类标签。"""
+    b = body()
+    new_name = (b.get('name') or name).strip()
+    if not new_name:
+        return err('分类名不能为空')
+    conn = get_db()
+    row = conn.execute('SELECT * FROM categories WHERE name=?', (name,)).fetchone()
+    if not row:
+        return err('分类不存在', 404, 404)
+    if new_name != name and conn.execute('SELECT 1 FROM categories WHERE name=?',
+                                         (new_name,)).fetchone():
+        return err('分类已存在', 409, 409)
+    try:
+        sort = int(b.get('sort', row['sort']))
+    except (TypeError, ValueError):
+        sort = row['sort']
+    conn.execute('UPDATE categories SET name=?, sort=? WHERE name=?', (new_name, sort, name))
+
+    moved = 0
+    if new_name != name:
+        for r in conn.execute('SELECT id, cats FROM mods').fetchall():
+            try:
+                arr = json.loads(r['cats'] or '[]')
+            except (TypeError, ValueError):
+                continue
+            if isinstance(arr, list) and name in arr:
+                arr = [new_name if x == name else x for x in arr]
+                conn.execute('UPDATE mods SET cats=? WHERE id=?',
+                             (json.dumps(arr, ensure_ascii=False), r['id']))
+                moved += 1
+    conn.commit()
+    return ok({'name': new_name, 'sort': sort, 'modsUpdated': moved})
 
 
 @app.post('/api/cats')

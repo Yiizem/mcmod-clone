@@ -9,7 +9,7 @@
 - **选题**：PC 网站模仿与设计（非手机 APP / 小程序）
 - **页面数量**：18 个交付页面
 - **开发方式**：原生 HTML5 + CSS3 + 原生 JavaScript（ES6），未使用 Bootstrap、jQuery、Vue、React、Tailwind 等第三方框架或 UI 库
-- **后端**：Flask 3.1 + 本地 SQLite 3（`server/`），提供 28 个 REST 接口
+- **后端**：Flask 3.1 + 本地 SQLite 3（`server/`），提供 29 个 REST 接口
 
 ## 二、学生信息
 
@@ -24,7 +24,7 @@
 ### 发布链接
 
 - 仓库地址：**https://github.com/Yiizem/mcmod-clone**（公开，`main` 分支，提交粒度与功能一一对应）
-- 提交物清单：源码包 `24001010430-孟思颐佳.zip`；`README.md` + `agents.md`；提示词记录 `-prompt.md`（15 条）；接口文档 `-interface.md`（28 个接口）；数据库文档 `-database.md`；数据库导出 `.sql` / `.json`；演示视频；项目报告 `.docx` / `.pdf`。
+- 提交物清单：源码包 `24001010430-孟思颐佳.zip`；`README.md` + `agents.md`；提示词记录 `-prompt.md`（15 条）；接口文档 `-interface.md`（29 个接口）；数据库文档 `-database.md`；数据库导出 `.sql` / `.json`；演示视频；项目报告 `.docx` / `.pdf`。
 
 ## 三、技术架构
 
@@ -79,7 +79,7 @@
 │   ├── intro/                 # 介绍页素材与用户头像
 │   └── …（其余分类图片目录）
 ├── server/                     # 后端：Flask + SQLite（见第七节）
-│   ├── app.py                  # 28 个 REST 接口
+│   ├── app.py                  # 29 个 REST 接口
 │   ├── db.py                   # 建表、种子导入、密码哈希
 │   ├── llm.py                  # 大模型调用与站内检索回落
 │   ├── schema.sql              # 建表语句
